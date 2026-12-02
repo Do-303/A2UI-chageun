@@ -20,6 +20,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 PORT = int(os.environ.get("PORT", "8000"))
+HOST = os.environ.get("HOST", "127.0.0.1")  # 휴대폰 시험: HOST=0.0.0.0 (같은 와이파이에서만)
 TIMEOUT = 20  # 초
 
 
@@ -160,6 +161,6 @@ class Handler(SimpleHTTPRequestHandler):
 
 if __name__ == "__main__":
     cfg = config()
-    print(f"차근 서버: http://localhost:{PORT}")
+    print(f"차근 서버: http://localhost:{PORT}" + (" (같은 와이파이의 휴대폰에서도 열림)" if HOST == "0.0.0.0" else ""))
     print("AI 연결:", "준비됨" if not cfg["problem"] else "꺼짐 (" + cfg["problem"] + ") → 안내문 원문으로 동작", f"[{cfg['provider']} · {cfg['model'] or '모델 미정'}]")
-    ThreadingHTTPServer(("127.0.0.1", PORT), Handler).serve_forever()
+    ThreadingHTTPServer((HOST, PORT), Handler).serve_forever()
