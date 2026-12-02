@@ -502,6 +502,12 @@ p.tip{background:var(--warn-bg);color:var(--warn)!important;border:1px solid var
 .pond-list{background:var(--bg)!important;padding:13px 24px 20px!important;margin-top:0!important;border-radius:0 0 24px 24px}
 .pond-horizon{border-radius:0}
 .view:not([data-k="start"]) .Column>.pond-welcome,.view:not([data-k="start"]) .Column>.pond-list{margin-inline:-24px!important;width:calc(100% + 48px)!important;flex-basis:calc(100% + 48px)!important;max-width:none}
+/* 국화 배경 고정: 첫 화면과 같은 국화를 모든 화면 뒤에 깔고, 화면 내용만 그 위로 스크롤 */
+main#views{position:relative;isolation:isolate;background:#141618!important}
+main#views::before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;height:calc(clamp(168px,32dvh,270px) + 12px);z-index:0;pointer-events:none;background:url(assets/pond-horizon.jpg) center 82%/cover;opacity:.28;filter:blur(2.25px)}
+.view{position:relative;z-index:1;background:transparent!important;border-radius:0!important}
+.view[data-k="start"]{background:transparent!important}
+.pond-horizon{background:transparent!important}.pond-horizon::before{display:none!important}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
