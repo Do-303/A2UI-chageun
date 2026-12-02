@@ -201,20 +201,61 @@ main#views{flex:1;min-height:0;padding:0;overflow:hidden;display:flex}.view{flex
 .choice button{flex:none!important;min-width:0!important;display:inline-flex;align-items:center;justify-content:center;width:auto}
 .choice button.soon{font-size:13px;padding:6px 12px;min-height:34px}
 .Column>button.picked,.choice button.picked{display:inline-flex;align-items:center}
+/* ───── 피그마 수정본 반영 (2026-12-02 오후) ───── */
+header#top{padding:24px 24px 8px}.brand b{font-size:18px;line-height:34px;letter-spacing:-.4px}
+header#top #dev{font-size:11px;color:var(--muted)}
+header#ctx{padding:17px 8px;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+#ctxStep{white-space:nowrap}
+details.group>summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;color:rgba(78,69,63,.75)}details.group>summary::-webkit-details-marker{display:none}
+details.group>summary::after{content:"";flex:none;width:24px;height:24px;background:url(assets/chev-down.svg) no-repeat center/24px}details.group[open]>summary::after{transform:rotate(180deg)}
+details.group{border-width:.5px;padding:6px 25px}
+#home{width:40px;height:24px;justify-content:flex-start}#home img{width:24px;height:24px}
+#ctxTitle{text-align:center;font-size:15px;line-height:18px;font-weight:600;color:var(--sub)}#ctxStep{text-align:right;padding-right:8px;font-size:13px;color:var(--sub)}
+.welcome .who{margin-bottom:12px}
+.welcome .bubble{border-width:.5px;padding:8px 18px 10px;gap:3px}
+.welcome h2{font-size:20px;line-height:34px;color:var(--sub)}
+.welcome .bubble p{font-size:14px;line-height:20px;white-space:pre-line}
+.chips{gap:8px;margin-top:12px}
+.chips button:not(.linkbtn),.Column>button:not(.pri):not(.quiet):not(.save),.choice button{flex:1 1 150px;min-height:25px;padding:3px 10px;border:.5px solid rgba(209,196,188,.8);font-size:13px;line-height:18px;letter-spacing:-.3px;color:var(--sub);white-space:nowrap}
+.Column>button.picked,.choice button.picked{background:var(--sub)!important;border-color:var(--sub)!important;min-height:26px}
+.Column>button.picked::before,.choice button.picked::before{margin:0 4px -3px 0}
+.chips button.linkbtn{text-align:center;margin-top:-3px;font-size:10px;line-height:18px}
+.Column{gap:8px}
+.Column>p.next{margin-top:4px;padding-top:0;border-top:0;font-size:13px!important;line-height:18px!important;color:var(--sub)}
+details.src summary{list-style:none}details.src summary::-webkit-details-marker{display:none}
+.Column>p.cap:first-child{font-size:10px;line-height:14px}
+.acc{background:none!important;border:0!important;padding:0!important;display:flex;flex-direction:column;gap:4px}
+.acc details{background:#fff!important;border:.5px solid var(--line)!important;border-radius:24px!important;padding:0 25px!important}
+.acc details+details{border-top:.5px solid var(--line)!important}
+.acc summary{padding:6px 0;font-size:15px;line-height:22px;color:rgba(78,69,63,.75)}
+.acc summary::after{width:24px;height:24px;border:0;margin:0;transform:none;background:url(assets/chev-down.svg) no-repeat center/24px}
+.acc details[open] summary::after{transform:rotate(180deg);margin:0}
+.acc p{padding:0 0 14px;font-size:15px;line-height:22px}
+details.src{padding:4px 16px;font-size:11px;line-height:18px}
+details.src summary{padding-left:24px;background:url(assets/info2.svg) no-repeat left 3px center/12px;font-weight:400}
+.save{width:30px;height:30px;min-height:30px!important}
+#form{flex-direction:row;padding:10px 20px;border-top:.5px solid var(--line);gap:8px}
+.inbox{flex:1;min-width:0;display:flex;flex-direction:column;background:#fff;border:.5px solid var(--line);border-radius:9999px;padding:3px 17px 2px;cursor:text}
+.inbox input,#form .inbox input{border:0!important;padding:0!important;background:none!important;border-radius:0!important;font-size:14px;line-height:24px;letter-spacing:-.1px;outline:0;color:var(--ink)}
+.inbox small{font-size:9px;line-height:13px;letter-spacing:-.2px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inbox:focus-within{border-color:var(--sub)}
+#send{display:grid!important;place-items:center;width:28px;height:28px;min-height:28px;padding:0;border:0;background:none;flex:none}
+#mic{width:35px;height:35px;min-height:35px}#mic img{width:20px;height:20px}
+#tabs button{font-size:13px;line-height:18px;font-weight:400}#tabs button svg{width:24px;height:24px}
+#tabs button[aria-current=true]{font-weight:500}
 </style></head><body>
 <div class="app">
-<header id="top"><div class="brand"><img src="assets/logo.svg" width="24" height="24" alt=""><b>차근</b><small>상담 전 준비 도우미</small></div></header>
-<header id="ctx" hidden><button id="home" class="linkbtn" type="button"><img src="assets/back.svg" width="16" height="16" alt="">처음</button><span id="ctxTitle"></span><span id="ctxStep"></span></header>
+<header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></header>
+<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/chev-left.svg" width="24" height="24" alt=""></button><span id="ctxTitle"></span><span id="ctxStep"></span></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="views"><div class="view" data-tab="start" aria-live="polite"></div><div class="view" data-tab="picks:0" aria-live="polite" hidden></div><div class="view" data-tab="estimate" aria-live="polite" hidden></div><div class="view" data-tab="halls" aria-live="polite" hidden></div><div class="view" data-tab="saved" aria-live="polite" hidden></div></main>
-<div id="form"><input id="q" aria-label="질문" placeholder="예: 서류 뭐 챙겨요?" autocomplete="off"><button id="send" class="pri" type="button">보내기</button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
+<div id="form"><label class="inbox"><input id="q" aria-label="질문" placeholder="궁금한 점을 적거나 말로 물어보세요" autocomplete="off"><small>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.</small></label><button id="send" type="button" aria-label="보내기"><img src="assets/send.svg" width="20" height="20" alt=""></button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
 <div class="typebar"><p id="status" role="status"></p><button id="hush" type="button" hidden>말 멈추기</button></div>
 <dialog id="call" aria-labelledby="call-title"><p id="call-title">전화할까요?</p><p id="call-name"></p><p id="call-num"></p><div><button id="call-no" type="button">취소</button><a id="call-go" href="#">전화하기</a></div></dialog>
-<footer>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.<button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></footer>
 <div id="tabs" role="navigation" aria-label="주요 메뉴">
 <button type="button" data-go="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H14v-6h-4v6H4z"/></svg>처음</button>
-<button type="button" data-go="picks:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>미리 알기</button>
-<button type="button" data-go="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg>비용</button>
+<button type="button" data-go="picks:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5C4 4.33696 4.26339 3.70107 4.73223 3.23223C5.20107 2.76339 5.83696 2.5 6.5 2.5H19C19.2652 2.5 19.5196 2.60536 19.7071 2.79289C19.8946 2.98043 20 3.23478 20 3.5V17.5M4 20C4 20.663 4.26339 21.2989 4.73223 21.7678C5.20107 22.2366 5.83696 22.5 6.5 22.5H19C19.2652 22.5 19.5196 22.3946 19.7071 22.2071C19.8946 22.0196 20 21.7652 20 21.5V17.5M4 20C4 19.337 4.26339 18.7011 4.73223 18.2322C5.20107 17.7634 5.83696 17.5 6.5 17.5H20"/></svg>미리 알기</button>
+<button type="button" data-go="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8M14 8H8M16 12H8M4 3C4 2.73478 4.10536 2.48043 4.29289 2.29289C4.48043 2.10536 4.73478 2 5 2C5.24762 1.99864 5.49048 2.06803 5.7 2.2L6.633 2.8C6.84204 2.93358 7.08493 3.00455 7.333 3.00455C7.58107 3.00455 7.82396 2.93358 8.033 2.8L8.967 2.2C9.17604 2.06642 9.41893 1.99545 9.667 1.99545C9.91507 1.99545 10.158 2.06642 10.367 2.2L11.3 2.8C11.509 2.93358 11.7519 3.00455 12 3.00455C12.2481 3.00455 12.491 2.93358 12.7 2.8L13.633 2.2C13.842 2.06642 14.0849 1.99545 14.333 1.99545C14.5811 1.99545 14.824 2.06642 15.033 2.2L15.967 2.8C16.176 2.93358 16.4189 3.00455 16.667 3.00455C16.9151 3.00455 17.158 2.93358 17.367 2.8L18.3 2.2C18.5095 2.06803 18.7524 1.99864 19 2C19.2652 2 19.5196 2.10536 19.7071 2.29289C19.8946 2.48043 20 2.73478 20 3V21C20 21.2652 19.8946 21.5196 19.7071 21.7071C19.5196 21.8946 19.2652 22 19 22C18.7524 22.0014 18.5095 21.932 18.3 21.8L17.367 21.2C17.158 21.0664 16.9151 20.9954 16.667 20.9954C16.4189 20.9954 16.176 21.0664 15.967 21.2L15.033 21.8C14.824 21.9336 14.5811 22.0046 14.333 22.0046C14.0849 22.0046 13.842 21.9336 13.633 21.8L12.7 21.2C12.491 21.0664 12.2481 20.9954 12 20.9954C11.7519 20.9954 11.509 21.0664 11.3 21.2L10.367 21.8C10.158 21.9336 9.91507 22.0046 9.667 22.0046C9.41893 22.0046 9.17604 21.9336 8.967 21.8L8.033 21.2C7.82396 21.0664 7.58107 20.9954 7.333 20.9954C7.08493 20.9954 6.84204 21.0664 6.633 21.2L5.7 21.8C5.49048 21.932 5.24762 22.0014 5 22C4.73478 22 4.48043 21.8946 4.29289 21.7071C4.10536 21.5196 4 21.2652 4 21V3Z"/></svg>비용</button>
 <button type="button" data-go="halls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장례식장</button>
 <button type="button" data-go="saved" id="savedBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>보관함</button>
 </div>
@@ -575,7 +616,7 @@ mine:k=>surface(a=>[T(a,'관계: '+k,'cap'),T(a,'확인해 두세요','h'),T(a,R
 director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안내하는 것','h'),T(a,'• 장례 절차와 일정\n• 안치·염습 방법과 장례용품\n• 조문객 접대 준비와 예법\n• 장례 후 제례 일정, 사망신고 등'),T(a,'상담 전에 가족과 정할 것','h'),a('CheckBox',{label:'종교와 집안 방식'}),a('CheckBox',{label:'화장 또는 매장, 모실 곳'}),a('CheckBox',{label:'예상 조문객 수와 빈소 크기'}),a('CheckBox',{label:'예산'}),T(a,'지도사에게 물어볼 것','h'),...(data.faith?FAITH[data.faith].ask.map(l=>a('CheckBox',{label:l})):[]),a('CheckBox',{label:'총비용에 포함된 것과 추가 비용은 무엇인가요?'}),a('CheckBox',{label:'환불·변경 조건은 어떻게 되나요? (표준약관 확인)'}),a('CheckBox',{label:'입관과 발인은 몇 시인가요?'}),a('CheckBox',{label:'화장 예약은 누가 하나요?'}),SRC(a,byId('director')),B(a,'다음: 미리 알고 가기','picks:0',true)],'director'),
 flow:()=>surface(a=>[T(a,'일반적인 3일장 흐름','h'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',what:'염습 → 입관 → 성복(상복 갖추기) → 조문',faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
-start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 막막하세요?',sub:'처음이라 낯선 게 당연해요. 지금 가장 먼저 알고 싶은 걸 편하게 골라보세요.'}),
+start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 궁금하신가요?',sub:'어려워하시는게 당연해요.\n지금 가장 먼저 알고 싶으신 걸 편하게 골라보세요.'}),
  a('Chips',{options:[['장례식장에서 무엇을 정하나요','picks:0'],['비용이 얼마나 드나요','estimate'],['장례식장은 어떻게 정하나요','halls'],['생각이 잘 안 나요','flow']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
@@ -656,7 +697,7 @@ const FAITH_IDS=['protestant','catholic','buddhist','rite'];
 const TOPICS={halls:['장례식장·비용',['findhall','rights','complaint']],accident:['사고·사망 신고',['accident','issue']],relation:['고인과의 관계',['report','asset']],religion:['장례 방식(종교)',FAITH_IDS],day1:['지금 할 일',['issue','docs','cert','accident']],submit:['서류 제출',['submit','cremdoc','report','asset','cert','issue','docs']],director:['지도사 상담',['director','rights']],picks:['미리 알고 가기',['goods','rights','coffin','shroud','complaint']],flow:['3일 흐름',['flow','why3day','origin3day','time',...FAITH_IDS]],manner:['상주 예절',['manner','condolence','bow','dont','mourningdress',...FAITH_IDS]],time:['화장 일정',['time','cremdoc','coffin']],after:['장례 후 할 일',['report','asset','submit']]};
 const ALIAS={hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',mine:'relation',family:'relation',family2:'relation',faith:'religion',timed:'time',summary:'picks',estimate:'halls',estresult:'halls'};
 let topic=null;let last={key:'start'};
-function setTopic(key){if(key==='answer'||key==='item')return;topic=TOPICS[ALIAS[key]||key]||null;const i=document.getElementById('q');i.placeholder=topic?topic[0]+' 질문':'예: 서류 뭐 챙겨요?';i.setAttribute('aria-label',i.placeholder)}
+function setTopic(key){if(key==='answer'||key==='item')return;topic=TOPICS[ALIAS[key]||key]||null;const i=document.getElementById('q');i.placeholder=topic?topic[0]+'에 대해 물어보세요':'궁금한 점을 적거나 말로 물어보세요';i.setAttribute('aria-label',i.placeholder)}
 let lastQ='';
 function ask(q){lastQ=q;cursor=null;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
  if(!res.length&&topic&&retrieve(q).length)return show('outside',q,{q,name:topic[0]});
