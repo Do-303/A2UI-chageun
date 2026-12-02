@@ -1,6 +1,8 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>차근 · 처음 상주 도우미</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#f4f3f0;--card:#fff;--ink:#22252a;--sub:#5d6169;--line:#dedbd4;--pri:#33485c;--soft:#e9eef2}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -99,16 +101,95 @@ header{border-bottom:0;padding:16px 18px 8px}h1{font-size:21px;letter-spacing:-.
 .Column>button.pri::after{content:" →" / ""}
 .menu .hero{border:1px solid var(--line)}
 @media(hover:none){.Column>button:not(.picked):hover,.menu button:not(.picked):hover,.link:hover{background:var(--card)}}
+
+/* ───── 피그마 디자인 (차근 · 2026-12-02) ───── */
+:root{--bg:#fef8f6;--card:#fff;--soft:#f8f2f0;--line:#d1c4bc;--ink:#1d1b1a;--sub:#4e453f;--muted:#7f756e;--pri:#332820;--warn-bg:#fdefd9;--warn:#5c3304;
+ --serif:"Gowun Batang",serif;--sans:"IBM Plex Sans KR",-apple-system,"Malgun Gothic",sans-serif}
+body{background:var(--bg);font-family:var(--sans);color:var(--ink);letter-spacing:-.1px}
+.app{max-width:448px;background:var(--bg)}
+header#top,header#ctx{display:flex;align-items:center;justify-content:space-between;padding:24px 24px 16px;border-bottom:0;background:var(--bg)}
+header#ctx{padding:24px 24px 17px;border-bottom:1px solid var(--line);font-size:13px;line-height:18px}
+header#ctx[hidden],header#top[hidden]{display:none}
+.brand{display:flex;align-items:center;gap:8px}.brand b{font-family:var(--serif);font-size:18px;line-height:26px;letter-spacing:-.2px}.brand small{font-size:13px;line-height:18px;color:var(--sub)}
+.linkbtn{border:0;background:none;min-height:0;padding:0;font-size:13px;line-height:18px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+#home.linkbtn{display:flex;gap:8px;align-items:center;text-decoration:none}#home[hidden]{display:flex}
+#ctxTitle{color:var(--ink)}#ctxStep{color:var(--sub)}
+#nav{display:none}body.dev #nav{display:flex}
+main#chat{padding:8px 24px 24px}
+.surface{margin:0 0 28px}.surface .Card{background:transparent;border:0;box-shadow:none;padding:0;gap:16px}
+.me{background:var(--pri);color:#fff;border-radius:9999px;padding:9px 17px;font-size:15px;font-weight:500;line-height:22px;margin:16px 0 16px auto}
+.Column>.hello{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;font-weight:700;color:var(--ink);margin:0}
+.Column>p.h,.group .h,.hallcost .h,.saved .h{font-family:var(--sans);font-size:15px;line-height:22px;font-weight:500;color:var(--ink)}
+.Column>p:not(.h):not(.hello):not(.cap):not(.big){font-size:16px;line-height:24px;color:var(--sub)}
+.cap{font-size:13px;line-height:18px;color:var(--sub)}
+.big{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:17px 25px;font-size:18px;line-height:26px;font-weight:600;color:var(--ink)}
+/* 선택지: 흰 알약, 누르면 진한 갈색 + 체크 */
+.Column>button,.choice button,.chips button{background:#fff;border:1px solid var(--line);border-radius:9999px;padding:9px 17px;min-height:42px;font-size:15px;line-height:22px;font-weight:500;color:var(--ink);text-align:center;width:fit-content;max-width:100%;align-self:flex-end}
+.Column>button.picked,.choice button.picked{background:var(--pri)!important;border-color:var(--pri)!important;color:#fff!important}
+.Column>button.picked::before,.choice button.picked::before{content:"";display:inline-block;width:16px;height:16px;margin:0 8px -2px 0;background:url(assets/check.svg) no-repeat center/16px}
+/* 주요 버튼: 진한 갈색 꽉 찬 버튼 */
+.Column>button.pri:not(.picked){background:var(--pri);color:#fff;border-color:var(--pri);border-radius:12px;width:100%;padding:16px 24px;align-self:stretch}
+.Column>button.pri::after{content:""}
+.Column>button.quiet{border:0;background:transparent;align-self:flex-end;padding:4px 0;min-height:32px;font-size:13px;font-weight:400;color:var(--sub);text-decoration:underline}
+/* 카드 */
+.group,.InfoCard,details.price,.hallcost,.saved,.ai,.range{background:#fff;border:1px solid var(--line);border-radius:24px;padding:17px 25px}
+.group summary,details.price summary{font-size:15px;font-weight:500}
+details.src{background:var(--warn-bg);border:0;border-radius:16px;padding:12px 16px;color:var(--warn);font-size:13px;line-height:18px}
+details.src summary{padding-left:24px;background:url(assets/info.svg) no-repeat left 1px/16px;font-weight:500}details.src a{color:var(--warn)}
+.ai{background:var(--soft)}.aiAns{font-family:var(--serif);font-size:20px;line-height:30px;color:var(--ink)}
+.range{background:var(--soft)}.range .big{background:none;border:0;padding:0}
+.CheckBox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 17px 9px 16px;font-size:15px}
+.CheckBox input{accent-color:var(--pri);width:18px;height:18px}
+.field input,#form input{border:1px solid var(--line);border-radius:9999px;background:#fff;padding:12px 17px;font-size:16px}
+.slider input{accent-color:var(--pri)}
+.row{gap:8px}.save{border-color:var(--line)!important}
+/* 입력 도크 */
+#form{display:flex;gap:8px;align-items:center;padding:17px 24px 8px;border-top:1px solid var(--line);background:var(--bg)}
+#form input::placeholder{color:var(--muted)}
+#send{display:none}
+#mic{width:48px;height:48px;min-height:48px;border-radius:9999px;background:var(--pri);border:0;padding:0;display:grid;place-items:center;flex:none}
+#mic img{width:24px;height:24px}
+#mic[aria-pressed=true]{outline:3px solid #c9a98f}
+footer{background:var(--bg);font-size:13px;line-height:18px;color:var(--sub);padding:0 24px 10px}
+footer .linkbtn{font-size:12px;margin-left:6px}
+/* 하단바 */
+#tabs{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);background:#fff;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+#tabs button{border:0;background:none;min-height:52px;padding:4px 0;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;line-height:16px;color:var(--muted);border-radius:12px;position:relative}
+#tabs button svg{width:22px;height:22px}
+#tabs button[aria-current=true]{color:var(--pri);font-weight:600}
+#tabs .badge{position:absolute;top:2px;right:calc(50% - 20px);background:var(--pri);color:#fff;border-radius:9999px;font-size:10px;line-height:16px;min-width:16px;padding:0 4px}
+/* 첫 화면 (피그마 CG_HOME_01) */
+.welcome .who{font-size:13px;line-height:18px;color:var(--sub);margin-bottom:8px}
+.welcome .bubble{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:17px 25px;display:flex;flex-direction:column;gap:8px}
+.welcome h2{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;font-weight:700}
+.welcome .bubble p{font-size:16px;line-height:24px;color:var(--sub)}
+.chips{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:32px}
+.chips .linkbtn{margin-top:8px}
+header #home{border:0;background:none;padding:0;min-height:0}
+.brand small{display:inline!important}
+.row>.hello{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;font-weight:700;margin:0}.row>p.h{font-size:15px;font-weight:500;line-height:22px}
+.chips button.linkbtn{border:0;background:none;padding:0;min-height:0;font-size:13px;line-height:18px;font-weight:400;color:var(--sub)}
+.choice{gap:8px}.choice legend{font-size:15px;font-weight:500;line-height:22px}
+.choice button{flex:none!important;min-width:0!important;display:inline-flex;align-items:center;justify-content:center;width:auto}
+.choice button.soon{font-size:13px;padding:6px 12px;min-height:34px}
+.Column>button.picked,.choice button.picked{display:inline-flex;align-items:center}
 </style></head><body>
 <div class="app">
-<header><div><h1>차근</h1><small>처음 상주를 위한 장례 도우미</small></div>
-<div class="tools"><button id="savedBtn" class="small" type="button">보관함</button><button id="home" class="small" type="button" hidden>처음으로</button><button id="dev" class="small" aria-pressed="false">발표용 보기</button></div></header>
+<header id="top"><div class="brand"><img src="assets/logo.svg" width="24" height="24" alt=""><b>차근</b><small>상담 전 준비 도우미</small></div><button id="memoLink" class="linkbtn" type="button">준비 메모</button></header>
+<header id="ctx" hidden><button id="home" class="linkbtn" type="button"><img src="assets/back.svg" width="16" height="16" alt="">처음</button><span id="ctxTitle"></span><span id="ctxStep"></span></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="chat" aria-live="polite"></main>
-<div id="form"><input id="q" aria-label="질문" placeholder="예: 서류 뭐 챙겨요?" autocomplete="off"><button id="send" class="pri" type="button">보내기</button><button id="mic" type="button" aria-label="말로 묻기" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div>
+<div id="form"><input id="q" aria-label="질문" placeholder="예: 서류 뭐 챙겨요?" autocomplete="off"><button id="send" class="pri" type="button">보내기</button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
 <div class="typebar"><p id="status" role="status"></p><button id="hush" type="button" hidden>말 멈추기</button></div>
 <dialog id="call" aria-labelledby="call-title"><p id="call-title">전화할까요?</p><p id="call-name"></p><p id="call-num"></p><div><button id="call-no" type="button">취소</button><a id="call-go" href="#">전화하기</a></div></dialog>
-<footer>실습용 시안 · 실제 절차는 장례지도사와 관할 기관에 확인해 주세요</footer>
+<footer>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.<button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></footer>
+<div id="tabs" role="navigation" aria-label="주요 메뉴">
+<button type="button" data-go="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H14v-6h-4v6H4z"/></svg>처음</button>
+<button type="button" data-go="picks:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>미리 알기</button>
+<button type="button" data-go="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h2M12 11h2M16 11h0M8 15h2M12 15h2M8 18h8"/></svg>비용</button>
+<button type="button" data-go="halls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장례식장</button>
+<button type="button" data-go="saved" id="savedBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>보관함</button>
+</div>
 </div>
 <script>
 /* ───── 1. RAG 문서 조각 (원문을 요약, 2026-12-01 확인) ───── */
@@ -363,7 +444,7 @@ const Saved=(()=>{let mem=[];const read=()=>{try{return JSON.parse(localStorage.
  return{list:read,has:k=>read().some(x=>x.key===k),
   toggle:c=>{const l=read();const i=l.findIndex(x=>x.key===c.key);if(i>=0)l.splice(i,1);else l.unshift({key:c.key,title:c.title,text:c.text,from:c.from,at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});write(l)},
   done:(k,v)=>{const l=read();const x=l.find(x=>x.key===k);if(x){x.done=v;write(l)}},remove:k=>write(read().filter(x=>x.key!==k))}})();
-function updSaved(){const b=document.getElementById('savedBtn');if(b){const n=Saved.list().length;b.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" style="vertical-align:-2px;margin-right:3px"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor"/></svg>'+(n?'보관함 '+n:'보관함')}}
+function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;const n=Saved.list().length;let g=b.querySelector('.badge');if(!g){g=el('span','badge');b.append(g)}g.textContent=n;g.hidden=!n}
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
 const SCREENS={
@@ -444,10 +525,8 @@ mine:k=>surface(a=>[T(a,'관계: '+k,'cap'),T(a,'확인해 두세요','h'),T(a,R
 director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안내하는 것','h'),T(a,'• 장례 절차와 일정\n• 안치·염습 방법과 장례용품\n• 조문객 접대 준비와 예법\n• 장례 후 제례 일정, 사망신고 등'),T(a,'상담 전에 가족과 정할 것','h'),a('CheckBox',{label:'종교와 집안 방식'}),a('CheckBox',{label:'화장 또는 매장, 모실 곳'}),a('CheckBox',{label:'예상 조문객 수와 빈소 크기'}),a('CheckBox',{label:'예산'}),T(a,'지도사에게 물어볼 것','h'),...(data.faith?FAITH[data.faith].ask.map(l=>a('CheckBox',{label:l})):[]),a('CheckBox',{label:'총비용에 포함된 것과 추가 비용은 무엇인가요?'}),a('CheckBox',{label:'환불·변경 조건은 어떻게 되나요? (표준약관 확인)'}),a('CheckBox',{label:'입관과 발인은 몇 시인가요?'}),a('CheckBox',{label:'화장 예약은 누가 하나요?'}),SRC(a,byId('director')),B(a,'다음: 미리 알고 가기','picks:0',true)],'director'),
 flow:()=>surface(a=>[T(a,'일반적인 3일장 흐름','h'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',what:'염습 → 입관 → 성복(상복 갖추기) → 조문',faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
-start:()=>surface(a=>[T(a,'무엇이 가장 막막하세요?','hello'),a('Menu',{
- options:[{label:'장례식장에서 무엇을 정하는지',sub:'수의, 관, 빈소처럼 가서 정할 것 미리 알기',event:'picks:0'},{label:'비용이 얼마나 드는지',sub:'항목별 예시로 보기',event:'estimate'},{label:'장례식장은 어떻게 정하는지',sub:'확인할 것과 물어볼 것',event:'halls'}],
- main:{label:'생각이 잘 안 나요',sub:'괜찮아요. 장례가 어떻게 진행되는지 처음부터 보여드릴게요',event:'flow'},
- links:[{label:'보관함',event:'saved'},{label:'지금 뭐부터 해야 할까요?',event:'relation'},{label:'서류',event:'docmap'},{label:'병환이 아닌 경우 (사고 등)',event:'accident'},{label:'화장 일정',event:'time'},{label:'장례를 마쳤어요',event:'after'}]})],'start'),
+start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 막막하세요?',sub:'처음이라 낯선 게 당연해요. 지금 가장 먼저 알고 싶은 걸 편하게 골라보세요.'}),
+ a('Chips',{options:[['장례식장에서 무엇을 정하나요','picks:0'],['비용이 얼마나 드나요','estimate'],['장례식장은 어떻게 정하나요','halls'],['생각이 잘 안 나요','flow']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
 time:()=>surface(a=>[T(a,'사망 일시를 알려주세요','h'),T(a,'사망진단서에 적힌 시각을 입력해 주세요. 화장하지 않는다면 건너뛰세요.','cap'),a('DateTimeInput',{label:'사망 일시',value:{path:'/deathAt'}}),B(a,'가능한 시점 확인','calc',true),B(a,'건너뛰고 장례 후 할 일 보기','after')],'time'),
@@ -507,6 +586,8 @@ HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms
  const ul=el('ul','prices');[['빈소 하루',lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
  d.append(top,ul);if(c.note)d.append(el('p','cap',c.note));const row=el('div','row');const tel=el('a','link','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
  if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
+Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('h2','',c.title),el('p','',c.sub));d.append(el('p','who',c.who),bub);return d},
+Chips:c=>{const d=el('div','chips');c.options.forEach(([l,ev])=>{const b=el('button','',l);b.type='button';b.onclick=()=>act(ev,l,b);d.append(b)});if(c.link){const k=el('button','linkbtn',c.link[0]);k.type='button';k.onclick=()=>act(c.link[1],c.link[0],k);d.append(k)}return d},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
 function render(components){const sid='s'+(++seq);
@@ -527,7 +608,13 @@ let lastQ='';
 function ask(q){lastQ=q;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
  if(!res.length&&topic&&retrieve(q).length)return show('outside',q,{q,name:topic[0]});
  show('answer',q,res)}
-function show(key,said,arg){stop();say('');if(key==='start'){chat.innerHTML='';said=''}setTopic(key==='outside'?'answer':key);if(!['answer','item','outside'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);chat.append(me)}
+const CTX={picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',outside:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
+const TAB={start:'start',picks:'picks:0',item:'picks:0',summary:'picks:0',estimate:'estimate',estresult:'estimate',halls:'halls',hall:'halls',hallsfound:'halls',cost:'halls',costresult:'halls',saved:'saved'};
+function setChrome(key,arg){const home=key==='start';document.getElementById('top').hidden=!home;document.getElementById('ctx').hidden=home;
+ document.getElementById('ctxTitle').textContent=CTX[key]||(topic?topic[0]:'차근');
+ document.getElementById('ctxStep').textContent=key==='picks'?((arg||0)+1)+' / '+pickList().length:/^est/.test(key)?'수원병원 기준':key==='answer'?'근거 기반':key==='halls'?'기준 · 찾기':'';
+ document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(TAB[key]||'')))}
+function show(key,said,arg){stop();say('');setChrome(key,arg);if(key==='start'){chat.innerHTML='';said=''}setTopic(key==='outside'?'answer':key);if(!['answer','item','outside'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);chat.append(me)}
  const box=render(SCREENS[key](arg));const k={accident:'start',mine:'relation',family:'relation',family2:'relation',summary:'picks',hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',estimate:'halls',estresult:'halls',faith:'religion',timed:'time'}[key]||key;if(STEPS.some(s=>s[0]===k)){nav(k);const n=document.getElementById('nav'),c=n.querySelector('[aria-current=true]');n.scrollLeft=c.offsetLeft-n.offsetLeft-80}
  chat.scrollTop=(me||box).offsetTop-8}
 function act(event,label,btn){
@@ -535,6 +622,7 @@ function act(event,label,btn){
  if(event==='findhalls'||event==='costcalc'){const fail=m=>{let err=btn.parentNode.querySelector('.err');if(!err){err=el('p','err cap');err.setAttribute('role','alert');btn.before(err)}err.textContent=m};
   if(event==='findhalls'){const q=(data['/area']||'').trim();return q?show('hallsfound',label,q):fail('위치를 적어주세요.')}
   const r=estimate();return r.errs.length?fail(r.errs.join(' ')):show('costresult',label,r)}
+ if(event==='rights')return show('answer',label,[{d:byId('rights')},{d:byId('complaint')}])
  if(event==='estcalc')return show('estresult',label,estimateTiers())
  if(event.startsWith('hall:'))return show('hall',label,+event.slice(5))
  if(event.startsWith('picks:'))return show('picks',label,+event.slice(6))
@@ -561,7 +649,7 @@ document.getElementById('send').onclick=sendTyped;
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendTyped()}});
 document.getElementById('dev').onclick=e=>{const on=document.body.classList.toggle('dev');e.target.setAttribute('aria-pressed',on)};
 document.getElementById('home').onclick=()=>show('start','처음으로');
- document.getElementById('savedBtn').onclick=()=>show('saved','보관함');updSaved();
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;g.includes(':')?act(g,'',b):show(g,'')});document.getElementById('memoLink').onclick=()=>show('summary','준비 메모');updSaved();
 document.getElementById('mic').onclick=listen;
 {const d=document.getElementById('call');document.getElementById('call-no').onclick=()=>d.close();document.getElementById('call-go').addEventListener('click',()=>setTimeout(()=>d.close(),0));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.getElementById('hush').onclick=()=>{stop();say('')};

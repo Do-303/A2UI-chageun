@@ -7,7 +7,7 @@ with sync_playwright() as p:
     head=lambda:L().inner_text().split('\n')[0]
     shot=lambda n:(L().evaluate("e=>e.scrollIntoView()"),g.screenshot(path=f'/tmp/{n}.png'))
     # full chain from start to end using only on-screen buttons
-    L().get_by_role('button',name='지금 뭐부터').click();c('자녀');shot('f1');c('있어요');c('학생·어린아이가 있어요');t=L().inner_text();assert '배우자와 함께' in t and '아이와 함께' in t
+    g.click('#dev');g.locator('#nav button',has_text='관계').click();c('자녀');shot('f1');c('있어요');c('학생·어린아이가 있어요');t=L().inner_text();assert '배우자와 함께' in t and '아이와 함께' in t
     c('다음: 장례 방식(종교)');c('불교');c('다음: 지금 할 일');c('다음: 서류 낼 곳');c('다음: 장례지도사 상담');c('다음: 미리 알고 가기')
     shot('f2');n=0
     while '미리 알고 가기 ' in head():
