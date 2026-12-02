@@ -181,6 +181,15 @@ header #home{border:0;background:none;padding:0;min-height:0}
 .Column>button.quiet{flex:0 0 auto;margin-left:auto}
 .Column>p.next{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:18px;color:var(--sub)}
 .Column>.CheckBox.toggle{flex:0 1 auto;padding:9px 14px 9px 12px;font-size:14px;align-items:center}
+.acc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:0 25px}
+.acc details{border:0!important;border-radius:0!important;padding:0!important;background:none!important;margin:0!important;box-shadow:none!important}
+.acc details+details{border-top:1px solid var(--line)!important}
+.range{position:static!important}
+.acc summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0;font-size:15px;line-height:22px;font-weight:500;color:var(--ink);cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary::after{content:"";flex:none;width:8px;height:8px;border-right:1.8px solid var(--sub);border-bottom:1.8px solid var(--sub);transform:rotate(45deg);transition:transform .2s;margin:0 4px 4px 0}
+.acc details[open] summary::after{transform:rotate(-135deg);margin-bottom:-4px}
+.acc p{padding:0 0 16px;margin:0;font-size:16px;line-height:24px;color:var(--sub);white-space:pre-line}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}#savedBtn.pulse svg{animation:pulse .5s}
 .group>summary.srow{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -486,7 +495,7 @@ function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;con
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
 const SCREENS={
-item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[T(a,'꼭 해야 하나요?','h'),T(a,PREP[k].need)]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
+item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[a('Accordion',{items:[['꼭 해야 하나요?',PREP[k].need],['가족과 미리 얘기해 두세요',PREP[k].talk],['가서 물어볼 것',PREP[k].ask]]})]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
 hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
 docmap:()=>surface(a=>[T(a,'서류별로 받는 곳과 내는 곳','h'),T(a,'서류 이름을 누르세요. 모든 사람에게 모든 서류가 필요한 건 아니에요.','cap'),...DOCMAP.map((d,i)=>a('InfoCard',{title:d[0],open:i===0,rows:['어디서 받나','언제 받나','어디에 내나','언제 내나'].map((l,j)=>[l,d[1][j]])})),SRC(a,byId('issue')),SRC(a,byId('cremdoc')),SRC(a,byId('report')),SRC(a,byId('asset')),SRC(a,byId('cert')),B(a,'시간 순서로 보기','submit',true)],'docmap'),
 halls:()=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 펼쳐 보세요.','cap'),
@@ -518,8 +527,7 @@ costresult:r=>surface(a=>[T(a,'낮은 금액 순','h'),T(a,r.guests===null?'조�
  T(a,'적은 숫자로 계산한 어림값이에요. 실제 음식은 주문 단위로 정산될 수 있어요. 그 밖의 비용에 넣은 항목이 곳마다 같은지 확인하세요. 낮은 금액이 추천이라는 뜻은 아니에요.','cap'),SRC(a,byId('rights')),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'숫자 고치기','cost')],'costresult'),
 picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,item:[name,help,opts]}=L[n];const cur=data['/picks/'+name],p=PREP[name];
  return surface(a=>[T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
- T(a,'꼭 해야 하나요?','h'),T(a,p.need),...whyBox(a,name),T(a,'가족과 미리 얘기해 두세요','h'),T(a,p.talk),
- T(a,'보통 이런 선택지가 있어요','h'),T(a,opts.map(o=>'• '+o).join('\n')),T(a,'가서 물어볼 것','h'),T(a,p.ask),
+ a('Accordion',{items:[['꼭 해야 하나요?',p.need],['가족과 미리 얘기해 두세요',p.talk],['보통 이런 선택지가 있어요',opts.map(o=>'• '+o).join('\n')],['가서 물어볼 것',p.ask]]}),...whyBox(a,name),
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
  ...(n>0?[a('Button',{label:'이전',quiet:true,action:{event:'picks:'+(n-1)}})]:[]),a('Button',{label:'준비 메모 보기',quiet:true,action:{event:'summary'}}),SRC(a,byId('rights')),...(name==='관'?[SRC(a,byId('coffin'))]:[])],'picks')},
@@ -631,6 +639,7 @@ HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms
  if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
 Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('h2','',c.title),el('p','',c.sub));d.append(el('p','who',c.who),bub);return d},
 Chips:c=>{const d=el('div','chips');c.options.forEach(([l,ev])=>{const b=el('button','',l);b.type='button';b.onclick=()=>act(ev,l,b);d.append(b)});if(c.link){const k=el('button','linkbtn',c.link[0]);k.type='button';k.onclick=()=>act(c.link[1],c.link[0],k);d.append(k)}return d},
+Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.append(el('summary','',q),el('p','',ans));w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
 function render(components){const sid='s'+(++seq);
