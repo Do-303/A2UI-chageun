@@ -648,7 +648,7 @@ function render(components){const sid='s'+(++seq);
  const r=id=>CATALOG[map[id].component](map[id],r);
  const box=el('div','surface');box.append(r('root'));
  const j=el('details','json');j.append(el('summary','','에이전트가 보낸 A2UI 메시지'),el('pre','',JSON.stringify(msgs,null,1)));box.append(j);
- chat.append(box);return box}
+ put(box);return box}
 const STEPS=[['start','상황'],['relation','관계'],['religion','종교'],['day1','지금 할 일'],['submit','서류 제출'],['director','지도사 상담'],['picks','미리 알고 가기'],['flow','3일 흐름'],['manner','상주 예절'],['time','화장 일정'],['after','장례 후'],['halls','장례식장·비용']];
 function nav(cur){const n=document.getElementById('nav');n.innerHTML='';STEPS.forEach(([k,l],i)=>{const b=el('button','',(i+1)+'. '+l);b.type='button';b.setAttribute('aria-current',k===cur);b.onclick=()=>show(k,l);n.append(b)})}
 const FAITH_IDS=['protestant','catholic','buddhist','rite'];
@@ -657,7 +657,7 @@ const ALIAS={hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costre
 let topic=null;let last={key:'start'};
 function setTopic(key){if(key==='answer'||key==='item')return;topic=TOPICS[ALIAS[key]||key]||null;const i=document.getElementById('q');i.placeholder=topic?topic[0]+' 질문':'예: 서류 뭐 챙겨요?';i.setAttribute('aria-label',i.placeholder)}
 let lastQ='';
-function ask(q){lastQ=q;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
+function ask(q){lastQ=q;cursor=null;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
  if(!res.length&&topic&&retrieve(q).length)return show('outside',q,{q,name:topic[0]});
  show('answer',q,res)}
 const CTX={picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',outside:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
@@ -666,10 +666,11 @@ function setChrome(key,arg){const home=key==='start';document.getElementById('to
  document.getElementById('ctxTitle').textContent=CTX[key]||(topic?topic[0]:'차근');
  document.getElementById('ctxStep').textContent=key==='picks'?((arg||0)+1)+' / '+pickList().length:/^est/.test(key)?'수원병원 기준':key==='answer'?'근거 기반':key==='halls'?'기준 · 찾기':'';
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(TAB[key]||'')))}
-function show(key,said,arg){stop();say('');setChrome(key,arg);if(key==='start'){chat.innerHTML='';said=''}setTopic(key==='outside'?'answer':key);if(!['answer','item','outside'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);chat.append(me)}
+function show(key,said,arg){stop();say('');setChrome(key,arg);if(key==='start')cursor=null;if(key==='start'){chat.innerHTML='';said=''}setTopic(key==='outside'?'answer':key);if(!['answer','item','outside'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);put(me)}
  const box=render(SCREENS[key](arg));const k={accident:'start',mine:'relation',family:'relation',family2:'relation',summary:'picks',hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',estimate:'halls',estresult:'halls',faith:'religion',timed:'time'}[key]||key;if(STEPS.some(s=>s[0]===k)){nav(k);const n=document.getElementById('nav'),c=n.querySelector('[aria-current=true]');n.scrollLeft=c.offsetLeft-n.offsetLeft-80}
- (key==='start'?chat.scrollTo({top:0}):chat.scrollTo({top:Math.max(0,(me||box).offsetTop-72),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
-function act(event,label,btn){
+ (key==='start'?chat.scrollTo({top:0}):chat.scrollTo({top:Math.max(0,(me||box).offsetTop-72),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));cursor=null}
+let cursor=null;const put=n=>{if(cursor&&cursor.isConnected){cursor.after(n);cursor=n}else chat.append(n)};
+function act(event,label,btn){cursor=btn&&btn.closest?btn.closest('.surface'):null;
  if(event.startsWith('all:')){lastQ=event.slice(4);return show('answer',label,retrieve(lastQ))}
  if(event==='findhalls'||event==='costcalc'){const fail=m=>{let err=btn.parentNode.querySelector('.err');if(!err){err=el('p','err cap');err.setAttribute('role','alert');btn.before(err)}err.textContent=m};
   if(event==='findhalls'){const q=(data['/area']||'').trim();return q?show('hallsfound',label,q):fail('위치를 적어주세요.')}
