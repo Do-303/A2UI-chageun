@@ -212,7 +212,7 @@ details.group{border-width:.5px;padding:6px 25px}
 #home{width:40px;height:24px;justify-content:flex-start}#home img{width:24px;height:24px}
 #ctxTitle{text-align:center;font-size:15px;line-height:18px;font-weight:600;color:var(--sub)}#ctxStep{text-align:right;padding-right:8px;font-size:13px;color:var(--sub)}
 .welcome .who{margin-bottom:12px}
-.welcome .bubble{border-width:.5px;padding:8px 18px 10px;gap:3px}
+.welcome .bubble{border-width:.5px;padding:12px 18px 8px;gap:6px}
 .welcome h2{font-size:20px;line-height:34px;color:var(--sub)}
 .welcome .bubble p{font-size:14px;line-height:20px;white-space:pre-line}
 .chips{gap:8px;margin-top:12px}
@@ -299,7 +299,7 @@ function retrieve(q,ids){const n=q.replace(/\s/g,'').replace(/원불교/g,'').to
   return{d,hit,score:hit.reduce((s,k)=>s+Math.min(k.length,5),0)}}).filter(r=>r.score>=2).sort((a,b)=>b.score-a.score).slice(0,2)}
 
 /* ───── 3. 음성: audio/<id>.wav(Supertonic) 우선, 없으면 브라우저 음성 ───── */
-const VOICE={start:'많이 경황이 없으시죠. 어떤 도움이 필요하세요?',
+const VOICE={start:'삼가 고인의 명복을 빕니다. 경황이 없으실 텐데, 차근차근 함께 볼게요. 무엇이 가장 궁금하신가요?',
 relation:'고인과 어떤 관계인지 알려주세요.',
 religion:'장례를 어떤 방식으로 치를지 골라주세요.',
 faith:'종교 의식은 시간을 먼저 정해야 해요. 안내된 곳에 연락해 주세요.',
@@ -616,7 +616,7 @@ mine:k=>surface(a=>[T(a,'관계: '+k,'cap'),T(a,'확인해 두세요','h'),T(a,R
 director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안내하는 것','h'),T(a,'• 장례 절차와 일정\n• 안치·염습 방법과 장례용품\n• 조문객 접대 준비와 예법\n• 장례 후 제례 일정, 사망신고 등'),T(a,'상담 전에 가족과 정할 것','h'),a('CheckBox',{label:'종교와 집안 방식'}),a('CheckBox',{label:'화장 또는 매장, 모실 곳'}),a('CheckBox',{label:'예상 조문객 수와 빈소 크기'}),a('CheckBox',{label:'예산'}),T(a,'지도사에게 물어볼 것','h'),...(data.faith?FAITH[data.faith].ask.map(l=>a('CheckBox',{label:l})):[]),a('CheckBox',{label:'총비용에 포함된 것과 추가 비용은 무엇인가요?'}),a('CheckBox',{label:'환불·변경 조건은 어떻게 되나요? (표준약관 확인)'}),a('CheckBox',{label:'입관과 발인은 몇 시인가요?'}),a('CheckBox',{label:'화장 예약은 누가 하나요?'}),SRC(a,byId('director')),B(a,'다음: 미리 알고 가기','picks:0',true)],'director'),
 flow:()=>surface(a=>[T(a,'일반적인 3일장 흐름','h'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',what:'염습 → 입관 → 성복(상복 갖추기) → 조문',faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
-start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 궁금하신가요?',sub:'어려워하시는게 당연해요.\n지금 가장 먼저 알고 싶으신 걸 편하게 골라보세요.'}),
+start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 궁금하신가요?',sub:'삼가 고인의 명복을 빕니다.\n경황이 없으실 텐데, 차근차근 함께 볼게요.'}),
  a('Chips',{options:[['장례식장에서 무엇을 정하나요','picks:0'],['비용이 얼마나 드나요','estimate'],['장례식장은 어떻게 정하나요','halls'],['생각이 잘 안 나요','flow']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
@@ -679,7 +679,7 @@ HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms
  const ul=el('ul','prices');[['빈소 하루',lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
  d.append(top,ul);if(c.note)d.append(el('p','cap',c.note));const row=el('div','row');const tel=el('a','link','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
  if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
-Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('h2','',c.title),el('p','',c.sub));d.append(el('p','who',c.who),bub);return d},
+Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('p','',c.sub),el('h2','',c.title));d.append(el('p','who',c.who),bub);return d},
 Chips:c=>{const d=el('div','chips');c.options.forEach(([l,ev])=>{const b=el('button','',l);b.type='button';b.onclick=()=>act(ev,l,b);d.append(b)});if(c.link){const k=el('button','linkbtn',c.link[0]);k.type='button';k.onclick=()=>act(c.link[1],c.link[0],k);d.append(k)}return d},
 Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.append(el('summary','',q),el('p','',ans));w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
