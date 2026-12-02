@@ -172,6 +172,7 @@ header #home{border:0;background:none;padding:0;min-height:0}
 .save{flex:none;width:40px;height:40px;min-height:40px!important;padding:0!important;border:0!important;background:transparent!important;border-radius:9999px!important;color:var(--sub)!important;display:grid;place-items:center}
 .save.on{color:var(--pri)!important}.save:active{background:var(--soft)!important}
 .toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,12px);background:var(--pri);color:#fff;font-size:14px;line-height:20px;padding:10px 16px;border-radius:9999px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center;z-index:20}
+#chat{scroll-behavior:auto}.me,.surface{animation:rise .28s ease-out}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@media(prefers-reduced-motion:reduce){.me,.surface{animation:none}}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}#savedBtn.pulse svg{animation:pulse .5s}
 .group>summary.srow{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -628,7 +629,7 @@ function setChrome(key,arg){const home=key==='start';document.getElementById('to
  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===(TAB[key]||'')))}
 function show(key,said,arg){stop();say('');setChrome(key,arg);if(key==='start'){chat.innerHTML='';said=''}setTopic(key==='outside'?'answer':key);if(!['answer','item','outside'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);chat.append(me)}
  const box=render(SCREENS[key](arg));const k={accident:'start',mine:'relation',family:'relation',family2:'relation',summary:'picks',hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',estimate:'halls',estresult:'halls',faith:'religion',timed:'time'}[key]||key;if(STEPS.some(s=>s[0]===k)){nav(k);const n=document.getElementById('nav'),c=n.querySelector('[aria-current=true]');n.scrollLeft=c.offsetLeft-n.offsetLeft-80}
- chat.scrollTop=(me||box).offsetTop-8}
+ (key==='start'?chat.scrollTo({top:0}):chat.scrollTo({top:Math.max(0,(me||box).offsetTop-72),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}))}
 function act(event,label,btn){
  if(event.startsWith('all:')){lastQ=event.slice(4);return show('answer',label,retrieve(lastQ))}
  if(event==='findhalls'||event==='costcalc'){const fail=m=>{let err=btn.parentNode.querySelector('.err');if(!err){err=el('p','err cap');err.setAttribute('role','alert');btn.before(err)}err.textContent=m};
