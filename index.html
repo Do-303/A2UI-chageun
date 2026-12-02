@@ -603,7 +603,7 @@ costresult:r=>surface(a=>[T(a,'낮은 금액 순','h'),T(a,r.guests===null?'조�
  ...(r.budget!==null&&!r.rows.some(x=>x.total<=r.budget)?[T(a,'예산 안에 드는 곳이 없어요. 빼도 되는 항목을 물어보세요.')]:[]),
  T(a,'적은 숫자로 계산한 어림값이에요. 실제 음식은 주문 단위로 정산될 수 있어요. 그 밖의 비용에 넣은 항목이 곳마다 같은지 확인하세요. 낮은 금액이 추천이라는 뜻은 아니에요.','cap'),SRC(a,byId('rights')),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'숫자 고치기','cost')],'costresult'),
 picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,item:[name,help,opts]}=L[n];const cur=data['/picks/'+name],p=PREP[name];const j=data._just;data._just=null;
- return surface(a=>[...(j?[T(a,'✓ '+j[0]+'을(를) 준비 메모 “'+(j[1]?'가서 물어볼 것':'가족과 미리 정할 것')+'”에 넣었어요. 다음 항목이에요.','done')]:[]),T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
+ return surface(a=>[...(j?[T(a,'✓ '+j[0]+eul(j[0])+' 준비 메모 “'+(j[1]?'가서 물어볼 것':'가족과 미리 정할 것')+'”에 넣었어요. 다음 항목이에요.','done')]:[]),T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
  a('Accordion',{items:[['꼭 해야 하나요?',p.need],['가족과 미리 얘기해 두세요',p.talk],['보통 이런 선택지가 있어요',opts],['가서 물어볼 것',p.ask]]}),...whyBox(a,name),
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
@@ -665,6 +665,7 @@ answer:res=>res.length?surface(a=>[T(a,'확인한 안내에서 찾았어요','ca
 
 /* ───── 5. 렌더러: 카탈로그에 있는 부품만 그림 ───── */
 let chat=document.querySelector('.view');const data={};let seq=0;
+const eul=w=>{const c=w.charCodeAt(w.length-1)-0xAC00;return c>=0&&c<11172&&c%28?'을':'를'};/* 받침 있으면 을, 없으면 를 */
 const brk=t=>String(t).replace(/([^\d\s][.?!])[ \t]+(?=\S)/g,'$1\n');/* 문장마다 줄바꿈 */
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=tag==='p'?brk(text):text;return e};
 function askCall(name,label,num){stop();say('');const d=document.getElementById('call');
