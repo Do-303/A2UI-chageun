@@ -163,8 +163,10 @@ footer .linkbtn{font-size:12px;margin-left:6px}
 .welcome .bubble{background:var(--soft);border:1px solid var(--line);border-radius:24px;padding:17px 25px;display:flex;flex-direction:column;gap:8px}
 .welcome h2{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;font-weight:700}
 .welcome .bubble p{font-size:16px;line-height:24px;color:var(--sub)}
-.chips{display:flex;flex-direction:column;align-items:flex-end;gap:8px;margin-top:32px}
-.chips .linkbtn{margin-top:8px}
+.chips{display:flex;flex-direction:row;flex-wrap:wrap;align-items:flex-start;justify-content:flex-start;gap:8px;margin-top:12px}
+.chips button:not(.linkbtn){align-self:auto;width:auto;flex:1 1 auto;font-size:13px;letter-spacing:-.3px;padding:8px 12px;min-height:38px;white-space:nowrap}
+@media(max-width:370px){.chips button:not(.linkbtn){font-size:12px;padding:8px 10px;letter-spacing:-.4px}}
+.chips .linkbtn{flex-basis:100%;text-align:left;margin-top:8px}
 header #home{border:0;background:none;padding:0;min-height:0}
 .brand small{display:inline!important}
 .save{flex:none;width:40px;height:40px;min-height:40px!important;padding:0!important;border:0!important;background:transparent!important;border-radius:9999px!important;color:var(--sub)!important;display:grid;place-items:center}
