@@ -150,9 +150,18 @@ class Handler(SimpleHTTPRequestHandler):
         if self.path == "/api/health":
             cfg = config()
             return self.send_json(200, {"ready": not cfg["problem"], "provider": cfg["provider"], "model": cfg["model"], "problem": cfg["problem"]})
-        if self.path.startswith(("/.env", "/.git", "/.claude")) or self.path.split("?")[0].endswith(".py"):
+        if not self.public_ok(path):
             return self.send_error(404)
         return super().do_GET()
+
+    @staticmethod
+    def public_ok(path):
+        """배포해도 괜찮은 파일만 보여줌. 인코딩(%2E 등)을 풀고 검사."""
+        p = urllib.parse.unquote(path).replace("\\", "/")
+        parts = [x for x in p.split("/") if x]
+        if any(x.startswith(".") or x in ("tests", "__pycache__") for x in parts):
+            return False
+        return not p.lower().endswith((".py", ".pyc", ".md", ".zip", ".yaml", ".yml", ".env", ".toml"))
 
     def do_POST(self):
         if self.path != "/api/answer":

@@ -495,6 +495,13 @@ p.tip{background:var(--warn-bg);color:var(--warn)!important;border:1px solid var
 #mic img{width:24px;height:24px;filter:brightness(0) saturate(100%)}
 #tabs{background:var(--head);border-top:1px solid var(--line)}#tabs button{color:var(--muted)}#tabs button[aria-current=true]{color:var(--ink)}
 .typebar{background:var(--bg)}
+/* 첫 화면: 소개와 목록을 하나의 시트로 이어 붙임 (어느 탭 안에서 그려져도 끊기지 않게) */
+.Column>.pond-welcome,.Column>.pond-list{flex:0 0 100%!important;margin-inline:0!important;width:100%}
+.pond-intro{background:var(--bg)!important;padding:22px 24px 0!important;margin-top:-24px}
+.Column>.pond-welcome+.pond-list{margin-top:-12px!important}
+.pond-list{background:var(--bg)!important;padding:13px 24px 20px!important;margin-top:0!important;border-radius:0 0 24px 24px}
+.pond-horizon{border-radius:0}
+.view:not([data-k="start"]) .Column>.pond-welcome,.view:not([data-k="start"]) .Column>.pond-list{margin-inline:-24px!important;width:calc(100% + 48px)!important;flex-basis:calc(100% + 48px)!important;max-width:none}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
