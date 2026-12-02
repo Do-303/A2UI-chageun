@@ -2,7 +2,7 @@ from playwright.sync_api import sync_playwright
 with sync_playwright() as p:
     b=p.chromium.launch(**({'executable_path':'/usr/bin/google-chrome'} if __import__('os').path.exists('/usr/bin/google-chrome') else {}));g=b.new_page(viewport={'width':390,'height':844});errs=[]
     g.on('pageerror',lambda e:errs.append(str(e)));g.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','index.html'))+'');g.set_default_timeout(5000)
-    L=lambda:g.locator('.surface').last
+    L=lambda:g.locator('.view:not([hidden]) .surface').last
     c=lambda n:L().get_by_role('button',name=n,exact=not n.startswith('방금 돌')).click()
     head=lambda:L().inner_text().split('\n')[0]
     shot=lambda n:(L().evaluate("e=>e.scrollIntoView()"),g.screenshot(path=f'/tmp/{n}.png'))
