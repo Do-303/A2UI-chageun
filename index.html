@@ -434,10 +434,71 @@ header#top .top-actions button{font-size:11px;min-height:36px}
 .header-saved{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0}
 .header-saved svg{width:22px;height:22px}
 #ctxStep{padding-right:0}
+/* ───── 피그마 "디자인 변경" 페이지 반영 (연못 다크, 2026-12-02 저녁) ───── */
+:root{--bg:#1b1e21;--card:#222529;--soft:#222529;--input:#222529;--head:#141618;
+ --ink:#f0ecea;--sub:#c7c2c0;--muted:#8c8a8a;--line:rgba(240,236,234,.38);
+ --pri:#e6d2d0;--on-pri:#17181a;--warn-bg:#2b211a;--warn:#f2d5b8}
+body{background:var(--head)}.app{background:var(--head)}
+header#ctx{background:var(--head);padding:24px 24px 17px;border-bottom:1px solid var(--line);grid-template-columns:auto 1fr auto}
+#home{display:flex;align-items:center;gap:8px;width:auto;height:auto;font-size:13px;line-height:18px;color:var(--sub);text-decoration:none}
+#home img{width:16px;height:16px;filter:invert(.85)}
+#ctxTitle{font-size:13px;line-height:18px;font-weight:400;color:var(--ink)}#ctxStep{font-size:13px;color:var(--sub)}
+main#views{background:var(--head)}
+.view{background:var(--bg);border-radius:24px 24px 0 0;padding:16px 24px 33px}
+.view[data-k="start"]{background:transparent;border-radius:0}
+.Column{gap:12px 8px}
+.Column>p.cap:first-child{font-size:13px;line-height:18px;color:var(--pri)}
+.Column>.hello,.row>.hello{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;color:var(--ink)}
+.Column>p:not(.h):not(.hello):not(.cap):not(.big):not(.next):not(.done):not(.tip){font-size:16px;line-height:24px;color:var(--sub)}
+.Column>p.h{font-size:15px;line-height:22px;font-weight:500;color:var(--ink)}
+.cap{color:var(--sub)}
+/* 설명 묶음: 한 장의 카드에 모두 펼쳐서, 구분선으로 나눔 */
+.acc{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important;padding:13px 25px!important;gap:0!important}
+.acc details{background:none!important;border:0!important;border-radius:0!important;padding:0!important}
+.acc details+details{border:0!important;border-top:1px solid var(--line)!important;border-radius:0!important;background:none!important;margin-top:10px!important;padding:10px 0 0!important}
+.acc summary{padding:0 0 8px!important;font-size:15px!important;line-height:22px;font-weight:500!important;color:var(--ink)!important;pointer-events:none}
+.acc summary::after{display:none!important}
+.acc p{font-size:16px!important;line-height:24px!important;color:var(--sub)!important;padding:0!important}
+.acc .opt{background:var(--card);border:1px solid var(--line);color:var(--ink)}.acc .opt.picked{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
+.acc .optwrap .opts{padding:2px 0 8px}.acc .opthelp{background:#2a2d31!important;color:var(--ink)!important}.acc .optwrap,.acc .optwrap *{pointer-events:auto}
+/* 접는 카드 (장례식장 기준 등) */
+details.group,details.hallcost,details.price,.saved,.ai,.range,.InfoCard,.hall{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important}
+details.group{padding:16px 20px!important}
+details.group>summary{font-size:18px;line-height:26px;font-weight:600;color:var(--ink)!important}
+details.group>p.h{font-size:16px;color:var(--ink)}details.group>p:not(.h):not(.cap){font-size:16px;line-height:24px;color:var(--sub)}
+/* 권리·근거 안내 */
+details.src,details.src[open]{background:var(--warn-bg)!important;border:1px solid var(--line)!important;border-radius:16px!important;padding:12px 17px!important;color:var(--warn)!important;font-size:13px;line-height:18px}
+details.src summary{color:var(--warn)!important;font-size:13px!important}
+p.tip{background:var(--warn-bg);color:var(--warn)!important;border:1px solid var(--line);border-radius:16px}
+/* 선택 버튼: 어두운 알약, 누르면 연분홍 */
+.Column>button:not(.pri):not(.quiet):not(.save),.choice button,.chips button:not(.linkbtn){background:var(--card);border:1px solid var(--line);color:var(--ink);font-size:15px;line-height:22px;font-weight:500;padding:9px 17px;min-height:40px}
+.Column>button.picked,.choice button.picked{background:var(--pri)!important;border-color:var(--pri)!important;color:var(--on-pri)!important}
+.Column>button.picked::before,.choice button.picked::before{filter:invert(1) brightness(.2)}
+.Column>button.pri:not(.picked){background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:9999px;padding:13px 24px;font-size:15px;font-weight:500}
+.Column>button.quiet{color:var(--pri)}
+/* 비용: 넣을 항목은 체크 알약 */
+.CheckBox.toggle{display:inline-flex;flex:0 0 auto!important;width:auto;background:var(--card)!important;border:1px solid var(--line)!important;border-radius:12px!important;padding:8px 12px!important;font-size:14px;color:var(--ink)}
+.CheckBox input{accent-color:var(--pri)}
+.slider input{accent-color:var(--pri)}.slider .ends{color:var(--sub)}
+.range .big{color:var(--pri)!important}
+/* 질문·답 */
+.me{background:var(--pri)!important;color:var(--on-pri)!important;border-radius:20px!important;font-size:16px;line-height:24px;padding:9px 17px}
+.aiAns{font-family:var(--serif);font-size:20px;line-height:30px;color:var(--ink)}
+.fb button,.Column .fb button{border:1px solid var(--line)!important;border-radius:9999px!important;padding:6px 14px!important;font-size:13px!important;color:var(--ink)!important}
+/* 입력 도크: 알약 입력 + 연분홍 원형 마이크 */
+#form{background:var(--bg);border-top:1px solid var(--line);padding:17px 24px 16px;gap:8px}
+.inbox{background:var(--card)!important;border:1px solid var(--line)!important;padding:9px 17px!important}
+.inbox input,#form .inbox input{font-size:16px!important;line-height:22px!important;color:var(--ink)!important}
+.inbox input::placeholder{color:var(--muted)}.inbox small{display:none}
+#send{display:none!important}
+#mic{width:48px;height:48px;min-height:48px;border-radius:9999px;background:var(--pri)!important;border:0}
+#mic img{width:24px;height:24px;filter:brightness(0) saturate(100%)}
+#tabs{background:var(--head);border-top:1px solid var(--line)}#tabs button{color:var(--muted)}#tabs button[aria-current=true]{color:var(--ink)}
+.typebar{background:var(--bg)}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
-<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/chev-left.svg" width="24" height="24" alt=""></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
+<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/back.svg" width="16" height="16" alt=""><span>처음</span></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="views"><div class="view" data-tab="start" aria-live="polite"></div><div class="view" data-tab="picks:0" aria-live="polite" hidden></div><div class="view" data-tab="estimate" aria-live="polite" hidden></div><div class="view" data-tab="halls" aria-live="polite" hidden></div><div class="view" data-tab="saved" aria-live="polite" hidden></div></main>
 <div id="form"><label class="inbox"><input id="q" aria-label="질문" placeholder="궁금한 점을 적거나 말로 물어보세요" autocomplete="off"><small>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.</small></label><button id="send" type="button" aria-label="보내기"><img src="assets/send.svg" width="20" height="20" alt=""></button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
@@ -758,7 +819,7 @@ const SCREENS={
 item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[a('Accordion',{items:[['꼭 해야 하나요?',PREP[k].need],['가족과 미리 얘기해 두세요',PREP[k].talk],['가서 물어볼 것',PREP[k].ask]]})]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
 hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
 docmap:()=>surface(a=>[T(a,'서류별로 받는 곳과 내는 곳','h'),T(a,'서류 이름을 누르세요. 모든 사람에게 모든 서류가 필요한 건 아니에요.','cap'),...DOCMAP.map((d,i)=>a('InfoCard',{title:d[0],open:i===0,rows:['어디서 받나','언제 받나','어디에 내나','언제 내나'].map((l,j)=>[l,d[1][j]])})),SRC(a,byId('issue')),SRC(a,byId('cremdoc')),SRC(a,byId('report')),SRC(a,byId('asset')),SRC(a,byId('cert')),B(a,'시간 순서로 보기','submit',true)],'docmap'),
-halls:o=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 펼쳐 보세요.','cap'),
+halls:o=>surface(a=>[T(a,'어떤 기준으로 정할까요?','hello'),T(a,'필요한 안내를 펼쳐서 먼저 확인해 보세요.'),
  a('Group',{title:'사람들은 이런 기준으로 정해요',open:false,children:[
   T(a,'① 고인이 계신 곳과 가까운지','h'),T(a,'돌아가신 병원에 장례식장이 있으면 따로 옮기지 않아도 돼요. 조문객이 대중교통이나 차로 오기 쉬운지, 주차가 되는지도 봐요.'),
   T(a,'② 빈소 크기가 맞는지','h'),T(a,'오실 분이 몇 명쯤인지에 맞춰요. 빈소가 크면 하루 사용료도 올라가요.'),
@@ -935,7 +996,7 @@ Chips:c=>{
  });
  if(c.link){const [label,event]=c.link;const button=el('button','linkbtn',label);button.type='button';button.onclick=()=>act(event,label,button);list.append(button)}
  return list},
-Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');let body;if(Array.isArray(ans)){body=el('div','optwrap');const row=el('div','opts'),help=el('p','opthelp');help.hidden=true;body.append(row,help);ans.forEach(([o,h,src])=>{const b=el('button','opt',o);b.type='button';b.onclick=()=>{const on=b.classList.contains('picked');row.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked'));if(on||!h){help.hidden=true;return}b.classList.add('picked');help.textContent=brk(h);help.append(el('small','osrc','출처: '+src));help.hidden=false};row.append(b)});const tip=el('p','cap','선택지를 누르면 설명이 나와요.');body.prepend(tip)}else body=el('p','',ans);d.append(el('summary','',q),body);w.append(d)});return w},
+Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.open=true;let body;if(Array.isArray(ans)){body=el('div','optwrap');const row=el('div','opts'),help=el('p','opthelp');help.hidden=true;body.append(row,help);ans.forEach(([o,h,src])=>{const b=el('button','opt',o);b.type='button';b.onclick=()=>{const on=b.classList.contains('picked');row.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked'));if(on||!h){help.hidden=true;return}b.classList.add('picked');help.textContent=brk(h);help.append(el('small','osrc','출처: '+src));help.hidden=false};row.append(b)});const tip=el('p','cap','선택지를 누르면 설명이 나와요.');body.prepend(tip)}else body=el('p','',ans);d.append(el('summary','',q),body);w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
 function inline(build){const c=[];let i=0;const add=(component,props={})=>{const id='c'+(i++);c.push({id,component,...props});return id};const kids=build(add);const map=Object.fromEntries(c.map(x=>[x.id,x]));const r=id=>CATALOG[map[id].component](map[id],r);return CATALOG.Column({children:kids},r)}
