@@ -244,6 +244,17 @@ details.src summary{padding-left:24px;background:url(assets/info2.svg) no-repeat
 #mic{width:35px;height:35px;min-height:35px}#mic img{width:20px;height:20px}
 #tabs button{font-size:13px;line-height:18px;font-weight:400}#tabs button svg{width:24px;height:24px}
 #tabs button[aria-current=true]{font-weight:500}
+details.hallcost{padding:0 16px 0 20px!important;border-width:.5px!important;display:block}
+details.hallcost>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:12px 0;cursor:pointer}details.hallcost>summary::-webkit-details-marker{display:none}
+details.hallcost>summary::after{content:"";flex:none;width:24px;height:24px;background:url(assets/chev-down.svg) no-repeat center/24px;transition:transform .2s}details.hallcost[open]>summary::after{transform:rotate(180deg)}
+.hn2{flex:1;min-width:0;display:flex;flex-direction:column}.hn2 .h{margin:0}.hsub{font-size:13px;line-height:18px;color:var(--sub)}
+details.hallcost .tag{font-size:12px;padding:2px 8px;border-width:.5px}details.hallcost .save{width:30px;height:30px}
+.hbody{padding:0 0 14px;display:flex;flex-direction:column;gap:8px;border-top:.5px solid var(--line)}.hbody .prices{margin:8px 0 0}
+.hrow{display:flex;align-items:center;gap:16px}
+.hrow .tel{font-size:15px;line-height:22px;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.hrow .more{border:0;background:none;padding:0;min-height:0;font-size:15px;line-height:22px;color:var(--sub);display:inline-flex;align-items:center;gap:2px}
+.hrow .more::after{content:"";width:18px;height:18px;background:url(assets/chev-down.svg) no-repeat center/18px;transition:transform .2s}.hrow .more.open::after{transform:rotate(180deg)}
+.hdetail{order:9;background:var(--soft);border-radius:16px;padding:12px 16px}.hdetail .Column{gap:8px}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></header>
@@ -678,15 +689,22 @@ SavedItem:c=>{const d=el('div','saved');const cb=el('input');cb.type='checkbox';
  d.append(el('p','h',c.title),el('p','',c.text),el('p','cap',c.from+' · '+c.at+' 보관'),lab,del);if(c.done)d.classList.add('done');return d},
 RegionPicker:c=>{const f=el('fieldset','choice');f.append(el('legend','','지역'));c.open.forEach(r=>{const b=el('button','picked',r);b.type='button';b.setAttribute('aria-pressed','true');f.append(b)});
  c.soon.forEach(r=>{const b=el('button','soon',r+' · 준비 중');b.type='button';b.disabled=true;b.title='시연(MVP)에서는 아직 열리지 않았어요';f.append(b)});return f},
-HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const top=el('div','row');top.append(el('p','h',c.name),el('span','tag '+(c.type==='공설'?'pub':''),c.type+' · '+c.gu),CATALOG.SaveButton({key:'hall:'+c.name,title:c.name,text:c.type+' · '+c.gu+' · 빈소 하루 '+lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')+' · 안치실 하루 '+won(c.anchi)+' · 전화 '+c.tel,from:'장례식장 (e하늘 2026-12-02)'}));
- const ul=el('ul','prices');[['빈소 하루',lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
- d.append(top,ul);if(c.note)d.append(el('p','cap',c.note));const row=el('div','row');const tel=el('a','link','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
- if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
+HallCost:c=>{const d=el('details','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const range=lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'');
+ const sm=el('summary');const nm=el('div','hn2');nm.append(el('p','h',c.name),el('span','hsub',c.type+' · '+c.gu+' · 빈소 하루 '+won(lo[1])+(c.rooms.length>1?'부터':'')));
+ const sv=CATALOG.SaveButton({key:'hall:'+c.name,title:c.name,text:c.type+' · '+c.gu+' · 빈소 하루 '+range+' · 안치실 하루 '+won(c.anchi)+' · 전화 '+c.tel,from:'장례식장 (e하늘 2026-12-02)'});sv.addEventListener('click',e=>e.preventDefault());
+ sm.append(nm,sv);d.append(sm);
+ const body=el('div','hbody');const ul=el('ul','prices');[['빈소 하루',range],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
+ body.append(ul);if(c.note)body.append(el('p','cap',c.note));const row=el('div','hrow');const tel=el('a','tel','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
+ if(c.detail!=null){const b=el('button','more','자세히');b.type='button';b.setAttribute('aria-expanded','false');let box=null;
+  b.onclick=()=>{if(!box){const x=HALLS[c.detail];box=el('div','hdetail');box.append(inline(a=>[T(a,x.addr,'cap'),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]}))]));body.append(box);box.hidden=true}
+   box.hidden=!box.hidden;b.setAttribute('aria-expanded',String(!box.hidden));b.classList.toggle('open',!box.hidden)};row.append(b)}
+ body.append(row);d.append(body);return d},
 Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('p','',c.sub),el('h2','',c.title));d.append(el('p','who',c.who),bub);return d},
 Chips:c=>{const d=el('div','chips');c.options.forEach(([l,ev])=>{const b=el('button','',l);b.type='button';b.onclick=()=>act(ev,l,b);d.append(b)});if(c.link){const k=el('button','linkbtn',c.link[0]);k.type='button';k.onclick=()=>act(c.link[1],c.link[0],k);d.append(k)}return d},
 Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.append(el('summary','',q),el('p','',ans));w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
+function inline(build){const c=[];let i=0;const add=(component,props={})=>{const id='c'+(i++);c.push({id,component,...props});return id};const kids=build(add);const map=Object.fromEntries(c.map(x=>[x.id,x]));const r=id=>CATALOG[map[id].component](map[id],r);return CATALOG.Column({children:kids},r)}
 function render(components){const sid='s'+(++seq);
  const msgs=[{createSurface:{surfaceId:sid,catalogId:'chageun-v1'}},{updateComponents:{surfaceId:sid,components}}];
  const map=Object.fromEntries(components.map(c=>[c.id,c]));

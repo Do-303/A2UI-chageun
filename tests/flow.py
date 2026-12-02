@@ -23,6 +23,6 @@ with sync_playwright() as p:
     # questions keep a way back
     g.reload();start();c('가서 정할게요');g.fill('#q','수의 얼마야');g.click('#send');c('하던 안내 이어가기');assert '2/12' in head()
     g.fill('#q','관 가격');g.click('#send');c('미리 알고 가기에서 보기');assert L().locator('.hello').inner_text()=='관';shot('f3')
-    g.click('#home');L().get_by_role('button',name='장례식장은 어떻게').click();L().get_by_text('지금 장례식장을 구해야 해요').click();assert L().locator('.hallcost').count()==6;L().locator('.hallcost').first.get_by_role('button',name='자세히').click();c('다음: 미리 알고 가기');assert '1/' in head()
+    g.click('#home');L().get_by_role('button',name='장례식장은 어떻게').click();L().get_by_text('지금 장례식장을 구해야 해요').click();assert L().locator('.hallcost').count()==6;h=L().locator('.hallcost').first;h.locator('summary').click();h.get_by_role('button',name='자세히').click();assert '요금 (일부)' in h.inner_text()
     g.click('#home');shot('f0')
     g.set_viewport_size({'width':360,'height':640});g.reload();g.screenshot(path='/tmp/f4.png');print(errs,g.evaluate('document.body.scrollWidth'))
