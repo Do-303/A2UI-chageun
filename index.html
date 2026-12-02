@@ -167,6 +167,13 @@ footer .linkbtn{font-size:12px;margin-left:6px}
 .chips .linkbtn{margin-top:8px}
 header #home{border:0;background:none;padding:0;min-height:0}
 .brand small{display:inline!important}
+.save{flex:none;width:40px;height:40px;min-height:40px!important;padding:0!important;border:0!important;background:transparent!important;border-radius:9999px!important;color:var(--sub)!important;display:grid;place-items:center}
+.save.on{color:var(--pri)!important}.save:active{background:var(--soft)!important}
+.toast{position:fixed;left:50%;bottom:150px;transform:translate(-50%,12px);background:var(--pri);color:#fff;font-size:14px;line-height:20px;padding:10px 16px;border-radius:9999px;opacity:0;pointer-events:none;transition:.2s;max-width:90%;text-align:center;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}#savedBtn.pulse svg{animation:pulse .5s}
+.group>summary.srow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.srcrow{display:flex;align-items:flex-start;gap:4px}.srcrow>details{flex:1;min-width:0}
 .row>.hello{font-family:var(--serif);font-size:24px;line-height:34px;letter-spacing:-.4px;font-weight:700;margin:0}.row>p.h{font-size:15px;font-weight:500;line-height:22px}
 .chips button.linkbtn{border:0;background:none;padding:0;min-height:0;font-size:13px;line-height:18px;font-weight:400;color:var(--sub)}
 .choice{gap:8px}.choice legend{font-size:15px;font-weight:500;line-height:22px}
@@ -307,7 +314,7 @@ function surface(build,voice){const c=[];let i=0;
  const col=add('Column',{children:kids});c.push({id:'root',component:'Card',child:col});return c}
 const T=(a,text,variant='body')=>a('Text',{text,variant});
 const B=(a,label,event,primary)=>a('Button',{label,primary,action:{event}});
-const SRC=(a,d)=>a('SourceCard',{title:d.title,body:d.body,source:d.src,url:d.url});
+const SRC=(a,d)=>a('SrcRow',{children:[a('SourceCard',{title:d.title,body:d.body,source:d.src,url:d.url}),a('SaveButton',{key:'doc:'+(d.id||d.title),title:d.title,text:d.body,from:'근거 · '+d.src})]});
 const byId=id=>DOCS.find(d=>d.id===id);
 const FAITH={
 '개신교(기독교)':{id:'protestant',call:'다니던 교회의 담당 목회자',days:['임종예배 (교회와 상의)','입관예배','발인(장례)예배 → 화장·하관 때 예배'],visit:'보통 분향과 절 대신 헌화하고 묵념이나 기도를 해요.',ask:['예배 시간과 장소는 어떻게 정하나요?','분향·절 대신 헌화를 준비해 주실 수 있나요?'],src:'민간 안내 · 장례식장 예절 (예배 순서는 교회에 확인)',url:'https://glasswallet.com/calculate/funeral-cost/funeral-etiquette/'},
@@ -435,8 +442,8 @@ const WHY={
  ['지금 같은 모습은','검은 양복에 완장을 차고 가슴에 리본을 다는 방식은 1934년 일제 의례준칙에서 시작됐다는 지적이 있어요.'],
  ['지금 기준은','건전가정의례준칙은 상복을 따로 마련하지 않고, 한복이면 흰색, 양복이면 검은색으로 입고 가슴에 상장을 달거나 두건을 쓰게 해요. 부득이하면 평상복도 돼요. 꼭 빌리지 않아도 된다는 뜻이에요.']],
  src:['mourningdress']}};
-const whyBox=(a,k)=>{const w=WHY[k];if(!w)return[];return[a('Group',{title:w.title,open:false,children:[...w.parts.flatMap(([l,t])=>[T(a,l,'h'),T(a,t)]),...w.src.map(id=>SRC(a,byId(id)))]})]};
-const guideBox=(a,k)=>{const g=GUIDE[k];if(!g)return[];return[a('Group',{title:g.title,open:false,children:[...g.diff.flatMap(([l,t])=>[T(a,l,'h'),T(a,t)]),T(a,'좋은 걸 고르는 이유','h'),T(a,g.why),T(a,'생각해 볼 점','h'),T(a,g.think),T(a,'이렇게 물어보세요','h'),...g.ask.map(q=>a('CheckBox',{label:q})),...g.src.map(id=>SRC(a,byId(id)))]})]};
+const whyBox=(a,k)=>{const w=WHY[k];if(!w)return[];return[a('Group',{title:w.title,open:false,save:SAVE(a,'why:'+k,w.title,w.parts.map(([l,t])=>l+': '+t).join('\n'),'왜 그렇게 하나요'),children:[...w.parts.flatMap(([l,t])=>[T(a,l,'h'),T(a,t)]),...w.src.map(id=>SRC(a,byId(id)))]})]};
+const guideBox=(a,k)=>{const g=GUIDE[k];if(!g)return[];return[a('Group',{title:g.title,open:false,save:SAVE(a,'guide:'+k,k+' · '+g.title,g.diff.map(([l,t])=>l+': '+t).join('\n')+'\n물어볼 것: '+g.ask.join(' / '),'미리 알고 가기'),children:[...g.diff.flatMap(([l,t])=>[T(a,l,'h'),T(a,t)]),T(a,'좋은 걸 고르는 이유','h'),T(a,g.why),T(a,'생각해 볼 점','h'),T(a,g.think),T(a,'이렇게 물어보세요','h'),...g.ask.map(q=>a('CheckBox',{label:q})),...g.src.map(id=>SRC(a,byId(id)))]})]};
 const pickList=()=>PICKS.flatMap(([when,items])=>items.map(item=>({when,item}))).filter(x=>!(x.item[0]==='유골함'&&data['/picks/장례 방식']==='매장'));
 /* 보관함: 나중에 다시 볼 것. 이 기기 브라우저에만 저장(서버로 보내지 않음) */
 const Saved=(()=>{let mem=[];const read=()=>{try{return JSON.parse(localStorage.getItem('chageun_saved')||'[]')}catch(e){return mem}};
@@ -444,6 +451,7 @@ const Saved=(()=>{let mem=[];const read=()=>{try{return JSON.parse(localStorage.
  return{list:read,has:k=>read().some(x=>x.key===k),
   toggle:c=>{const l=read();const i=l.findIndex(x=>x.key===c.key);if(i>=0)l.splice(i,1);else l.unshift({key:c.key,title:c.title,text:c.text,from:c.from,at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});write(l)},
   done:(k,v)=>{const l=read();const x=l.find(x=>x.key===k);if(x){x.done=v;write(l)}},remove:k=>write(read().filter(x=>x.key!==k))}})();
+function toast(m){let t=document.getElementById('toast');if(!t){t=el('div','toast');t.id='toast';t.setAttribute('role','status');document.querySelector('.app').append(t)}t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200);const tb=document.getElementById('savedBtn');tb.classList.remove('pulse');void tb.offsetWidth;tb.classList.add('pulse')}
 function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;const n=Saved.list().length;let g=b.querySelector('.badge');if(!g){g=el('span','badge');b.append(g)}g.textContent=n;g.hidden=!n}
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
@@ -504,7 +512,7 @@ estimate:()=>surface(a=>[T(a,'비용 예시 보기','h'),T(a,'경기도의료원
 estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+' · 예산 '+r.budget+'만원','cap'),
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
  ...(r.fit?[]:[T(a,'빈소 크기, 음식 양, 제단 꽃처럼 줄일 수 있는 항목을 상담 때 물어보세요.')]),
- ...r.tiers.flatMap(t=>[T(a,t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),'h'),a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]),
+ ...r.tiers.flatMap(t=>[TS(a,t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),'h','est:'+t.name+':'+r.g+':'+r.way,'비용 예시 '+t.name+' (조문객 '+r.g+'명 · '+r.way+')','약 '+won(t.total)+'\n'+t.rows.map(([l,v])=>l+' '+won(v)).join('\n'),'비용 예시 · 수원병원 가격표'),a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]),
  T(a,(r.off.length?'직접 뺀 항목: '+r.off.join(', ')+'. ':'')+'원래 합계에 없는 것: 상복, 제사상, '+(r.way==='화장'?'유골함(가격표에 없음), 화장장 이용료, ':'')+'모실 곳 비용. 음식은 50인분 가격으로 어림했어요. 장례식장 한 곳의 가격표로 만든 예시라서, 실제 계약 금액과 달라요.','cap'),
  SRC(a,byId('rights')),SRC(a,byId('findhall')),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'조건 바꾸기','estimate'),B(a,'준비 메모 보기','summary',true),B(a,'처음으로','start')],'estresult'),
 
@@ -557,7 +565,7 @@ DateTimeInput:c=>{const i=el('input','DateTimeInput');i.type='datetime-local';i.
 SourceCard:c=>{const d=el('details','src');d.append(el('summary','','근거: '+c.title),el('p','',c.body));const a=el('a','',c.source+' ↗');a.href=c.url;a.target='_blank';a.rel='noopener';d.append(a);return d},
 Day:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title),el('p','cap',c.l1||'진행 순서'),el('p','',c.what),...(c.faith?[el('p','cap','종교 의식 예시'),el('p','',c.faith)]:[]),el('p','cap',c.l2||'내가 할 일'),el('p','',c.todo));return d},
 TextField:c=>{const l=el('label','field');l.append(el('span','',c.label));const i=el('input');i.type='text';i.maxLength=40;if(c.inputType==='number')i.inputMode='decimal';i.value=data[c.value.path]||'';i.oninput=()=>data[c.value.path]=i.value.trim();l.append(i);return l},
-Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;d.append(el('summary','',c.title));c.children.forEach(k=>d.append(r(k)));return d},
+Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.save){sm.classList.add('srow');sm.textContent='';sm.append(el('span','',c.title),r(c.save))}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
 PriceList:c=>{const u=el('ul','prices');c.rows.forEach(([l,v])=>{const li=el('li');li.append(el('span','',l));v.split(/ \/ |\. /).forEach(t=>li.append(el('strong','',t.replace(/\.$/,''))));u.append(li)});return u},
 InfoCard:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title));c.rows.forEach(([l,v])=>d.append(el('p','cap',l),el('p','',v)));return d},
 MapView:c=>{const f=el('iframe','map');f.title=c.title;f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?output=embed&hl=ko&q='+encodeURIComponent(c.query);return f},
@@ -575,14 +583,16 @@ AiSummary:c=>{const d=el('div','ai');if(!/^https?:$/.test(location.protocol)||!c
   d.replaceChildren(el('p','cap','AI가 아래 근거로 정리했어요'),el('p','aiAns',j.answer),...(j.next?[el('p','cap','다음 할 일: '+j.next)]:[]))})
  .catch(()=>d.replaceChildren(el('p','cap','AI 정리가 안 돼서 자료 원문으로 보여드려요.'))).finally(()=>clearTimeout(t));return d},
 Feedback:()=>{const d=el('div','fb');d.append(el('span','cap','이 답이 도움이 됐나요?'));[['도움이 됐어요','up'],['아쉬워요','down']].forEach(([l])=>{const b=el('button','',l);b.type='button';b.onclick=()=>d.replaceChildren(el('span','cap','알려주셔서 고마워요.'));d.append(b)});return d},
-SaveButton:c=>{const b=el('button','save');b.type='button';const up=()=>{const on=Saved.has(c.key);b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" fill="currentColor" fill-opacity="0" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span>'+(on?'보관됨':'보관')+'</span>';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?c.title+' 보관함에서 빼기':c.title+' 보관함에 넣기')};b.onclick=()=>{Saved.toggle(c);up()};up();return b},
+SaveButton:c=>{const b=el('button','save');b.type='button';const up=()=>{const on=Saved.has(c.key);b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="'+(on?'currentColor':'none')+'"/></svg>';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?c.title+' 보관함에서 빼기':c.title+' 보관함에 넣기');b.title=on?'보관함에 있어요':'보관함에 넣기'};
+ b.onclick=e=>{e.stopPropagation();e.preventDefault();Saved.toggle(c);up();toast(Saved.has(c.key)?'보관함에 넣었어요. 아래 보관함에서 볼 수 있어요.':'보관함에서 뺐어요.')};up();return b},
+SrcRow:(c,r)=>{const e=el('div','srcrow');c.children.forEach(k=>e.append(r(k)));return e},
 Row:(c,r)=>{const e=el('div','row');c.children.forEach(k=>e.append(r(k)));return e},
 SavedItem:c=>{const d=el('div','saved');const cb=el('input');cb.type='checkbox';cb.checked=!!c.done;cb.onchange=()=>{Saved.done(c.key,cb.checked);d.classList.toggle('done',cb.checked)};const lab=el('label','CheckBox');lab.append(cb,el('span','',c.title+' · 다 했어요'));
  const del=el('button','quiet','지우기');del.type='button';del.onclick=()=>{Saved.remove(c.key);d.remove()};
  d.append(el('p','h',c.title),el('p','',c.text),el('p','cap',c.from+' · '+c.at+' 보관'),lab,del);if(c.done)d.classList.add('done');return d},
 RegionPicker:c=>{const f=el('fieldset','choice');f.append(el('legend','','지역'));c.open.forEach(r=>{const b=el('button','picked',r);b.type='button';b.setAttribute('aria-pressed','true');f.append(b)});
  c.soon.forEach(r=>{const b=el('button','soon',r+' · 준비 중');b.type='button';b.disabled=true;b.title='시연(MVP)에서는 아직 열리지 않았어요';f.append(b)});return f},
-HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const top=el('div','row');top.append(el('p','h',c.name),el('span','tag '+(c.type==='공설'?'pub':''),c.type+' · '+c.gu));
+HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const top=el('div','row');top.append(el('p','h',c.name),el('span','tag '+(c.type==='공설'?'pub':''),c.type+' · '+c.gu),CATALOG.SaveButton({key:'hall:'+c.name,title:c.name,text:c.type+' · '+c.gu+' · 빈소 하루 '+lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')+' · 안치실 하루 '+won(c.anchi)+' · 전화 '+c.tel,from:'장례식장 (e하늘 2026-12-02)'}));
  const ul=el('ul','prices');[['빈소 하루',lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
  d.append(top,ul);if(c.note)d.append(el('p','cap',c.note));const row=el('div','row');const tel=el('a','link','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
  if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
