@@ -70,6 +70,7 @@ button,.link,.chip,.CheckBox,summary{-webkit-tap-highlight-color:transparent;tra
 .Column>button.picked::before,.choice button.picked::before{content:"✓ "}
 .choice{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}.choice legend{font-weight:700;margin-bottom:8px;width:100%}.choice button{flex:1;min-width:88px}.choice button.picked{background:var(--pri)!important;color:#fff!important;border-color:var(--pri)!important}.slider input{width:100%;accent-color:var(--pri)}.ai{border-left:3px solid var(--pri);background:var(--soft);border-radius:10px;padding:10px 14px}.ai:empty{display:none}.ai p{margin:2px 0}.aiAns{font-size:18px;font-weight:600;line-height:1.5}.fb{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fb button{min-height:40px;padding:4px 12px;font-size:15px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px}.row>:first-child{flex:1;min-width:0;margin:0}.save{flex:none;display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:4px 10px!important;font-size:13px!important;border-radius:999px!important;color:var(--sub)!important;background:transparent!important;width:auto!important}.save.on{color:var(--pri)!important;border-color:var(--pri)!important}.save.on svg path{fill-opacity:1}.saved{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.saved p{margin:0}.saved.done>p{color:var(--sub)}.saved .quiet{align-self:flex-end;min-height:36px}
+.hallcost{border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}.hallcost p{margin:0}.tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--sub);white-space:nowrap}.tag.pub{border-color:var(--pri);color:var(--pri)}.choice button.soon{opacity:.45;cursor:not-allowed;flex:none;min-width:0;font-size:13px}
 .range{position:sticky;bottom:0;background:var(--card);border:2px solid var(--pri);border-radius:16px;padding:12px 16px;margin-top:8px}.range p{margin:2px 0}
 #call{margin:auto;width:min(340px,calc(100vw - 32px));border:0;border-radius:20px;padding:24px 20px 20px;text-align:center;background:var(--card);color:var(--ink)}#call::backdrop{background:rgba(0,0,0,.5)}
 #call-title{font-size:22px;font-weight:700}#call-name{font-size:15px;color:var(--sub);margin-top:8px}#call-num{font-size:24px;font-weight:700;margin:6px 0 18px}
@@ -283,8 +284,8 @@ const PREP={
 '관':{need:'필요해요. 화장인지 매장인지에 따라 종류가 달라요.',talk:'관에 쓸 예산의 범위',ask:'우리 장례 방식에 맞는 관인지, 넣으면 안 되는 물건'},
 '유골함':{need:'화장하면 필요해요. 모실 곳에 따라 크기와 재질 조건이 달라요.',talk:'유골을 어디에 모실지',ask:'가격, 모실 곳에서 받는 크기와 재질'},
 '운구 차량':{need:'장례식장에서 화장장이나 장지로 이동할 때 필요해요.',talk:'함께 이동할 가족이 몇 명인지',ask:'거리별 요금, 버스와 리무진 가격'}};
-/* 비용 예시: 경기도의료원 수원병원 가격표(2026-12-01 확인) 값만 사용. 단위 만원 */
-const EST={room:{30:['빈소 26평',26],50:['빈소 33평',33],100:['빈소 50평',50]},meal50:86.8,
+/* 비용 예시: 경기도의료원 수원병원 가격표(2026-12-02 원문 대조) 값만 사용. 단위 만원 */
+const EST={room:{30:['빈소 26평(30석)',26],50:['빈소 33평(50석)',33],100:['빈소 50평(80석)',50]},meal50:86.8,
  tiers:[['실속',{sui:['수의 5호 · 저마 기계직',34],gwan:['관 · 화장용 0.6치 특관',16],altar:['제단 꽃 1호',30],car:['운구 · 앰뷸런스(수원)',9]}],
   ['보통',{sui:['수의 3호 · 수제직+방적사 대마',115.7],gwan:['관 · 화장용 0.6치 특관',16],altar:['제단 꽃 3호',70],car:['운구 · 40인승 버스',49]}],
   ['여유',{sui:['수의 1호 · 대마 수직',166.8],gwan:['관 · 화장용 1.0치 왕관',32],altar:['제단 꽃 5호',100],car:['운구 · 40인승 버스',49]}]]};
@@ -292,7 +293,7 @@ const OPT=[['meal','조문객 음식(식대)'],['altar','제단 꽃'],['sui','�
 const inc=k=>data['/est/inc/'+k]!==false;
 function estimateTiers(){const g=+data['/est/guests']||50,way=data['/est/way']||'화장',budget=+data['/est/budget']||800;
  const[rn,rp]=EST.room[g],meal=Math.round(EST.meal50*g/50*10)/10;
- const tiers=EST.tiers.map(([name,t])=>{const rows=[[rn+' · 2일',rp*2],...(inc('meal')?[['조문객 음식 · '+g+'명 어림',meal]]:[]),['염습(입관)',30],...(inc('sui')?[t.sui]:[]),way==='매장'?['관 · 매장용 1.5치 + 횡대',46.4]:t.gwan,...(inc('altar')?[t.altar]:[]),...(inc('photo')?[['영정사진',7]]:[]),...(inc('car')?[t.car]:[])];
+ const tiers=EST.tiers.map(([name,t])=>{const rows=[[rn+' · 2일',rp*2],...(inc('meal')?[['조문객 음식 · '+g+'명 어림',meal]]:[]),['염습(입관)',30],['안치료 · 44시간 어림',15.4],['입관 부속용품 · 병원 안내 평균',26],...(inc('sui')?[t.sui]:[]),way==='매장'?['관 · 매장용 1.5치 + 횡대',46.4]:t.gwan,...(inc('altar')?[t.altar]:[]),...(inc('photo')?[['영정사진',7]]:[]),...(inc('car')?[t.car]:[])];
   return{name,rows,total:Math.round(rows.reduce((s,r)=>s+r[1],0)*10)/10}});
  const fit=tiers.filter(t=>t.total<=budget).pop(),off=OPT.filter(([k])=>!inc(k)).map(o=>o[1].split(' (')[0]);return{g,way,budget,tiers,fit,off}}
 let estWatch=null;const changed=()=>estWatch&&estWatch();
@@ -307,11 +308,21 @@ const DOCMAP=[
 ['보험·은행·연금에 낼 서류',['각 기관에 필요한 서류 목록을 먼저 요청','목록을 확인한 뒤. 사망진단서는 부수를 계산해 두기','해당 보험사·금융회사·연금기관','기관마다 달라서 확인 필요']]];
 const HALLS=[
 {name:'경기도의료원 수원병원 장례식장',meal:true,addr:'경기도 수원시 장안구 수성로245번길 69',tels:[['장례식장','031-888-0744']],note:'공식 안내에 0745번도 있어요.',
-prices:[['빈소 26평 · 표시된 수용 인원 30명','하루 26만원 (2일이면 52만원)'],['빈소 33평(견적 화면은 35평형) · 50명','하루 33만원 (2일이면 66만원)'],['빈소 50평 · 100명','하루 50만원 (2일이면 100만원)'],['빈소 84평 · 150명','하루 84만원 (2일이면 168만원)'],['안치료','시간당 3,500원'],['염습비(입관비)','1회 30만원. 사고·야간 입관은 40만원'],['기본 장식 제단 (영정장식 포함)','1호 30만원 · 2호 50만원 · 3호 70만원 · 4호 90만원 · 5호 100만원'],['조리음식 (식대) · 50인분 기준','약 86만 8천원'],['수의 · 관','수의 34만~166만 8천원. 관 16만~33만 6천원'],['감면','국가유공자·기초생활수급자(고인 본인)는 안치실+접객실 사용료 30%. 증빙서류 필요']],
+prices:[['빈소 26평 · 표시된 수용 인원 30명','하루 26만원 (2일이면 52만원)'],['빈소 33평 · 50명','하루 33만원 (2일이면 66만원)'],['빈소 50평 · 80명','하루 50만원 (2일이면 100만원)'],['빈소 84평 · 120명','하루 84만원 (2일이면 168만원)'],['안치료','시간당 3,500원 (병원 안내 평균 44시간이면 15만 4천원)'],['장례용품 부속품 (명정·관보·한지 등)','병원 안내 평균 약 26만원'],['염습비(입관비)','1회 30만원. 사고·야간 입관은 40만원'],['기본 장식 제단 (영정장식 포함)','1호 30만원 · 2호 50만원 · 3호 70만원 · 4호 90만원 · 5호 100만원'],['조리음식 (식대) · 50인분 기준','약 86만 8천원'],['수의 · 관','수의 34만~166만 8천원. 관 16만~33만 6천원'],['감면','국가유공자·기초생활수급자(고인 본인)는 안치실+접객실 사용료 30%. 증빙서류 필요']],
 priceSrc:[['시설 요금·감면','https://medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=721'],['안치·염습·제단','https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=749']],src:'경기도의료원 수원병원',url:'https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=703'},
 {name:'수원시연화장 장례식장',addr:'경기도 수원시 영통구 광교호수로 278',tels:[['장례식장 접수','031-228-2401'],['장례서비스팀','031-218-6560']],note:'공식 페이지마다 안내 번호가 달라 두 번호를 함께 적었어요.',
-prices:[['특실 81평 · 표시된 수용 인원 88명','하루 관내 50만원 / 관외 100만원'],['준특실 70평 · 74명','하루 관내 40만원 / 관외 80만원'],['다른 크기의 빈소','앱에서 확인하지 못했어요. 전화로 물어보세요.'],['염습실 (1회)','관내 15만원 / 관외 25만원'],['염습비 (1회, 일반)','10만원. 특수·꽃입관은 금액이 달라요.'],['감면','수급자·유공자 감면이 있어요. 조건은 전화로 확인하세요.']],
+prices:[['특실 81평 · 표시된 수용 인원 88명','하루 관내 50만원 / 관외 100만원'],['준특실 70평 · 74명','하루 관내 40만원 / 관외 80만원'],['62평 · 68명','하루 관내 35만원 / 관외 70만원'],['일반실 52평 · 52명','하루 관내 25만원 / 관외 50만원'],['일반실 45평 · 48명','하루 관내 20만원 / 관외 40만원'],['일반실 37평 · 28명','하루 관내 15만원 / 관외 30만원'],['안치실 (하루)','관내 4만 5천원 / 관외 6만원'],['염습실 (1회)','관내 15만원 / 관외 25만원'],['염습비 (1회, 일반)','10만원. 특수·꽃입관은 금액이 달라요.'],['감면','관내 수급자·유공자로 1년 이상 거주했으면 전액, 그 밖의 수급자·유공자는 50% (빈소·안치실은 12시간 넘으면 하루로 계산)']],
 priceSrc:[['시설 사용 요금','https://www.suwonudc.co.kr/suwonyhj/PageLink.do?menuNo=010000&subMenuNo=011000&thirdMenuNo=&link=forward%3A%2FPageContent.do&tempParam1=']],src:'수원도시공사 · 수원시연화장',url:'https://www.suwonudc.co.kr/suwonyhj'}];
+/* 수원시 장례식장 빈소 하루(24시간) 사용료, 만원. e하늘 장사정보시스템 화면에서 2026-12-02 확인. 관외 요금 제외 */
+const EHANEUL='https://web1.15774129.go.kr/portal/esky/fnlfac/fac_list.do?menuId=M0001000100000000&facilitygroupcd=TBC0700001';
+const AREA_HALLS=[
+ {name:'수원시연화장장례식장',type:'공설',gu:'영통구',tel:'031-228-2401',rooms:[[37,15],[45,20],[52,25],[62,35],[70,40],[81,50]],anchi:4.5,note:'수원 시민(관내) 요금. 관외는 두 배예요.',detail:1},
+ {name:'경기도의료원 수원병원장례식장',type:'공설',gu:'장안구',tel:'031-888-0744',rooms:[[26,26],[33,33],[50,50],[84,84]],anchi:8.4,detail:0},
+ {name:'(주)중앙병원장례식장',type:'사설',gu:'권선구',tel:'031-231-8888',rooms:[[30,40],[70,72],[70,76],[95,96]],anchi:6},
+ {name:'수원덕산병원장례식장',type:'사설',gu:'권선구',tel:'031-686-2900',rooms:[[30,55],[32,60],[32,65],[35,75],[89,180]],anchi:9.6},
+ {name:'아주대학병원장례식장',type:'사설',gu:'영통구',tel:'031-219-6654',rooms:[[35,60],[40,69.6],[46,86.4],[50,96],[70,158.4],[80,187.2],[100,261.6],[140,362.4],[170,398.4]],anchi:10.8},
+ {name:'성빈센트병원 장례식장',type:'사설',gu:'팔달구',tel:'031-249-8444',rooms:[[36,62.4],[37,69.6],[56,109.2],[60,121.2],[70,144]],anchi:9.6}];
+const NATION_AVG={room:64.4,anchi:8.2};
 const PRICE_PAGE='https://www.medical.or.kr/suwon/contentsInfo.do?brd_mgrno=0&menu_no=749';
 const ITEMS={
 '수의':{re:/수의(?!사)/,what:'고인에게 마지막으로 입혀드리는 옷이에요.',range:'34만~166만 8천원',rows:[['1호 · 대마100% 수직','166만 8천원'],['2호 · 수제직 대마100','136만 1천원'],['3호 · 수제직+방적사 대마100','115만 7천원'],['4호 · 수제직+방적사 대마100','42만 5천원'],['5호 · 저마100% 기계직(25수)','34만원']],ask:'원산지·소재, 기본 비용에 포함되는지'},
@@ -324,7 +335,7 @@ const ITEMS={
 '운구 차량':{re:/차량|버스|리무진|운구/,what:'고인과 가족이 화장장이나 장지로 이동하는 차예요.',range:'버스 49만원',rows:[['40인승 버스 · 수원 화장장까지 (톨게이트·주차비 별도)','49만원'],['앰뷸런스 운구 · 수원지역','9만원']],ask:'거리별 요금, 리무진 가격'}};
 const GUIDE={
 '수의':{title:'호수(번호)마다 뭐가 다른가요?',diff:[['소재','대마는 삼베, 저마는 모시예요. 둘 다 식물에서 얻은 마 섬유예요.'],['짜는 방식','손으로 짰는지(수직·수제직), 기계로 짰는지(기계직)에 따라 값이 크게 달라요. 손이 많이 갈수록 비싸요.'],['실','실을 손으로 자았는지, 기계로 뽑았는지(방적사)도 달라요. 대마 실은 손으로 만들기 어려워 비싸요.']],
- why:'마지막으로 좋은 옷을 입혀 드리고 싶은 마음, 손으로 만든 국산 삼베의 귀함 때문에 높은 호수를 고르기도 해요.',
+ why:'마지막으로 좋은 옷을 입혀 드리고 싶은 마음, 손으로 짠 삼베의 귀함 때문에 높은 호수를 고르기도 해요. 참고로 수원병원 가격표의 수의는 모두 실은 수입산이고 짜고 바느질한 곳은 국내예요.',
  think:'삼베 수의만 전통은 아니에요. 예전에는 고인이 평소 입던 좋은 옷을 입히기도 했어요. 화장하면 수의도 함께 타요. 평소 옷을 입힌다면 화장할 수 있는 소재인지 확인하세요 (합성섬유는 안 돼요).',
  ask:['견본이나 사진을 보여주세요.','소재와 원산지는 어디인가요?','손으로 짠 건가요, 기계로 짠 건가요?','기본 상품에 이미 수의가 들어 있나요?'],src:['shroud','complaint']},
 '관':{title:'관마다 뭐가 다른가요?',diff:[['두께','치는 두께 단위예요. 1치는 약 3cm라서 0.6치는 약 1.8cm, 1.0치는 약 3cm, 1.5치는 약 4.5cm예요. 두꺼울수록 비싸요.'],['화장용·매장용','화장할 때는 얇은 관을 주로 쓰고, 매장할 때는 두꺼운 관을 써요.'],['횡대','매장할 때 관 위를 덮는 나무판이에요. 관과 따로 값을 받아요.']],
@@ -356,8 +367,8 @@ function updSaved(){const b=document.getElementById('savedBtn');if(b){const n=Sa
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
 const SCREENS={
-item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[T(a,'꼭 해야 하나요?','h'),T(a,PREP[k].need)]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-01에 확인했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
-hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-01에 검색으로 확인했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
+item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[T(a,'꼭 해야 하나요?','h'),T(a,PREP[k].need)]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
+hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
 docmap:()=>surface(a=>[T(a,'서류별로 받는 곳과 내는 곳','h'),T(a,'서류 이름을 누르세요. 모든 사람에게 모든 서류가 필요한 건 아니에요.','cap'),...DOCMAP.map((d,i)=>a('InfoCard',{title:d[0],open:i===0,rows:['어디서 받나','언제 받나','어디에 내나','언제 내나'].map((l,j)=>[l,d[1][j]])})),SRC(a,byId('issue')),SRC(a,byId('cremdoc')),SRC(a,byId('report')),SRC(a,byId('asset')),SRC(a,byId('cert')),B(a,'시간 순서로 보기','submit',true)],'docmap'),
 halls:()=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 펼쳐 보세요.','cap'),
  a('Group',{title:'사람들은 이런 기준으로 정해요',open:false,children:[
@@ -368,13 +379,17 @@ halls:()=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 �
   T(a,'⑤ 외부 용품이나 상조를 쓸 수 있는지','h'),T(a,'장례식장은 용품 구매를 강요할 수 없어요. 그래도 실제로 막는 민원이 많아서, 계약 전에 물어보는 게 좋아요.'),
   T(a,'여러 장례 안내에서 공통으로 말하는 기준을 정리했어요. 공식 순위가 아니에요.','cap'),SRC(a,byId('rights')),SRC(a,byId('complaint'))]}),
  a('Group',{title:'지금 장례식장을 구해야 해요',open:false,children:[
-  T(a,'수원에서 공식 사이트로 확인한 2곳','h'),T(a,'전체 목록이나 추천 순서가 아니에요.','cap'),...HALLS.map((x,n)=>B(a,x.name,'hall:'+n)),
+  a('RegionPicker',{open:['수원시'],soon:['서울','성남시','용인시','화성시','고양시','부산','대구','그 밖의 지역']}),
+  T(a,'시연(MVP)용으로 수원시만 열려 있어요. 다른 지역은 e하늘 장사정보시스템에서 가격을 볼 수 있어요.','cap'),a('LinkButton',{label:'e하늘에서 우리 지역 장례식장 가격 보기',url:EHANEUL}),
+  T(a,'수원시 장례식장 · 빈소 하루 요금 낮은 순','h'),T(a,'가장 작은 빈소 기준이에요. 전국 평균은 하루 약 '+won(NATION_AVG.room)+'이에요 (e하늘, 587곳 평균).','cap'),
+  ...[...AREA_HALLS].sort((x,y)=>x.rooms[0][1]-y.rooms[0][1]).map(h=>a('HallCost',h)),
+  T(a,'e하늘 장사정보시스템에 장례식장이 올린 가격이에요 (2026-12-02 확인). 순서는 추천이 아니라 가격순이에요. 계약 전에 꼭 다시 확인하세요.','cap'),
   T(a,'다른 곳은 지도에서 찾기','h'),a('TextField',{label:'위치 (예: 시·구·동)',value:{path:'/area'}}),B(a,'이 위치로 찾기','findhalls'),
   T(a,'전화로 물어볼 것','h'),a('CheckBox',{label:'지금 빈소와 안치실을 쓸 수 있나요?'}),a('CheckBox',{label:'빈소 크기별 하루 사용료와 식대는 얼마인가요?'}),a('CheckBox',{label:'외부 용품이나 상조를 써도 되나요?'}),
   B(a,'내가 알아본 금액 비교하기','cost'),SRC(a,byId('findhall'))]}),
  B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'비용 예시 보기','estimate')],'halls'),
 hallsfound:q=>surface(a=>{const e=encodeURIComponent(q+' 장례식장');const local=/수원|장안|영통|권선|팔달/.test(q);return[T(a,q+' 근처 장례식장','h'),a('MapView',{title:q+' 장례식장 지도',query:q+' 장례식장'}),T(a,'지도에는 적은 위치가 Google에 전달돼요. 지도가 안 보이면 아래 버튼을 누르세요.','cap'),a('LinkButton',{label:'네이버 지도에서 찾기',url:'https://map.naver.com/p/search/'+e}),a('LinkButton',{label:'카카오맵에서 찾기',url:'https://map.kakao.com/?q='+e}),
- ...(local?[T(a,'수원에서 공식 사이트로 확인한 2곳','h'),T(a,'전체 목록도, 가까운 순서도 아니에요. 2026-12-01에 확인했어요.','cap'),...HALLS.map((x,n)=>B(a,x.name+' 요금 보기','hall:'+n))]:[T(a,'이 지역의 전화번호는 앱에 아직 없어요. 지도에서 확인하세요.')]),T(a,'가격은 공식 사이트에서','h'),a('LinkButton',{label:'e하늘 장사정보시스템 열기',url:'https://www.ehaneul.go.kr'}),T(a,'전화할 때 물어보세요','h'),a('CheckBox',{label:'지금 안치와 빈소 이용이 가능한가요?'}),a('CheckBox',{label:'빈소 하루 사용료와 1인 식대는 얼마인가요?'}),a('CheckBox',{label:'음식 최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'외부 음식·용품 반입 조건은요?'}),B(a,'금액·식대 비교하기','cost',true),B(a,'위치 다시 적기','halls'),SRC(a,byId('findhall'))]},'hallsfound'),
+ ...(local?[T(a,'수원에서 공식 사이트로 확인한 2곳','h'),T(a,'전체 목록도, 가까운 순서도 아니에요. 2026-12-02에 확인했어요.','cap'),...HALLS.map((x,n)=>B(a,x.name+' 요금 보기','hall:'+n))]:[T(a,'이 지역의 전화번호는 앱에 아직 없어요. 지도에서 확인하세요.')]),T(a,'가격은 공식 사이트에서','h'),a('LinkButton',{label:'e하늘 장사정보시스템 열기',url:'https://www.ehaneul.go.kr'}),T(a,'전화할 때 물어보세요','h'),a('CheckBox',{label:'지금 안치와 빈소 이용이 가능한가요?'}),a('CheckBox',{label:'빈소 하루 사용료와 1인 식대는 얼마인가요?'}),a('CheckBox',{label:'음식 최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'외부 음식·용품 반입 조건은요?'}),B(a,'금액·식대 비교하기','cost',true),B(a,'위치 다시 적기','halls'),SRC(a,byId('findhall'))]},'hallsfound'),
 cost:()=>surface(a=>[T(a,'금액·식대 비교','h'),T(a,'가격표나 전화로 확인한 금액을 적으세요. 최대 3곳이에요.','cap'),a('TextField',{label:'조문객 수 (몰라도 돼요, 비워두세요)',inputType:'number',value:{path:'/cost/guests'}}),a('TextField',{label:'우리 예산 (만원, 선택)',inputType:'number',value:{path:'/cost/budget'}}),
  ...[1,2,3].map(n=>a('Group',{title:'장례식장 '+n+(n>1?' (선택)':''),open:n===1,children:HF.map(f=>a('TextField',{label:f[1],inputType:f[2],value:{path:'/cost/'+n+'/'+f[0]}}))})),
  B(a,'비교하기','costcalc',true),B(a,'장례식장 찾기','halls')],'cost'),
@@ -399,7 +414,7 @@ summary:()=>surface(a=>{const all=pickList().map(x=>x.item[0]);
 saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나중에 다시 볼 것을 모아 뒀어요. 이 휴대폰 브라우저에만 저장되고, 어디로도 보내지 않아요.','cap'),
  ...(l.length?l.map(x=>a('SavedItem',x)):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
-estimate:()=>surface(a=>[T(a,'비용 예시 보기','h'),T(a,'경기도의료원 수원병원 가격표(2026-12-01 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
+estimate:()=>surface(a=>[T(a,'비용 예시 보기','h'),T(a,'경기도의료원 수원병원 가격표(2026-12-02 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
  a('ChoicePicker',{label:'조문객은 몇 분쯤 오실까요?',options:[['30','30명쯤'],['50','50명쯤'],['100','100명쯤']],value:{path:'/est/guests'},def:'50'}),
  a('ChoicePicker',{label:'장례 방식',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
@@ -409,7 +424,7 @@ estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+'
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
  ...(r.fit?[]:[T(a,'빈소 크기, 음식 양, 제단 꽃처럼 줄일 수 있는 항목을 상담 때 물어보세요.')]),
  ...r.tiers.flatMap(t=>[T(a,t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),'h'),a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]),
- T(a,(r.off.length?'직접 뺀 항목: '+r.off.join(', ')+'. ':'')+'원래 합계에 없는 것: 안치료(시간당 3,500원), 상복, '+(r.way==='화장'?'유골함(가격표에 없음), 화장장 이용료, ':'')+'모실 곳 비용. 음식은 50인분 가격으로 어림했어요. 장례식장 한 곳의 가격표로 만든 예시라서, 실제 계약 금액과 달라요.','cap'),
+ T(a,(r.off.length?'직접 뺀 항목: '+r.off.join(', ')+'. ':'')+'원래 합계에 없는 것: 상복, 제사상, '+(r.way==='화장'?'유골함(가격표에 없음), 화장장 이용료, ':'')+'모실 곳 비용. 음식은 50인분 가격으로 어림했어요. 장례식장 한 곳의 가격표로 만든 예시라서, 실제 계약 금액과 달라요.','cap'),
  SRC(a,byId('rights')),SRC(a,byId('findhall')),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'조건 바꾸기','estimate'),B(a,'준비 메모 보기','summary',true),B(a,'처음으로','start')],'estresult'),
 
 submit:()=>surface(a=>[T(a,'언제, 어디에 내나요?','h'),B(a,'서류별로 보기','docmap'),
@@ -486,6 +501,12 @@ Row:(c,r)=>{const e=el('div','row');c.children.forEach(k=>e.append(r(k)));return
 SavedItem:c=>{const d=el('div','saved');const cb=el('input');cb.type='checkbox';cb.checked=!!c.done;cb.onchange=()=>{Saved.done(c.key,cb.checked);d.classList.toggle('done',cb.checked)};const lab=el('label','CheckBox');lab.append(cb,el('span','',c.title+' · 다 했어요'));
  const del=el('button','quiet','지우기');del.type='button';del.onclick=()=>{Saved.remove(c.key);d.remove()};
  d.append(el('p','h',c.title),el('p','',c.text),el('p','cap',c.from+' · '+c.at+' 보관'),lab,del);if(c.done)d.classList.add('done');return d},
+RegionPicker:c=>{const f=el('fieldset','choice');f.append(el('legend','','지역'));c.open.forEach(r=>{const b=el('button','picked',r);b.type='button';b.setAttribute('aria-pressed','true');f.append(b)});
+ c.soon.forEach(r=>{const b=el('button','soon',r+' · 준비 중');b.type='button';b.disabled=true;b.title='시연(MVP)에서는 아직 열리지 않았어요';f.append(b)});return f},
+HallCost:c=>{const d=el('div','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const top=el('div','row');top.append(el('p','h',c.name),el('span','tag '+(c.type==='공설'?'pub':''),c.type+' · '+c.gu));
+ const ul=el('ul','prices');[['빈소 하루',lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'')],['안치실 하루',won(c.anchi)]].forEach(([l,v])=>{const li=el('li');li.append(el('span','',l),el('strong','',v));ul.append(li)});
+ d.append(top,ul);if(c.note)d.append(el('p','cap',c.note));const row=el('div','row');const tel=el('a','link','전화 '+c.tel);tel.href='tel:'+c.tel.replace(/-/g,'');row.append(tel);
+ if(c.detail!=null){const b=el('button','quiet','자세히');b.type='button';b.onclick=()=>act('hall:'+c.detail,c.name,b);row.append(b)}d.append(row);return d},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
 function render(components){const sid='s'+(++seq);
