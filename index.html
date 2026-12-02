@@ -256,6 +256,7 @@ details.hallcost .tag{font-size:12px;padding:2px 8px;border-width:.5px}details.h
 .hrow .more::after{content:"";width:18px;height:18px;background:url(assets/chev-down.svg) no-repeat center/18px;transition:transform .2s}.hrow .more.open::after{transform:rotate(180deg)}
 .hdetail{order:9;background:var(--soft);border-radius:16px;padding:12px 16px}.hdetail .Column{gap:8px}
 .group>summary.srow>span{flex:1;min-width:0}.group>summary.srow .save{width:30px;height:30px}
+p{white-space:pre-line}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></header>
@@ -645,7 +646,8 @@ answer:res=>res.length?surface(a=>[T(a,'확인한 안내에서 찾았어요','ca
 
 /* ───── 5. 렌더러: 카탈로그에 있는 부품만 그림 ───── */
 let chat=document.querySelector('.view');const data={};let seq=0;
-const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const brk=t=>String(t).replace(/([^\d\s][.?!])[ \t]+(?=\S)/g,'$1\n');/* 문장마다 줄바꿈 */
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=tag==='p'?brk(text):text;return e};
 function askCall(name,label,num){stop();say('');const d=document.getElementById('call');
  document.getElementById('call-name').textContent=name+' · '+label;document.getElementById('call-num').textContent=num;
  document.getElementById('call-go').href='tel:'+num.replace(/-/g,'');d.showModal();document.getElementById('call-no').focus()}
