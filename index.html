@@ -262,6 +262,20 @@ details.src>summary{display:flex;align-items:center;min-height:0;padding-top:4px
 .fb{gap:10px}.fb .cap{font-size:12px}
 .fb button,.Column .fb button{border:0!important;background:none!important;padding:0!important;min-height:0!important;font-size:12px!important;line-height:18px;color:var(--muted)!important;text-decoration:none;font-weight:400;flex:none!important;width:auto}
 .fb button:active{color:var(--ink)!important;transform:none}
+/* 가독성 + 새 부품 */
+summary:focus{outline:none}summary:focus-visible{outline:2px solid var(--sub);outline-offset:2px;border-radius:12px}
+details[open]>summary{color:var(--ink)!important;font-weight:600}
+details.group>p.h{font-size:16px;line-height:24px;font-weight:600;color:var(--ink);margin:18px 0 4px}
+details.group>p.h:first-of-type{margin-top:4px}
+details.group>p:not(.h):not(.cap){font-size:15px;line-height:24px;color:var(--sub);margin:0}
+details.group>p.cap{font-size:12px;line-height:18px;color:var(--muted);margin-top:14px}
+details.group{padding-bottom:6px}details.group[open]{padding-bottom:18px}
+.acc p{font-size:15px;line-height:24px;color:var(--sub);padding:2px 0 16px}
+.opts{display:flex!important;flex-direction:row!important;flex-wrap:wrap;gap:8px;padding:4px 0 16px}.opts>.opt{flex:none!important;width:auto!important}
+.opt{background:var(--soft);border:.5px solid var(--line);border-radius:9999px;padding:4px 14px;font-size:14px;line-height:20px;color:var(--ink)}
+.Column>p.done{background:var(--soft);border-radius:12px;padding:8px 12px;font-size:13px;line-height:18px;color:var(--ink)}
+p.tip{background:var(--warn-bg);color:var(--warn)!important;border-radius:12px;padding:8px 12px;font-size:13px!important;line-height:19px!important;margin-top:8px!important}
+.slider .ends{display:flex;justify-content:space-between;font-size:11px;line-height:14px;color:var(--muted);margin-top:-2px}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></header>
@@ -296,7 +310,7 @@ const DOCS=[
 {id:'rights',title:'장례용품을 고를 때 내 권리',keys:'가격 가격표 강요 강요하면 사라고 꼭 사야 강매 바가지 추가비용 명세서 환불 비용',body:'장례식장은 임대료·수수료·장례용품 가격표를 보기 쉬운 곳에 게시해야 해요. 게시한 가격 외의 돈을 받거나 장례용품의 구매·사용을 강요할 수 없어요. 계약 전에 내용을 설명하고, 거래명세서를 발급해야 해요.',src:'생활법령정보 · 장례식장 이용',url:'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1811&ccfNo=1&cciNo=2&cnpClsNo=1'},
 {id:'goods',title:'장례 때 골라야 하는 것',keys:'수의 유골함 영정 상복 빈소크기 음식 제단 꽃장식 리무진 장례버스 용품 골라 고를 선택 봉안 수목장 납골',body:"첫 화면의 '수의·관 고르기'를 누르면 장례 방식, 모실 곳, 빈소, 음식, 영정사진, 상복, 수의, 관, 유골함, 차량 등을 하나씩 정할 수 있어요. 무엇이 필수인지와 가격은 장례식장에 확인하세요.",src:'생활법령정보 · 장례식장 이용 (선택 항목 구성은 앱에서 정함)',url:'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1811&ccfNo=1&cciNo=2&cnpClsNo=1'},
 {id:'hallpick',title:'장례식장은 어떤 기준으로 정하나요',keys:'장례식장 기준 어떤 어떻게 정해 정하 고르 고르는 선택 어디로 가까운 거리 주차 교통 빈소크기 빈소 크기 외부 상조',body:'많이 보는 기준은 다섯 가지예요. 고인이 계신 곳과 가까운지(병원 안 장례식장이면 옮기지 않아도 돼요), 오실 분 수에 맞는 빈소 크기인지, 빈소 사용료·식대·안치료 가격표를 보여주는지, 화장장이나 장지까지 거리가 어떤지, 외부 용품이나 상조를 쓸 수 있는지예요. 장례식장은 가격표를 게시해야 하고 용품 구매를 강요할 수 없어요.',src:'여러 장례 안내의 공통 기준을 앱에서 정리 (공식 순위 아님) · 생활법령정보 장례식장 이용',url:'https://easylaw.go.kr/CSP/CnpClsMain.laf?popMenu=ov&csmSeq=1811&ccfNo=1&cciNo=2&cnpClsNo=1'},
-{id:'avgcost',title:'장례 비용은 보통 얼마나 드나요',keys:'보통 평균 대략 최저 최대 최소 범위 얼마나 총 전체 총액 비용 드나요 들어요 장례비 장례비용 빈소료 하루',body:'이 앱의 비용 예시(경기도의료원 수원병원 가격표, 빈소 2일, 화장, 음식·제단·수의·영정·운구 포함)로 계산하면 가장 적게는 약 272만원(조문객 30명·실속), 가장 많게는 약 700만원(100명·여유)이고, 중간인 50명·보통은 약 482만원이에요. 빈소 하루 사용료는 전국 587곳 평균 약 64만원이고, 수원 6곳은 가장 작은 빈소 기준 하루 15만~62만원이에요(e하늘, 2026-12-02 확인). 화장장 이용료와 장지 비용은 빠져 있고, 전국 장례 총비용 평균은 확인한 공식 자료가 없어요.',src:'e하늘 장사정보시스템 · 장례식장 가격정보 / 경기도의료원 수원병원 가격표로 앱에서 계산',url:'https://web1.15774129.go.kr/portal/esky/fnlfac/fac_list.do?menuId=M0001000100000000&facilitygroupcd=TBC0700001'},
+{id:'avgcost',title:'장례 비용은 보통 얼마나 드나요',keys:'보통 평균 대략 최저 최대 최소 범위 얼마나 총 전체 총액 비용 드나요 들어요 장례비 장례비용 빈소료 하루',body:'이 앱의 비용 예시(경기도의료원 수원병원 가격표, 빈소 2일, 화장, 음식·제단·수의·영정·운구 포함)로 계산하면 가장 적게는 약 272만원(조문객 30명·실속), 가장 많게는 약 855만원(150명 이상·여유)이고, 중간인 50명·보통은 약 482만원이에요. 빈소 하루 사용료는 전국 587곳 평균 약 64만원이고, 수원 6곳은 가장 작은 빈소 기준 하루 15만~62만원이에요(e하늘, 2026-12-02 확인). 화장장 이용료와 장지 비용은 빠져 있고, 전국 장례 총비용 평균은 확인한 공식 자료가 없어요.',src:'e하늘 장사정보시스템 · 장례식장 가격정보 / 경기도의료원 수원병원 가격표로 앱에서 계산',url:'https://web1.15774129.go.kr/portal/esky/fnlfac/fac_list.do?menuId=M0001000100000000&facilitygroupcd=TBC0700001'},
 {id:'findhall',title:'장례식장 가격 확인',keys:'어디서 가격은 근처 장례식장 위치 지도 비교 견적 식대 식비 금액 예산 저렴 빈소사용료 이하늘 e하늘',body:'장례식장의 임대료, 수수료, 장례용품 가격은 e하늘 장사정보시스템에서 확인할 수 있어요. 최신 금액과 이용 가능 여부는 장례식장에 직접 확인하세요. 이 앱에는 수원 2곳의 일부 요금만 있고, 식대는 수원병원 예시만 있어요.',src:'정책브리핑 · 장사시설 가격정보 공개',url:'https://www.korea.kr/news/policyNewsView.do?newsId=148818431'},
 {id:'issue',title:'사망진단서는 언제, 누가 받나',keys:'사망진단서언제 진단서언제 서류언제 언제부터 언제받 누가발급 원무과 밤 주말',body:'직접 진찰하거나 검안한 의사 등이 작성해요. 의사의 확인 뒤 병원에 발급을 요청하세요. 배우자와 직계가족 등 법에서 정한 사람이 받을 수 있고, 형제자매는 앞선 가족이 모두 없는 경우예요. 창구 운영 시간은 병원에 확인하세요.',src:'국가법령정보센터 · 의료법 제17조',url:'https://law.go.kr/LSW/lsLinkCommonInfo.do?ancYnChk=&chrClsCd=010202&lsJoLnkSeq=1020976911'},
 {id:'cert',title:'유공자·수급자 증명서는 언제 받나',keys:'유공자언제 수급자언제 증명서언제 서류언제 언제부터 언제받 정부24 처리기간 보훈',body:'정부24에 안내된 처리기간은 즉시(근무시간 내 3시간)예요. 국가유공자 유족 확인과 기초생활수급자 증명 기준이며, 신청 자격이 있어야 해요. 고인 명의 증명서를 사망 후 가족이 받을 수 있는지는 주민센터나 보훈청에 먼저 확인하세요.',src:'정부24 · 국가유공자(유족 또는 가족)확인 (수급자 증명서는 별도 민원)',url:'https://www.gov.kr/mw/AA020InfoCappView.do?CappBizCD=11800000014'},
@@ -360,7 +374,7 @@ submit:'화장하기 전에 화장 신고를 하고, 사망 사실을 안 날부
 issue:'사망진단서는 의사가 확인한 뒤에, 병원에 요청해 주세요.',
 cert:'증명서는 가족이 받을 수 있는지, 먼저 확인해 주세요.',
 cremdoc:'화장 신고서와 사망진단서를 준비하고, 화장시설을 예약해 주세요.',
-coffin:'휴대전화나 금속, 유리 제품은 관에 넣으면 안 돼요.',why3day:'장삿날은 보통 돌아가신 날부터 사흘째가 되는 날로 정해요. 예전에는 사흘에 걸쳐 고인을 모시는 절차가 있었어요.',hallpick:'장례식장은 거리, 빈소 크기, 가격표, 화장장까지의 거리, 외부 용품을 쓸 수 있는지를 보고 정해요.',avgcost:'이 앱의 예시로는 약 이백칠십만 원에서 칠백만 원 사이예요. 실제 금액은 장례식장마다 달라요.',
+coffin:'휴대전화나 금속, 유리 제품은 관에 넣으면 안 돼요.',why3day:'장삿날은 보통 돌아가신 날부터 사흘째가 되는 날로 정해요. 예전에는 사흘에 걸쳐 고인을 모시는 절차가 있었어요.',hallpick:'장례식장은 거리, 빈소 크기, 가격표, 화장장까지의 거리, 외부 용품을 쓸 수 있는지를 보고 정해요.',avgcost:'이 앱의 예시로는 약 이백칠십만 원에서 팔백오십만 원 사이예요. 실제 금액은 장례식장마다 달라요.',
 report:'사망 사실을 안 날부터 한 달 안에 신고해 주세요.',
 asset:'고인의 재산과 빚은 안심상속 서비스로 한 번에 조회를 신청할 수 있어요.',
 rite:'예식 방식은 종교와 집안에 따라 다를 수 있어요.'};
@@ -462,20 +476,20 @@ const won=n=>(Math.round(n*10)/10).toLocaleString('ko-KR')+'만원';
 const LATER='가서 정하기',PLAN='미리 생각하기';
 /* 항목마다: 꼭 해야 하나요 / 가족과 미리 얘기할 것 / 가서 물어볼 것 (일반 안내로 직접 구성) */
 const PREP={
-'장례 방식':{need:'꼭 정해요. 화장인지 매장인지에 따라 관, 유골함, 모실 곳이 달라져요.',talk:'고인이 남긴 뜻이 있는지, 화장과 매장 중 무엇으로 할지',ask:'우리 방식에 맞춰 무엇이 달라지는지'},
-'장례 일정':{need:'꼭 정해요. 보통 3일장이고, 화장은 원칙적으로 돌아가신 뒤 24시간이 지나야 해요.',talk:'멀리서 오는 가족이 있는지, 3일장으로 할지',ask:'입관과 발인 시각, 화장 예약 가능한 시간'},
-'모실 곳':{need:'화장이나 매장 뒤 모실 곳이 필요해요. 정해 둔 곳이 없으면 상담 때 같이 알아볼 수 있어요.',talk:'가족 묘지나 정해 둔 봉안시설이 있는지',ask:'이용할 수 있는 곳과 비용, 예약 방법'},
-'빈소 크기':{need:'빈소를 차린다면 정해요. 빈소 없이 하는 방법도 상의할 수 있어요.',talk:'대략 몇 분이 조문 오실지',ask:'빈소 크기별 하루 사용료와 수용 인원'},
-'조문객 음식':{need:'빈소를 차리면 보통 준비해요. 양과 구성은 조절할 수 있어요.',talk:'조문객 규모와 음식에 쓸 예산',ask:'최소 주문량, 추가 주문, 남은 음식 정산'},
-'영정사진':{need:'빈소에 보통 놓아요. 쓸 사진 파일이 필요해요.',talk:'영정으로 쓸 사진 후보 고르기',ask:'어떤 사진 파일이 필요한지, 언제까지 줘야 하는지'},
-'제단 꽃':{need:'빈소 기본 구성에 들어가는지 먼저 확인해요. 크기는 고를 수 있어요.',talk:'소박하게 할지 풍성하게 할지, 예산',ask:'크기별 사진과 구성, 추가 비용'},
-'상복':{need:'빌리거나, 가진 검은 옷을 입는 것도 상의할 수 있어요.',talk:'상복을 입을 가족이 몇 명인지',ask:'여성 상복 가격, 반납과 정산 방법'},
-'수의':{need:'장례식장 수의를 꼭 사야 하는 건 아니에요. 장례식장은 용품 구매를 강요할 수 없어요.',talk:'고인이 준비해 둔 수의나 입혀 드리고 싶은 옷이 있는지',ask:'원산지와 소재, 화장할 수 있는 소재인지, 기본 비용에 포함되는지'},
-'관':{need:'필요해요. 화장인지 매장인지에 따라 종류가 달라요.',talk:'관에 쓸 예산의 범위',ask:'우리 장례 방식에 맞는 관인지, 넣으면 안 되는 물건'},
+'장례 방식':{need:'네, 꼭 정해야 해요. 화장인지 매장인지에 따라 관, 유골함, 모실 곳이 달라져요.',talk:'고인이 남긴 뜻이 있는지, 화장과 매장 중 무엇으로 할지',ask:'우리 방식에 맞춰 무엇이 달라지는지 물어보세요. 예를 들어 화장이면 화장장 예약 시간, 유골함, 봉안당이나 수목장 같은 모실 곳이 필요해요. 매장이면 매장용 관과 장지, 묘지 비용이 필요해요. 수원병원 가격표로는 화장용 관이 16만원, 매장용 관이 46.4만원부터예요.'},
+'장례 일정':{need:'네, 꼭 정해야 해요. 보통 3일장이고, 화장은 원칙적으로 돌아가신 뒤 24시간이 지나야 해요.',talk:'멀리서 오는 가족이 있는지, 3일장으로 할지',ask:'입관과 발인 시각, 화장 예약 가능한 시간'},
+'모실 곳':{need:'네, 필요해요. 화장이나 매장 뒤 모실 곳을 정해야 해요. 정해 둔 곳이 없으면 상담 때 같이 알아볼 수 있어요.',talk:'가족 묘지나 정해 둔 봉안시설이 있는지',ask:'이용할 수 있는 곳과 비용, 예약 방법'},
+'빈소 크기':{need:'빈소를 차린다면 정해야 해요. 빈소 없이 하는 방법도 상의할 수 있어요.',talk:'대략 몇 분이 조문 오실지',ask:'빈소 크기별 하루 사용료와 수용 인원'},
+'조문객 음식':{need:'꼭은 아니에요. 빈소를 차리면 보통 준비하고, 양과 구성은 조절할 수 있어요.',talk:'조문객 규모와 음식에 쓸 예산',ask:'최소 주문량, 추가 주문, 남은 음식 정산'},
+'영정사진':{need:'꼭은 아니지만 빈소에 보통 놓아요. 쓸 사진 파일이 필요해요.',talk:'영정으로 쓸 사진 후보 고르기',ask:'어떤 사진 파일이 필요한지, 언제까지 줘야 하는지'},
+'제단 꽃':{need:'꼭은 아니에요. 빈소 기본 구성에 들어가는지 먼저 확인하고, 크기는 고를 수 있어요.',talk:'소박하게 할지 풍성하게 할지, 예산',ask:'크기별 사진과 구성, 추가 비용'},
+'상복':{need:'꼭 사지 않아도 돼요. 빌리거나, 가진 검은 옷을 입는 것도 상의할 수 있어요.',talk:'상복을 입을 가족이 몇 명인지',ask:'여성 상복 가격, 반납과 정산 방법'},
+'수의':{need:'꼭 장례식장 수의를 사야 하는 건 아니에요. 장례식장은 용품 구매를 강요할 수 없어요.',talk:'고인이 준비해 둔 수의나 입혀 드리고 싶은 옷이 있는지',ask:'원산지와 소재, 화장할 수 있는 소재인지, 기본 비용에 포함되는지'},
+'관':{need:'네, 필요해요. 화장인지 매장인지에 따라 종류가 달라요.',talk:'관에 쓸 예산의 범위',ask:'우리 장례 방식에 맞는 관인지, 넣으면 안 되는 물건'},
 '유골함':{need:'화장하면 필요해요. 모실 곳에 따라 크기와 재질 조건이 달라요.',talk:'유골을 어디에 모실지',ask:'가격, 모실 곳에서 받는 크기와 재질'},
-'운구 차량':{need:'장례식장에서 화장장이나 장지로 이동할 때 필요해요.',talk:'함께 이동할 가족이 몇 명인지',ask:'거리별 요금, 버스와 리무진 가격'}};
+'운구 차량':{need:'보통 필요해요. 장례식장에서 화장장이나 장지로 이동할 때 써요.',talk:'함께 이동할 가족이 몇 명인지',ask:'거리별 요금, 버스와 리무진 가격'}};
 /* 비용 예시: 경기도의료원 수원병원 가격표(2026-12-02 원문 대조) 값만 사용. 단위 만원 */
-const EST={room:{30:['빈소 26평(30석)',26],50:['빈소 33평(50석)',33],100:['빈소 50평(80석)',50]},meal50:86.8,
+const EST={room:{30:['빈소 26평(30석)',26],50:['빈소 33평(50석)',33],100:['빈소 50평(80석)',50],150:['빈소 84평(가장 큰 빈소)',84]},meal50:86.8,
  tiers:[['실속',{sui:['수의 5호 · 저마 기계직',34],gwan:['관 · 화장용 0.6치 특관',16],altar:['제단 꽃 1호',30],car:['운구 · 앰뷸런스(수원)',9]}],
   ['보통',{sui:['수의 3호 · 수제직+방적사 대마',115.7],gwan:['관 · 화장용 0.6치 특관',16],altar:['제단 꽃 3호',70],car:['운구 · 40인승 버스',49]}],
   ['여유',{sui:['수의 1호 · 대마 수직',166.8],gwan:['관 · 화장용 1.0치 왕관',32],altar:['제단 꽃 5호',100],car:['운구 · 40인승 버스',49]}]]};
@@ -561,7 +575,7 @@ const SCREENS={
 item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[a('Accordion',{items:[['꼭 해야 하나요?',PREP[k].need],['가족과 미리 얘기해 두세요',PREP[k].talk],['가서 물어볼 것',PREP[k].ask]]})]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
 hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
 docmap:()=>surface(a=>[T(a,'서류별로 받는 곳과 내는 곳','h'),T(a,'서류 이름을 누르세요. 모든 사람에게 모든 서류가 필요한 건 아니에요.','cap'),...DOCMAP.map((d,i)=>a('InfoCard',{title:d[0],open:i===0,rows:['어디서 받나','언제 받나','어디에 내나','언제 내나'].map((l,j)=>[l,d[1][j]])})),SRC(a,byId('issue')),SRC(a,byId('cremdoc')),SRC(a,byId('report')),SRC(a,byId('asset')),SRC(a,byId('cert')),B(a,'시간 순서로 보기','submit',true)],'docmap'),
-halls:()=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 펼쳐 보세요.','cap'),
+halls:o=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 펼쳐 보세요.','cap'),
  a('Group',{title:'사람들은 이런 기준으로 정해요',open:false,children:[
   T(a,'① 고인이 계신 곳과 가까운지','h'),T(a,'돌아가신 병원에 장례식장이 있으면 따로 옮기지 않아도 돼요. 조문객이 대중교통이나 차로 오기 쉬운지, 주차가 되는지도 봐요.'),
   T(a,'② 빈소 크기가 맞는지','h'),T(a,'오실 분이 몇 명쯤인지에 맞춰요. 빈소가 크면 하루 사용료도 올라가요.'),
@@ -569,7 +583,7 @@ halls:()=>surface(a=>[T(a,'장례식장 정하기','h'),T(a,'필요한 것을 �
   T(a,'④ 화장장이나 장지까지 거리','h'),T(a,'발인하는 날 이동 시간이 달라져요.'),
   T(a,'⑤ 외부 용품이나 상조를 쓸 수 있는지','h'),T(a,'장례식장은 용품 구매를 강요할 수 없어요. 그래도 실제로 막는 민원이 많아서, 계약 전에 물어보는 게 좋아요.'),
   T(a,'여러 장례 안내에서 공통으로 말하는 기준을 정리했어요. 공식 순위가 아니에요.','cap'),SRC(a,byId('rights')),SRC(a,byId('complaint'))]}),
- a('Group',{title:'지금 장례식장을 구해야 해요',open:false,children:[
+ a('Group',{title:'지금 장례식장을 구해야 해요',open:o==='open',children:[
   a('RegionPicker',{open:['수원시'],soon:['서울','성남시','용인시','화성시','고양시','부산','대구','그 밖의 지역']}),
   T(a,'시연(MVP)용으로 수원시만 열려 있어요. 다른 지역은 e하늘 장사정보시스템에서 가격을 볼 수 있어요.','cap'),a('LinkButton',{label:'e하늘에서 우리 지역 장례식장 가격 보기',url:EHANEUL}),
   T(a,'수원시 장례식장 · 빈소 하루 요금 낮은 순','h'),T(a,'가장 작은 빈소 기준이에요. 전국 평균은 하루 약 '+won(NATION_AVG.room)+'이에요 (e하늘, 587곳 평균).','cap'),
@@ -588,9 +602,9 @@ costresult:r=>surface(a=>[T(a,'낮은 금액 순','h'),T(a,r.guests===null?'조�
  ...r.rows.flatMap(x=>[T(a,x.name+' · 약 '+won(x.total),'big'),T(a,'빈소 '+won(x.room)+(r.guests===null?' + 그 밖 '+won(x.etc)+'\n식대 별도: 10명마다 '+won(x.per*10/10000):' + 식대 '+won(x.meal)+' + 그 밖 '+won(x.etc))+(r.budget===null?'':x.total<=r.budget?'\n예산 안이에요.':'\n예산보다 '+won(x.total-r.budget)+' 많아요.'))]),
  ...(r.budget!==null&&!r.rows.some(x=>x.total<=r.budget)?[T(a,'예산 안에 드는 곳이 없어요. 빼도 되는 항목을 물어보세요.')]:[]),
  T(a,'적은 숫자로 계산한 어림값이에요. 실제 음식은 주문 단위로 정산될 수 있어요. 그 밖의 비용에 넣은 항목이 곳마다 같은지 확인하세요. 낮은 금액이 추천이라는 뜻은 아니에요.','cap'),SRC(a,byId('rights')),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'숫자 고치기','cost')],'costresult'),
-picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,item:[name,help,opts]}=L[n];const cur=data['/picks/'+name],p=PREP[name];
- return surface(a=>[T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
- a('Accordion',{items:[['꼭 해야 하나요?',p.need],['가족과 미리 얘기해 두세요',p.talk],['보통 이런 선택지가 있어요',opts.map(o=>'• '+o).join('\n')],['가서 물어볼 것',p.ask]]}),...whyBox(a,name),
+picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,item:[name,help,opts]}=L[n];const cur=data['/picks/'+name],p=PREP[name];const j=data._just;data._just=null;
+ return surface(a=>[...(j?[T(a,'✓ '+j[0]+'을(를) 준비 메모 “'+(j[1]?'가서 물어볼 것':'가족과 미리 정할 것')+'”에 넣었어요. 다음 항목이에요.','done')]:[]),T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
+ a('Accordion',{items:[['꼭 해야 하나요?',p.need],['가족과 미리 얘기해 두세요',p.talk],['보통 이런 선택지가 있어요',opts],['가서 물어볼 것',p.ask]]}),...whyBox(a,name),
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
  ...(n>0?[a('Button',{label:'이전',quiet:true,action:{event:'picks:'+(n-1)}})]:[]),a('Button',{label:'준비 메모 보기',quiet:true,action:{event:'summary'}}),SRC(a,byId('rights')),...(name==='관'?[SRC(a,byId('coffin'))]:[])],'picks')},
@@ -608,10 +622,10 @@ saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나�
  ...(l.length?l.map(x=>a('SavedItem',x)):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
 estimate:()=>surface(a=>[T(a,'비용 예시 보기','h'),T(a,'경기도의료원 수원병원 가격표(2026-12-02 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
- a('ChoicePicker',{label:'조문객은 몇 분쯤 오실까요?',options:[['30','30명쯤'],['50','50명쯤'],['100','100명쯤']],value:{path:'/est/guests'},def:'50'}),
+ a('ChoicePicker',{label:'조문객은 몇 분쯤 오실까요?',options:[['30','30명쯤'],['50','50명쯤'],['100','100명쯤'],['150','150명 이상']],value:{path:'/est/guests'},def:'50'}),
  a('ChoicePicker',{label:'장례 방식',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
- a('Group',{title:'넣을 항목 고르기',open:false,children:[T(a,'빼고 싶은 항목은 체크를 풀어 주세요.','cap'),...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true}))]}),
+ a('Group',{title:'포함된 항목 (모두 포함, 눌러서 빼기)',open:false,children:[...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),T(a,'준비해 둔 옷을 수의로 쓰려면: 화장할 때 화학합성섬유는 관에 넣으면 안 돼요. 소재가 괜찮은지 장례식장에 먼저 확인하세요.','tip')]}),
  a('EstimateRange',{}),B(a,'예시 자세히 보기','estcalc',true)],'estimate'),
 estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+' · 예산 '+r.budget+'만원','cap'),
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
@@ -637,7 +651,7 @@ mine:k=>surface(a=>[T(a,'관계: '+k,'cap'),T(a,'확인해 두세요','h'),T(a,R
 director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안내하는 것','h'),T(a,'• 장례 절차와 일정\n• 안치·염습 방법과 장례용품\n• 조문객 접대 준비와 예법\n• 장례 후 제례 일정, 사망신고 등'),T(a,'상담 전에 가족과 정할 것','h'),a('CheckBox',{label:'종교와 집안 방식'}),a('CheckBox',{label:'화장 또는 매장, 모실 곳'}),a('CheckBox',{label:'예상 조문객 수와 빈소 크기'}),a('CheckBox',{label:'예산'}),T(a,'지도사에게 물어볼 것','h'),...(data.faith?FAITH[data.faith].ask.map(l=>a('CheckBox',{label:l})):[]),a('CheckBox',{label:'총비용에 포함된 것과 추가 비용은 무엇인가요?'}),a('CheckBox',{label:'환불·변경 조건은 어떻게 되나요? (표준약관 확인)'}),a('CheckBox',{label:'입관과 발인은 몇 시인가요?'}),a('CheckBox',{label:'화장 예약은 누가 하나요?'}),SRC(a,byId('director')),B(a,'다음: 미리 알고 가기','picks:0',true)],'director'),
 flow:()=>surface(a=>[T(a,'일반적인 3일장 흐름','h'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',what:'염습 → 입관 → 성복(상복 갖추기) → 조문',faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
-start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 궁금하신가요?',sub:'많이 놀라고 경황이 없으시죠.\n급하지 않아요. 차근차근 함께 볼게요.'}),
+start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 궁금하신가요?',sub:'많이 놀라고 경황이 없으시죠.\n급하지 않아요, 차근차근 함께 볼게요.'}),
  a('Chips',{options:[['장례식장에서 무엇을 정하나요','picks:0'],['비용이 얼마나 드나요','estimate'],['장례식장은 어떻게 정하나요','halls'],['생각이 잘 안 나요','flow']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
@@ -680,7 +694,7 @@ ChoicePicker:c=>{const f=el('fieldset','choice');f.append(el('legend','',c.label
  c.options.forEach(([v,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',data[c.value.path]===v);if(data[c.value.path]===v)b.classList.add('picked');
   b.onclick=()=>{data[c.value.path]=v;changed();f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('picked',on);x.setAttribute('aria-pressed',on)})};f.append(b)});return f},
 Slider:c=>{const l=el('label','field slider');if(data[c.value.path]==null)data[c.value.path]=c.def;const t=el('span','',c.label+': '+data[c.value.path]+c.unit);const i=el('input');i.type='range';i.min=c.min;i.max=c.max;i.step=c.step;i.value=data[c.value.path];
- i.oninput=()=>{data[c.value.path]=+i.value;t.textContent=c.label+': '+i.value+c.unit;changed()};l.append(t,i);return l},
+ i.oninput=()=>{data[c.value.path]=+i.value;t.textContent=c.label+': '+i.value+c.unit;changed()};const ends=el('div','ends');ends.append(el('span','',c.min+c.unit),el('span','',c.max+c.unit));l.append(t,i,ends);return l},
 AiSummary:c=>{const d=el('div','ai');if(!/^https?:$/.test(location.protocol)||!c.q)return d;d.setAttribute('aria-live','polite');d.append(el('p','cap','AI가 안내 자료로 답을 정리하고 있어요…'));
  const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),25000);
  fetch('/api/answer',{method:'POST',headers:{'Content-Type':'application/json'},signal:ctl.signal,body:JSON.stringify({question:c.q,chunks:c.ids.map(id=>{const x=byId(id);return{id,title:x.title,body:x.body,src:x.src}})})})
@@ -709,7 +723,7 @@ HallCost:c=>{const d=el('details','hallcost');const lo=c.rooms[0],hi=c.rooms[c.r
  body.append(row);d.append(body);return d},
 Welcome:c=>{const d=el('section','welcome');const bub=el('div','bubble');bub.append(el('p','',c.sub),el('h2','',c.title));d.append(el('p','who',c.who),bub);return d},
 Chips:c=>{const d=el('div','chips');c.options.forEach(([l,ev])=>{const b=el('button','',l);b.type='button';b.onclick=()=>act(ev,l,b);d.append(b)});if(c.link){const k=el('button','linkbtn',c.link[0]);k.type='button';k.onclick=()=>act(c.link[1],c.link[0],k);d.append(k)}return d},
-Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.append(el('summary','',q),el('p','',ans));w.append(d)});return w},
+Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');let body;if(Array.isArray(ans)){body=el('div','opts');ans.forEach(o=>body.append(el('span','opt',o)))}else body=el('p','',ans);d.append(el('summary','',q),body);w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
 };
 function inline(build){const c=[];let i=0;const add=(component,props={})=>{const id='c'+(i++);c.push({id,component,...props});return id};const kids=build(add);const map=Object.fromEntries(c.map(x=>[x.id,x]));const r=id=>CATALOG[map[id].component](map[id],r);return CATALOG.Column({children:kids},r)}
@@ -728,7 +742,7 @@ const ALIAS={hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costre
 let topic=null;let last={key:'start'};
 function setTopic(key){if(key==='answer'||key==='item')return;topic=TOPICS[ALIAS[key]||key]||null;const i=document.getElementById('q');i.placeholder=topic?topic[0]+'에 대해 물어보세요':'궁금한 점을 적거나 말로 물어보세요';i.setAttribute('aria-label',i.placeholder)}
 let lastQ='';
-function ask(q){lastQ=q;cursor=null;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
+function ask(q){lastQ=q;cursor=null;if(/빈소|장례식장/.test(q)&&/수원|장안|영통|권선|팔달|서울|성남|용인|화성|고양|부산|대구|근처|어디|추천|찾|목록|싼|저렴/.test(q)&&!/기준|왜/.test(q))return show('halls',q,'open');const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
  if(!res.length&&topic&&retrieve(q).length)return show('outside',q,{q,name:topic[0]});
  show('answer',q,res)}
 const CTX={picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',outside:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
@@ -755,7 +769,7 @@ function act(event,label,btn){cursor=btn&&btn.closest?btn.closest('.surface'):nu
  if(event==='resume')return show(last.key,label,last.arg)
  if(event.startsWith('fam:')){const[,k,v]=event.split(':');data['/family/'+k]=v;return k==='spouse'?show('family2',label):show('mine',label,'자녀')}
  if(event.startsWith('choose:')||event.startsWith('own:')){const[kind,n,k]=event.split(':');const L=pickList();const[name,,opts]=L[+n].item;
-  data['/picks/'+name]=[PLAN,LATER][+k];
+  data['/picks/'+name]=[PLAN,LATER][+k];data._just=[name,+k];
   const next=+n+1;return next<pickList().length?show('picks',data['/picks/'+name],next):show('summary',data['/picks/'+name])}
  if(event==='familyskip'){delete data['/family/spouse'];delete data['/family/kids'];return show('mine',label,'자녀')}
  if(event==='familydone')return show('mine',label,'자녀')
