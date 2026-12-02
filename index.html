@@ -182,7 +182,7 @@ header #home{border:0;background:none;padding:0;min-height:0}
 .Column>button.picked,.choice button.picked{display:inline-flex;align-items:center}
 </style></head><body>
 <div class="app">
-<header id="top"><div class="brand"><img src="assets/logo.svg" width="24" height="24" alt=""><b>차근</b><small>상담 전 준비 도우미</small></div><button id="memoLink" class="linkbtn" type="button">준비 메모</button></header>
+<header id="top"><div class="brand"><img src="assets/logo.svg" width="24" height="24" alt=""><b>차근</b><small>상담 전 준비 도우미</small></div></header>
 <header id="ctx" hidden><button id="home" class="linkbtn" type="button"><img src="assets/back.svg" width="16" height="16" alt="">처음</button><span id="ctxTitle"></span><span id="ctxStep"></span></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="chat" aria-live="polite"></main>
@@ -659,7 +659,7 @@ document.getElementById('send').onclick=sendTyped;
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendTyped()}});
 document.getElementById('dev').onclick=e=>{const on=document.body.classList.toggle('dev');e.target.setAttribute('aria-pressed',on)};
 document.getElementById('home').onclick=()=>show('start','처음으로');
- document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;g.includes(':')?act(g,'',b):show(g,'')});document.getElementById('memoLink').onclick=()=>show('summary','준비 메모');updSaved();
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;g.includes(':')?act(g,'',b):show(g,'')});updSaved();
 document.getElementById('mic').onclick=listen;
 {const d=document.getElementById('call');document.getElementById('call-no').onclick=()=>d.close();document.getElementById('call-go').addEventListener('click',()=>setTimeout(()=>d.close(),0));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.getElementById('hush').onclick=()=>{stop();say('')};
