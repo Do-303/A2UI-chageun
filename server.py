@@ -14,6 +14,7 @@ import json
 import os
 import re
 import urllib.error
+import urllib.parse
 import urllib.request
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -34,7 +35,7 @@ def load_env():
                 continue
             k, v = line.split("=", 1)
             env[k.strip()] = v.strip().strip('"').strip("'")
-    for k in ("LLM_API_KEY", "LLM_PROVIDER", "LLM_BASE_URL", "LLM_MODEL"):
+    for k in ("LLM_API_KEY", "LLM_PROVIDER", "LLM_BASE_URL", "LLM_MODEL", "GOOGLE_MAPS_EMBED_KEY"):
         if os.environ.get(k):
             env[k] = os.environ[k]
     return env
@@ -126,6 +127,26 @@ class Handler(SimpleHTTPRequestHandler):
         self.wfile.write(raw)
 
     def do_GET(self):
+        path, _, query_string = self.path.partition("?")
+        if path == "/api/map":
+            params = urllib.parse.parse_qs(query_string)
+            query = params.get("q", [""])[0].strip()
+            mode = params.get("mode", ["search"])[0]
+            if not query or len(query) > 300 or mode not in ("search", "place"):
+                return self.send_error(400)
+            key = load_env().get("GOOGLE_MAPS_EMBED_KEY")
+            if key:
+                params = urllib.parse.urlencode({"key": key, "q": query, "language": "ko", "region": "KR"})
+                url = f"https://www.google.com/maps/embed/v1/{mode}?{params}"
+            else:
+                params = urllib.parse.urlencode({"output": "embed", "hl": "ko", "q": query})
+                url = f"https://www.google.com/maps?{params}"
+            self.send_response(302)
+            self.send_header("Location", url)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+            return
         if self.path == "/api/health":
             cfg = config()
             return self.send_json(200, {"ready": not cfg["problem"], "provider": cfg["provider"], "model": cfg["model"], "problem": cfg["problem"]})
