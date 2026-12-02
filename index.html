@@ -179,6 +179,8 @@ header #home{border:0;background:none;padding:0;min-height:0}
 .Column>button:not(.pri):not(.quiet){flex:1 1 auto;width:auto;max-width:100%;align-self:auto;font-size:14px;letter-spacing:-.2px;padding:9px 14px;min-height:40px}
 .Column>button.pri{flex:0 0 100%}
 .Column>button.quiet{flex:0 0 auto;margin-left:auto}
+.Column>p.next{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:18px;color:var(--sub)}
+.Column>.CheckBox.toggle{flex:0 1 auto;padding:9px 14px 9px 12px;font-size:14px;align-items:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @keyframes pulse{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}#savedBtn.pulse svg{animation:pulse .5s}
 .group>summary.srow{display:flex;align-items:center;justify-content:space-between;gap:8px}
@@ -276,6 +278,7 @@ accident:'병으로 돌아가신 것이 아니라면, 먼저 일일이에 신고
 docs:'사망진단서를 여러 부 발급받아 주세요.',
 picks:'장례식장에 가면 이런 걸 정해요. 미리 알아 두면 급하게 정하지 않아도 돼요.',
 saved:'나중에 다시 볼 것을 모아 뒀어요.',
+savetips:'꼭 해야 하는 것과 고를 수 있는 것을 나눠 봤어요.',
 estimate:'조문객 수와 장례 방식, 예산을 알려주시면, 비용 예시를 보여드릴게요.',
 estresult:'한 장례식장의 가격표로 만든 예시예요. 실제 금액은 상담 때 꼭 확인해 주세요.',
 summary:'가족과 미리 정할 것과, 가서 물어볼 것을 모았어요. 상담 전에 한 번 보세요.',
@@ -316,9 +319,27 @@ function listen(){const SR=window.SpeechRecognition||window.webkitSpeechRecognit
 
 /* ───── 4. A2UI 형식의 메시지 생성 (v0.9 형태를 간략화) ───── */
 let lastVoice='start';
+/* 화면마다 끝에 붙는 다음 질문 (흐름 잇기) */
+const NEXT={
+ picks:[['이 항목 비용은 얼마나?','estimate'],['꼭 사야 하나요? 내 권리','rights']],
+ item:[['비용 예시로 보기','estimate'],['꼭 사야 하나요? 내 권리','rights']],
+ summary:[['수원 장례식장 가격 비교','halls'],['보관함 보기','saved']],
+ estimate:[['줄일 수 있는 비용은?','savetips'],['장례식장별 빈소 가격','halls'],['비용을 강요받으면?','rights']],
+ estresult:[['줄일 수 있는 비용은?','savetips'],['장례식장별 빈소 가격','halls'],['상담 때 물어볼 것','summary'],['조건 바꾸기','estimate']],
+ savetips:[['비용 예시 다시 보기','estimate'],['장례식장별 빈소 가격','halls'],['준비 메모 보기','summary']],
+ halls:[['내 권리 먼저 보기','rights'],['3일 동안 하는 일','flow']],
+ hall:[['다른 장례식장과 비교','halls'],['비용 예시 보기','estimate']],
+ flow:[['왜 3일장을 하나요?','all:왜 3일장을 하나요'],['조문 오면 어떻게 맞이해요?','manner'],['비용은 얼마나 드나요?','estimate']],
+ manner:[['절은 몇 번 해요?','all:조문 절 몇 번'],['절할 때 손은?','all:절할 때 손 공수'],['상주 옷은 왜 다른가요?','all:상주옷 전통 현대']],
+ answer:[['장례식장에서 정할 것','picks:0'],['비용 예시 보기','estimate'],['장례식장 정하기','halls']],
+ after:[['서류는 어디에 내요?','docmap'],['보관함 보기','saved']],
+ saved:[['장례 후 할 일','after'],['장례식장에서 정할 것','picks:0']],
+ time:[['장례 후 할 일','after']],timed:[['장례 후 할 일','after'],['서류는 어디에 내요?','docmap']],
+ docmap:[['장례 후 할 일','after'],['보관함 보기','saved']],
+ director:[['장례식장에서 정할 것','picks:0'],['비용 예시 보기','estimate']]};
 function surface(build,voice){const c=[];let i=0;
  const add=(component,props={})=>{const id='c'+(i++);c.push({id,component,...props});return id};
- const kids=build(add);
+ const kids=build(add);const nx=NEXT[voice]||(byId(voice)?NEXT.answer:null);if(nx&&nx.length){kids.push(add('Text',{text:'다음으로 많이 궁금해해요',variant:'next'}),...nx.map(([l,ev])=>add('Button',{label:l,action:{event:ev}})))}
  lastVoice=voice;
  const col=add('Column',{children:kids});c.push({id:'root',component:'Card',child:col});return c}
 const T=(a,text,variant='body')=>a('Text',{text,variant});
@@ -509,6 +530,9 @@ summary:()=>surface(a=>{const all=pickList().map(x=>x.item[0]);
  T(a,'가서 물어볼 것 ('+yet.length+')','h'),T(a,yet.map(k=>'• '+k+': '+PREP[k].ask).join('\n')||'없어요.'),
  T(a,'계약 전에 꼭 물어보세요','h'),a('CheckBox',{label:'가격표를 보여주세요.'}),a('CheckBox',{label:'기본 비용에 포함된 것과 빼도 되는 것은 무엇인가요?'}),a('CheckBox',{label:'변경·취소는 언제까지 되나요?'}),a('CheckBox',{label:'거래명세서를 받을 수 있나요?'}),
  SRC(a,byId('rights')),B(a,'비용 예시 보기','estimate',true),B(a,'처음부터 다시 보기','picks:0'),B(a,'다음: 3일 흐름','flow')]},'summary'),
+savetips:()=>surface(a=>[T(a,'줄일 수 있는 비용','hello'),T(a,'꼭 해야 하는 것과 고를 수 있는 것을 나눠 봤어요. 상담 때 하나씩 물어보세요.'),
+ ...['빈소 크기','조문객 음식','수의','제단 꽃','상복','운구 차량'].flatMap(k=>[TS(a,k,'h','prep:'+k,k,PREP[k].need+' 물어볼 것: '+PREP[k].ask,'줄일 수 있는 비용'),T(a,PREP[k].need),T(a,'물어볼 것: '+PREP[k].ask,'cap')]),
+ T(a,'일반 안내로 정리한 내용이에요. 장례식장마다 기본 구성이 달라요.','cap'),SRC(a,byId('rights')),SRC(a,byId('complaint'))],'savetips'),
 saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나중에 다시 볼 것을 모아 뒀어요. 이 휴대폰 브라우저에만 저장되고, 어디로도 보내지 않아요.','cap'),
  ...(l.length?l.map(x=>a('SavedItem',x)):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
@@ -523,7 +547,7 @@ estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+'
  ...(r.fit?[]:[T(a,'빈소 크기, 음식 양, 제단 꽃처럼 줄일 수 있는 항목을 상담 때 물어보세요.')]),
  ...r.tiers.flatMap(t=>[TS(a,t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),'h','est:'+t.name+':'+r.g+':'+r.way,'비용 예시 '+t.name+' (조문객 '+r.g+'명 · '+r.way+')','약 '+won(t.total)+'\n'+t.rows.map(([l,v])=>l+' '+won(v)).join('\n'),'비용 예시 · 수원병원 가격표'),a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]),
  T(a,(r.off.length?'직접 뺀 항목: '+r.off.join(', ')+'. ':'')+'원래 합계에 없는 것: 상복, 제사상, '+(r.way==='화장'?'유골함(가격표에 없음), 화장장 이용료, ':'')+'모실 곳 비용. 음식은 50인분 가격으로 어림했어요. 장례식장 한 곳의 가격표로 만든 예시라서, 실제 계약 금액과 달라요.','cap'),
- SRC(a,byId('rights')),SRC(a,byId('findhall')),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'조건 바꾸기','estimate'),B(a,'준비 메모 보기','summary',true),B(a,'처음으로','start')],'estresult'),
+ SRC(a,byId('rights')),SRC(a,byId('findhall')),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE})],'estresult'),
 
 submit:()=>surface(a=>[T(a,'언제, 어디에 내나요?','h'),B(a,'서류별로 보기','docmap'),
  a('Day',{l1:'어디에·무엇을 확인',l2:'낼 것·물어볼 것',title:'① 안치·장례식장 상담 때',what:'장례식장에 필요한 서류와 부수를 확인해요.',todo:'사망진단서와 해당되는 증명서를 보여줘야 하는지, 원본인지 사본인지 물어보기',open:true}),
@@ -627,8 +651,8 @@ let lastQ='';
 function ask(q){lastQ=q;const k=!/화장.*(넣|서류)|넣으면|서류|강[요매]|왜|전통|유래|현대|예절|예의/.test(q)&&Object.keys(ITEMS).find(k=>ITEMS[k].re.test(q.trim()));if(k)return show('item',q,k);const res=retrieve(q,topic&&topic[1]);
  if(!res.length&&topic&&retrieve(q).length)return show('outside',q,{q,name:topic[0]});
  show('answer',q,res)}
-const CTX={picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',outside:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
-const TAB={start:'start',picks:'picks:0',item:'picks:0',summary:'picks:0',estimate:'estimate',estresult:'estimate',halls:'halls',hall:'halls',hallsfound:'halls',cost:'halls',costresult:'halls',saved:'saved'};
+const CTX={picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',outside:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
+const TAB={start:'start',picks:'picks:0',item:'picks:0',summary:'picks:0',estimate:'estimate',estresult:'estimate',savetips:'estimate',halls:'halls',hall:'halls',hallsfound:'halls',cost:'halls',costresult:'halls',saved:'saved'};
 function setChrome(key,arg){const home=key==='start';document.getElementById('top').hidden=!home;document.getElementById('ctx').hidden=home;
  document.getElementById('ctxTitle').textContent=CTX[key]||(topic?topic[0]:'차근');
  document.getElementById('ctxStep').textContent=key==='picks'?((arg||0)+1)+' / '+pickList().length:/^est/.test(key)?'수원병원 기준':key==='answer'?'근거 기반':key==='halls'?'기준 · 찾기':'';
