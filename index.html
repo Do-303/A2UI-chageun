@@ -255,6 +255,7 @@ details.hallcost .tag{font-size:12px;padding:2px 8px;border-width:.5px}details.h
 .hrow .more{border:0;background:none;padding:0;min-height:0;font-size:15px;line-height:22px;color:var(--sub);display:inline-flex;align-items:center;gap:2px}
 .hrow .more::after{content:"";width:18px;height:18px;background:url(assets/chev-down.svg) no-repeat center/18px;transition:transform .2s}.hrow .more.open::after{transform:rotate(180deg)}
 .hdetail{order:9;background:var(--soft);border-radius:16px;padding:12px 16px}.hdetail .Column{gap:8px}
+.group>summary.srow>span{flex:1;min-width:0}.group>summary.srow .save{width:30px;height:30px}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></header>
@@ -595,7 +596,7 @@ summary:()=>surface(a=>{const all=pickList().map(x=>x.item[0]);
  T(a,'계약 전에 꼭 물어보세요','h'),a('CheckBox',{label:'가격표를 보여주세요.'}),a('CheckBox',{label:'기본 비용에 포함된 것과 빼도 되는 것은 무엇인가요?'}),a('CheckBox',{label:'변경·취소는 언제까지 되나요?'}),a('CheckBox',{label:'거래명세서를 받을 수 있나요?'}),
  SRC(a,byId('rights')),B(a,'비용 예시 보기','estimate',true),B(a,'처음부터 다시 보기','picks:0'),B(a,'다음: 3일 흐름','flow')]},'summary'),
 savetips:()=>surface(a=>[T(a,'줄일 수 있는 비용','hello'),T(a,'꼭 해야 하는 것과 고를 수 있는 것을 나눠 봤어요. 상담 때 하나씩 물어보세요.'),
- ...['빈소 크기','조문객 음식','수의','제단 꽃','상복','운구 차량'].flatMap(k=>[TS(a,k,'h','prep:'+k,k,PREP[k].need+' 물어볼 것: '+PREP[k].ask,'줄일 수 있는 비용'),T(a,PREP[k].need),T(a,'물어볼 것: '+PREP[k].ask,'cap')]),
+ ...['빈소 크기','조문객 음식','수의','제단 꽃','상복','운구 차량'].map(k=>a('Group',{title:k,save:SAVE(a,'prep:'+k,k,PREP[k].need+' 물어볼 것: '+PREP[k].ask,'줄일 수 있는 비용'),children:[T(a,PREP[k].need),T(a,'물어볼 것: '+PREP[k].ask,'cap')]})),
  T(a,'일반 안내로 정리한 내용이에요. 장례식장마다 기본 구성이 달라요.','cap'),SRC(a,byId('rights')),SRC(a,byId('complaint'))],'savetips'),
 saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나중에 다시 볼 것을 모아 뒀어요. 이 휴대폰 브라우저에만 저장되고, 어디로도 보내지 않아요.','cap'),
  ...(l.length?l.map(x=>a('SavedItem',x)):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
@@ -604,12 +605,12 @@ estimate:()=>surface(a=>[T(a,'비용 예시 보기','h'),T(a,'경기도의료원
  a('ChoicePicker',{label:'조문객은 몇 분쯤 오실까요?',options:[['30','30명쯤'],['50','50명쯤'],['100','100명쯤']],value:{path:'/est/guests'},def:'50'}),
  a('ChoicePicker',{label:'장례 방식',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
- T(a,'넣을 항목','h'),T(a,'빼고 싶은 항목은 체크를 풀어 주세요.','cap'),...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),
+ a('Group',{title:'넣을 항목 고르기',open:false,children:[T(a,'빼고 싶은 항목은 체크를 풀어 주세요.','cap'),...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true}))]}),
  a('EstimateRange',{}),B(a,'예시 자세히 보기','estcalc',true)],'estimate'),
 estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+' · 예산 '+r.budget+'만원','cap'),
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
  ...(r.fit?[]:[T(a,'빈소 크기, 음식 양, 제단 꽃처럼 줄일 수 있는 항목을 상담 때 물어보세요.')]),
- ...r.tiers.flatMap(t=>[TS(a,t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),'h','est:'+t.name+':'+r.g+':'+r.way,'비용 예시 '+t.name+' (조문객 '+r.g+'명 · '+r.way+')','약 '+won(t.total)+'\n'+t.rows.map(([l,v])=>l+' '+won(v)).join('\n'),'비용 예시 · 수원병원 가격표'),a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]),
+ ...r.tiers.map(t=>a('Group',{title:t.name+' · 약 '+won(t.total)+(t.total<=r.budget?' · 예산 안':' · 예산보다 '+won(t.total-r.budget)+' 많음'),open:t===r.fit,save:SAVE(a,'est:'+t.name+':'+r.g+':'+r.way,'비용 예시 '+t.name+' (조문객 '+r.g+'명 · '+r.way+')','약 '+won(t.total)+'\n'+t.rows.map(([l,v])=>l+' '+won(v)).join('\n'),'비용 예시 · 수원병원 가격표'),children:[a('PriceList',{rows:t.rows.map(([l,v])=>[l,won(v)])})]})),
  T(a,(r.off.length?'직접 뺀 항목: '+r.off.join(', ')+'. ':'')+'원래 합계에 없는 것: 상복, 제사상, '+(r.way==='화장'?'유골함(가격표에 없음), 화장장 이용료, ':'')+'모실 곳 비용. 음식은 50인분 가격으로 어림했어요. 장례식장 한 곳의 가격표로 만든 예시라서, 실제 계약 금액과 달라요.','cap'),
  SRC(a,byId('rights')),SRC(a,byId('findhall')),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE})],'estresult'),
 
@@ -662,7 +663,7 @@ DateTimeInput:c=>{const i=el('input','DateTimeInput');i.type='datetime-local';i.
 SourceCard:c=>{const d=el('details','src');d.append(el('summary','','근거: '+c.title),el('p','',c.body));const a=el('a','',c.source+' ↗');a.href=c.url;a.target='_blank';a.rel='noopener';d.append(a);return d},
 Day:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title),el('p','cap',c.l1||'진행 순서'),el('p','',c.what),...(c.faith?[el('p','cap','종교 의식 예시'),el('p','',c.faith)]:[]),el('p','cap',c.l2||'내가 할 일'),el('p','',c.todo));return d},
 TextField:c=>{const l=el('label','field');l.append(el('span','',c.label));const i=el('input');i.type='text';i.maxLength=40;if(c.inputType==='number')i.inputMode='decimal';i.value=data[c.value.path]||'';i.oninput=()=>data[c.value.path]=i.value.trim();l.append(i);return l},
-Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.save){sm.classList.add('srow');sm.textContent='';sm.append(el('span','',c.title),r(c.save))}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
+Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.save){sm.classList.add('srow');sm.textContent='';const sv=r(c.save);sv.addEventListener('click',e=>e.preventDefault());sm.append(el('span','',c.title),sv)}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
 PriceList:c=>{const u=el('ul','prices');c.rows.forEach(([l,v])=>{const li=el('li');li.append(el('span','',l));v.split(/ \/ |\. /).forEach(t=>li.append(el('strong','',t.replace(/\.$/,''))));u.append(li)});return u},
 InfoCard:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title));c.rows.forEach(([l,v])=>d.append(el('p','cap',l),el('p','',v)));return d},
 MapView:c=>{const f=el('iframe','map');f.title=c.title;f.loading='lazy';f.referrerPolicy='no-referrer';f.src='https://www.google.com/maps?output=embed&hl=ko&q='+encodeURIComponent(c.query);return f},
