@@ -508,6 +508,11 @@ main#views::before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;he
 .view{position:relative;z-index:1;background:transparent!important;border-radius:0!important}
 .view[data-k="start"]{background:transparent!important}
 .pond-horizon{background:transparent!important}.pond-horizon::before{display:none!important}
+.choice .field.custom{flex:0 0 100%;display:flex;align-items:center;gap:8px;margin-top:4px}
+.choice .field.custom input{width:120px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:16px;color:var(--ink)}
+.choice .field.custom span{color:var(--sub);font-size:15px}.choice .field.custom[hidden]{display:none}
+details.group>summary.sm{font-size:14px!important;line-height:20px;white-space:nowrap;letter-spacing:-.2px}
+.choice button{padding:8px 14px!important}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
@@ -753,7 +758,7 @@ const EST={room:{30:['빈소 26평(30석)',26],50:['빈소 33평(50석)',33],100
 const OPT=[['meal','조문객 음식(식대)'],['altar','제단 꽃'],['sui','수의 (준비해 둔 옷이 있으면 빼기)'],['photo','영정사진'],['car','운구 차량']];
 const inc=k=>data['/est/inc/'+k]!==false;
 function estimateTiers(){const g=+data['/est/guests']||50,way=data['/est/way']||'화장',budget=+data['/est/budget']||800;
- const[rn,rp]=EST.room[g],meal=Math.round(EST.meal50*g/50*10)/10;
+ const rk=g<=30?30:g<=50?50:g<=100?100:150;const[rn,rp]=EST.room[rk],meal=Math.round(EST.meal50*g/50*10)/10;
  const tiers=EST.tiers.map(([name,t])=>{const rows=[[rn+' · 2일',rp*2],...(inc('meal')?[['조문객 음식 · '+g+'명 어림',meal]]:[]),['염습(입관)',30],['안치료 · 44시간 어림',15.4],['입관 부속용품 · 병원 안내 평균',26],...(inc('sui')?[t.sui]:[]),way==='매장'?['관 · 매장용 1.5치 + 횡대',46.4]:t.gwan,...(inc('altar')?[t.altar]:[]),...(inc('photo')?[['영정사진',7]]:[]),...(inc('car')?[t.car]:[])];
   return{name,rows,total:Math.round(rows.reduce((s,r)=>s+r[1],0)*10)/10}});
  const fit=tiers.filter(t=>t.total<=budget).pop(),off=OPT.filter(([k])=>!inc(k)).map(o=>o[1].split(' (')[0]);return{g,way,budget,tiers,fit,off}}
@@ -880,9 +885,9 @@ saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나�
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
 estimate:()=>surface(a=>[T(a,'예산은 어느 정도인가요?','hello'),T(a,'경기도의료원 수원병원 가격표(2026-12-02 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
- a('ChoicePicker',{label:'조문객은 몇 분쯤 오실까요?',options:[['30','30명쯤'],['50','50명쯤'],['100','100명쯤'],['150','150명 이상']],value:{path:'/est/guests'},def:'50'}),
+ a('ChoicePicker',{label:'대략 몇 분 오실까요?',options:[['30','30명'],['50','50명'],['100','100명']],custom:{label:'직접 입력',unit:'명',min:1,max:1000,ph:'예: 70'},value:{path:'/est/guests'},def:'50'}),
  a('ChoicePicker',{label:'장례 방식',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
- a('Group',{title:'포함된 항목 (모두 포함, 눌러서 빼기)',open:false,children:[...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),T(a,'준비해 둔 옷을 수의로 쓰려면: 화장할 때 화학합성섬유는 관에 넣으면 안 돼요. 소재가 괜찮은지 장례식장에 먼저 확인하세요.','tip')]}),
+ a('Group',{title:'포함된 항목 (모두 포함, 눌러서 빼기)',small:true,open:false,children:[...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),T(a,'준비해 둔 옷을 수의로 쓰려면: 화장할 때 화학합성섬유는 관에 넣으면 안 돼요. 소재가 괜찮은지 장례식장에 먼저 확인하세요.','tip')]}),
  a('EstimateRange',{}),B(a,'실속 · 보통 · 여유 예시 보기','estcalc',true)],'estimate'),
 estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+' · 예산 '+r.budget+'만원','cap'),
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
@@ -942,7 +947,7 @@ DateTimeInput:c=>{const i=el('input','DateTimeInput');i.type='datetime-local';i.
 SourceCard:c=>{const d=el('details','src');d.append(el('summary','','근거: '+c.title),el('p','',c.body));const a=el('a','',c.source+' ↗');a.href=c.url;a.target='_blank';a.rel='noopener';d.append(a);return d},
 Day:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title),el('p','cap',c.l1||'진행 순서'),el('p','',c.what),...(c.faith?[el('p','cap','종교 의식 예시'),el('p','',c.faith)]:[]),el('p','cap',c.l2||'내가 할 일'),el('p','',c.todo));return d},
 TextField:c=>{const l=el('label','field');l.append(el('span','',c.label));const i=el('input');i.type='text';i.maxLength=40;if(c.inputType==='number')i.inputMode='decimal';i.value=data[c.value.path]||'';i.oninput=()=>data[c.value.path]=i.value.trim();l.append(i);return l},
-Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.save){sm.classList.add('srow');sm.textContent='';const sv=r(c.save);sv.addEventListener('click',e=>e.preventDefault());sm.append(el('span','',c.title),sv)}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
+Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.small)sm.classList.add('sm');if(c.save){sm.classList.add('srow');sm.textContent='';const sv=r(c.save);sv.addEventListener('click',e=>e.preventDefault());sm.append(el('span','',c.title),sv)}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
 PriceList:c=>{const u=el('ul','prices');c.rows.forEach(([l,v])=>{const li=el('li');li.append(el('span','',l));v.split(/ \/ |\. /).forEach(t=>li.append(el('strong','',t.replace(/\.$/,''))));u.append(li)});return u},
 InfoCard:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title));c.rows.forEach(([l,v])=>d.append(el('p','cap',l),el('p','',v)));return d},
 MapView:c=>{
@@ -961,7 +966,11 @@ Hall:c=>{const d=el('section','hall');d.append(el('p','hn',c.name),el('p','',c.a
  const b=el('button','','지도에서 위치 보기');b.type='button';b.onclick=()=>{let f=d.querySelector('iframe');if(f){f.remove();b.textContent='지도에서 위치 보기';return}f=CATALOG.MapView({title:c.name+' 위치',query:c.addr,mode:'place'});b.after(f);b.textContent='지도 닫기'};d.append(b);const s=el('a','cap',c.src+' ↗');s.href=c.url;s.target='_blank';s.rel='noopener';d.append(s);return d},
 ChoicePicker:c=>{const f=el('fieldset','choice');f.append(el('legend','',c.label));if(data[c.value.path]==null)data[c.value.path]=c.def;
  c.options.forEach(([v,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',data[c.value.path]===v);if(data[c.value.path]===v)b.classList.add('picked');
-  b.onclick=()=>{data[c.value.path]=v;changed();f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('picked',on);x.setAttribute('aria-pressed',on)})};f.append(b)});return f},
+  b.onclick=()=>{data[c.value.path]=v;changed();if(box)box.hidden=true;f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('picked',on);x.setAttribute('aria-pressed',on)})};f.append(b)});
+ let box=null;if(c.custom){const u=c.custom,isC=!c.options.some(([v])=>v===data[c.value.path]);const b=el('button','',u.label);b.type='button';if(isC)b.classList.add('picked');b.setAttribute('aria-pressed',isC);
+  box=el('label','field custom');box.hidden=!isC;const i=el('input');i.type='number';i.inputMode='numeric';i.min=u.min;i.max=u.max;i.placeholder=u.ph||'';if(isC)i.value=data[c.value.path];box.append(i,el('span','',u.unit));
+  i.oninput=()=>{const n=Math.round(+i.value);if(n>=u.min&&n<=u.max){data[c.value.path]=String(n);changed()}};
+  b.onclick=()=>{f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('picked',on);x.setAttribute('aria-pressed',on)});box.hidden=false;i.focus()};f.append(b,box)}return f},
 Slider:c=>{const l=el('label','field slider');if(data[c.value.path]==null)data[c.value.path]=c.def;const t=el('span','',c.label+': '+data[c.value.path]+c.unit);const i=el('input');i.type='range';i.min=c.min;i.max=c.max;i.step=c.step;i.value=data[c.value.path];
  i.oninput=()=>{data[c.value.path]=+i.value;t.textContent=c.label+': '+i.value+c.unit;changed()};const ends=el('div','ends');ends.append(el('span','',c.min+c.unit),el('span','',c.max+c.unit));l.append(t,i,ends);return l},
 AiSummary:c=>{const d=el('div','ai');if(!/^https?:$/.test(location.protocol)||!c.q)return d;d.setAttribute('aria-live','polite');d.append(el('p','cap','AI가 안내 자료로 답을 정리하고 있어요…'));

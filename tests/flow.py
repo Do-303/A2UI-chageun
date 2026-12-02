@@ -19,7 +19,7 @@ with sync_playwright() as p:
     g.reload();start();c('가서 정할게요');assert '2/12' in head();c('이전');assert L().locator('button.picked').inner_text().strip().endswith('가서 정할게요')
     c('미리 생각해 둘게요');c('준비 메모 보기');t=L().inner_text();assert '장례 방식: 고인이 남긴 뜻' in t and '장례 일정: 입관과 발인' in t
     # cost example
-    c('비용 예시 보기');L().get_by_role('button',name='100명쯤').click();c('예시 자세히 보기');t=L().inner_text();assert '실속 · 약 441만원' in t and '여유' in t;shot('f5')
+    c('비용 예시 보기');L().get_by_role('button',name='100명').click();c('예시 자세히 보기');t=L().inner_text();assert '실속 · 약 441만원' in t and '여유' in t;shot('f5')
     # questions keep a way back
     g.reload();start();c('가서 정할게요');g.fill('#q','수의 얼마야');g.click('#send');c('하던 안내 이어가기');assert '2/12' in head()
     g.fill('#q','관 가격');g.click('#send');c('미리 알고 가기에서 보기');assert L().locator('.hello').inner_text()=='관';shot('f3')
