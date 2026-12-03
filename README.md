@@ -1,5 +1,8 @@
 # 차근 — 처음 상주를 위한 장례 도우미
 
+- 소개 영상 (YouTube): https://youtu.be/A3j6w-PCGxk
+- 바로 써 보기: https://chageun.onrender.com
+
 ## 실행
 - 바로 보기: index.html을 크롬이나 엣지로 엽니다. (정해진 안내 화면과 비용 계산을 사용할 수 있어요)
 - AI 정리까지: `.env.example`을 `.env`로 복사해 키와 모델 이름을 적고, `python3 server.py` 실행 후 http://localhost:8000 을 엽니다.
