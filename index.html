@@ -513,10 +513,99 @@ main#views::before{content:"";position:absolute;left:-5px;right:-5px;top:-5px;he
 .choice .field.custom span{color:var(--sub);font-size:15px}.choice .field.custom[hidden]{display:none}
 details.group>summary.sm{font-size:14px!important;line-height:20px;white-space:nowrap;letter-spacing:-.2px}
 .choice button{padding:8px 14px!important}
+/* 차근 웹 메인 컴포넌트 */
+:root{
+  --space-8:8px;--space-12:12px;--space-16:16px;--space-24:24px;
+  --radius-control:12px;--radius-card:24px;--radius-pill:9999px;
+  --line:#fef6f2;--control-line:rgba(179,188,199,.6);--card-line:#99b1cf;
+  --selection:#3f2548;--selection-line:rgba(255,218,214,.8);--selection-glow:#7c679e;
+  --glass:linear-gradient(180deg,rgba(27,30,33,.4) 12.354%,rgba(110,123,135,.4) 117.26%);
+  --warning-fill:rgba(84,57,38,.3);
+  --page-inset:var(--space-24);
+}
+@media(max-width:370px){:root{--page-inset:var(--space-16)}}
+header#top{min-height:57px;padding:8px var(--page-inset);background:var(--bg)}
+.brand b{font-size:20px;line-height:34px}
+.brand small{display:block;white-space:nowrap}
+header#ctx{min-height:59px;padding:6px var(--page-inset);align-items:center}
+#home.linkbtn{color:var(--ink)}
+@media(max-width:370px){.brand small{display:none}}
+
+main#views::before{display:none}
+.view{padding-inline:var(--page-inset)}
+.Column{gap:var(--space-12)}
+.Column>.hello,.row>.hello{font:700 24px/36px var(--serif);letter-spacing:-.1px}
+.Column>p.h,.group .h,.hallcost .h,.saved .h{font:600 18px/26px var(--sans)}
+.Column>p.body{line-height:26.4px}
+.pond-horizon{min-height:clamp(175px,25dvh,246px);padding-bottom:clamp(22px,5dvh,51px);gap:var(--space-8)}
+.pond-mic{min-height:64px;background:rgba(230,210,208,.1);border:1.2px solid #fff;box-shadow:0 0 15px rgba(255,255,255,.8)}
+.pond-mic img,#mic img{filter:brightness(0) invert(1)}
+.pond-intro{margin-top:0;padding:var(--space-24) var(--page-inset) var(--space-12)!important;border-radius:var(--radius-card) var(--radius-card) 0 0}
+.pond-intro h2{font-size:24px;line-height:34px}
+.Column>.pond-welcome+.pond-list{margin-top:calc(-1 * var(--space-12))!important}
+.pond-list{padding:var(--space-12) var(--page-inset) var(--space-24)!important;gap:var(--space-8)}
+.pond-list button:not(.linkbtn){justify-content:flex-start;gap:var(--space-8);min-height:48px;padding:var(--space-8) var(--space-12);border:1px solid var(--control-line);border-radius:var(--radius-control);background:var(--glass);font:600 16px/24px var(--sans)}
+.pond-list button:not(.linkbtn)::before{content:none}
+.pond-list .pond-label{flex:0 1 auto}
+.pond-list .pond-note{font:400 13px/18px var(--sans);color:var(--sub)}
+.pond-list .linkbtn{margin-top:var(--space-8);text-decoration:none}
+.view:not([data-k="start"]) .Column>.pond-welcome,.view:not([data-k="start"]) .Column>.pond-list{margin-inline:calc(-1 * var(--page-inset))!important;width:calc(100% + 2 * var(--page-inset))!important;flex-basis:calc(100% + 2 * var(--page-inset))!important}
+
+.view[data-k] .Column>button.pri:not(.picked),.Column>button:not(.pri):not(.quiet):not(.save):not(.picked),.link{
+  min-height:44px;padding:var(--space-8) var(--space-16);font:600 16px/24px var(--sans);
+  color:var(--ink);background:var(--glass);border:1px solid var(--control-line);border-radius:var(--radius-control)
+}
+.view[data-k] .Column>button.pri.action-primary,.view[data-k] .Column>button.pri.action-primary.picked{
+  min-height:48px;background:var(--pri)!important;color:var(--on-pri)!important;border-color:var(--pri)!important;border-radius:var(--radius-control)
+}
+.Column>button.action-primary::before{content:none!important}
+.view[data-k] .Column>button.pri.memo-open{width:100%;min-height:48px;background:var(--card)}
+.choice button,.acc .opt,.chips button:not(.linkbtn){min-height:44px;border-color:var(--control-line);border-radius:var(--radius-pill);background:var(--bg);font:400 13px/18px var(--sans)}
+.choice button.picked,.acc .opt.picked,.Column>button.picked:not(.action-primary){
+  background:var(--selection)!important;color:var(--ink)!important;border-color:var(--selection-line)!important;box-shadow:inset 0 0 10px var(--selection-glow)
+}
+.choice button.picked::before{content:none}
+.cost-guests,.cost-method{gap:var(--space-16)}
+.cost-guests button{min-width:0;flex:1 0 calc((100% - 2 * var(--space-16)) / 3)}
+.cost-guests button:nth-of-type(4),.cost-method button{flex:0 0 auto}
+details.group.cost-items[open]{display:flex;flex-wrap:wrap;gap:var(--space-8);border-color:var(--card-line)!important}
+.cost-items>summary,.cost-items>.tip,.cost-items>.cap{flex-basis:100%}
+.cost-items>.cap{margin:0 0 var(--space-8);font-weight:400;color:var(--sub)}
+.CheckBox.toggle{min-height:42px;gap:var(--space-8);align-items:center;font-size:13px;border-color:var(--control-line)!important}
+.CheckBox.toggle:has(:checked){border-color:var(--sub)!important}
+.CheckBox input[type=checkbox]{appearance:none;display:grid;place-items:center;width:18px;height:18px;margin:0;border:1px solid var(--control-line);border-radius:2px;background:var(--head);flex-shrink:0}
+.CheckBox input[type=checkbox]:checked{background:var(--pri) url(assets/check-mark.svg) center no-repeat;border-color:var(--pri)}
+.CheckBox input[type=checkbox]:disabled{opacity:.45}
+.view[data-k] .range,.saved{border-color:var(--card-line)!important;border-radius:var(--radius-card)!important}
+.view[data-k] .range{position:static;padding:var(--space-12) var(--space-16)}
+.range .big{font:600 18px/26px var(--sans);color:var(--ink)!important}
+p.tip,details.src,details.src[open]{border-radius:var(--radius-control)!important;border-color:var(--warn)!important}
+p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px var(--sans)}
+.me{max-width:min(100%,342px);background:var(--glass)!important;color:var(--ink)!important;border:1px solid var(--line);border-radius:var(--radius-pill)!important;padding:var(--space-8) var(--space-16);overflow-wrap:anywhere}
+
+#form{padding:var(--space-8) var(--page-inset) var(--space-12);border-top-color:var(--line)}
+#form .inbox{min-height:42px;background:rgba(34,37,41,.2)!important;padding:8px var(--space-16)!important}
+#mic{background:linear-gradient(155deg,rgba(230,210,208,.3),rgba(140,138,138,.42))!important;border:1px solid var(--control-line)}
+#tabs{padding:4px 4px calc(6px + env(safe-area-inset-bottom))}
+#tabs button{min-height:48px;line-height:18px;gap:2px}
+#tabs button[aria-current=true]{background:rgba(230,210,208,.1);box-shadow:inset 0 0 0 1px rgba(230,210,208,.12);color:var(--ink)}
+#tabs img{display:block;width:20px;height:20px}
+#tabs button[aria-current=true]:not([data-go=start]) img{filter:brightness(0) saturate(100%) invert(.94)}
+.view[data-k=answer] .Column>.ai{background:transparent!important;border:0!important;padding:0}
+.view[data-k=answer] .aiAns{font:400 16px/26.4px var(--sans);color:var(--ink)}
+.view[data-k=answer] .fb button{min-height:32px;border-color:var(--control-line)!important;border-radius:var(--radius-control)!important;background:var(--glass);font:600 14px/20px var(--sans)!important}
+#voice-panel{inset:59px 0;height:min(calc(100dvh - 118px),844px);max-height:none;background:var(--head)}
+#voice-panel::before{display:none}
+#voice-panel::backdrop{background:rgba(20,22,24,.48)}
+.voice-body h2{font:700 24px/36px var(--serif)}
+.voice-foot #voice-type{
+  background:var(--glass);border:1px solid var(--control-line);border-radius:var(--radius-control);
+  color:var(--ink);text-align:center;font:600 16px/24px var(--sans);text-decoration:none
+}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
-<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/back.svg" width="16" height="16" alt=""><span>처음</span></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
+<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/back.svg" width="16" height="16" alt=""><span>처음으로</span></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="views"><div class="view" data-tab="start" aria-live="polite"></div><div class="view" data-tab="picks:0" aria-live="polite" hidden></div><div class="view" data-tab="estimate" aria-live="polite" hidden></div><div class="view" data-tab="halls" aria-live="polite" hidden></div><div class="view" data-tab="saved" aria-live="polite" hidden></div></main>
 <div id="form"><label class="inbox"><input id="q" aria-label="질문" placeholder="궁금한 점을 적거나 말로 물어보세요" autocomplete="off"><small>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.</small></label><button id="send" type="button" aria-label="보내기"><img src="assets/send.svg" width="20" height="20" alt=""></button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
@@ -524,11 +613,11 @@ details.group>summary.sm{font-size:14px!important;line-height:20px;white-space:n
 <dialog id="voice-panel" aria-labelledby="voice-title"><div class="voice-head"><button type="button" class="linkbtn" id="voice-close">× 닫기</button><span>음성 대화</span><small>F2 · 0.9×</small></div><div class="voice-states"><span>듣는 중</span><span>읽는 중</span></div><div class="voice-body" role="status"><img src="assets/listening.svg" alt=""><h2 id="voice-title"></h2><p id="voice-detail"></p></div><div class="voice-foot"><button type="button" id="voice-stop">멈추기</button><p>마이크를 쓰기 어렵다면 직접 입력할 수도 있어요.</p><button type="button" class="linkbtn" id="voice-type">직접 입력하기</button></div></dialog>
 <dialog id="call" aria-labelledby="call-title"><p id="call-title">전화할까요?</p><p id="call-name"></p><p id="call-num"></p><div><button id="call-no" type="button">취소</button><a id="call-go" href="#">전화하기</a></div></dialog>
 <div id="tabs" role="navigation" aria-label="주요 메뉴">
-<button type="button" data-go="start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9H14v-6h-4v6H4z"/></svg>처음</button>
-<button type="button" data-go="picks:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V5C4 4.33696 4.26339 3.70107 4.73223 3.23223C5.20107 2.76339 5.83696 2.5 6.5 2.5H19C19.2652 2.5 19.5196 2.60536 19.7071 2.79289C19.8946 2.98043 20 3.23478 20 3.5V17.5M4 20C4 20.663 4.26339 21.2989 4.73223 21.7678C5.20107 22.2366 5.83696 22.5 6.5 22.5H19C19.2652 22.5 19.5196 22.3946 19.7071 22.2071C19.8946 22.0196 20 21.7652 20 21.5V17.5M4 20C4 19.337 4.26339 18.7011 4.73223 18.2322C5.20107 17.7634 5.83696 17.5 6.5 17.5H20"/></svg>미리 알기</button>
-<button type="button" data-go="estimate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 16H8M14 8H8M16 12H8M4 3C4 2.73478 4.10536 2.48043 4.29289 2.29289C4.48043 2.10536 4.73478 2 5 2C5.24762 1.99864 5.49048 2.06803 5.7 2.2L6.633 2.8C6.84204 2.93358 7.08493 3.00455 7.333 3.00455C7.58107 3.00455 7.82396 2.93358 8.033 2.8L8.967 2.2C9.17604 2.06642 9.41893 1.99545 9.667 1.99545C9.91507 1.99545 10.158 2.06642 10.367 2.2L11.3 2.8C11.509 2.93358 11.7519 3.00455 12 3.00455C12.2481 3.00455 12.491 2.93358 12.7 2.8L13.633 2.2C13.842 2.06642 14.0849 1.99545 14.333 1.99545C14.5811 1.99545 14.824 2.06642 15.033 2.2L15.967 2.8C16.176 2.93358 16.4189 3.00455 16.667 3.00455C16.9151 3.00455 17.158 2.93358 17.367 2.8L18.3 2.2C18.5095 2.06803 18.7524 1.99864 19 2C19.2652 2 19.5196 2.10536 19.7071 2.29289C19.8946 2.48043 20 2.73478 20 3V21C20 21.2652 19.8946 21.5196 19.7071 21.7071C19.5196 21.8946 19.2652 22 19 22C18.7524 22.0014 18.5095 21.932 18.3 21.8L17.367 21.2C17.158 21.0664 16.9151 20.9954 16.667 20.9954C16.4189 20.9954 16.176 21.0664 15.967 21.2L15.033 21.8C14.824 21.9336 14.5811 22.0046 14.333 22.0046C14.0849 22.0046 13.842 21.9336 13.633 21.8L12.7 21.2C12.491 21.0664 12.2481 20.9954 12 20.9954C11.7519 20.9954 11.509 21.0664 11.3 21.2L10.367 21.8C10.158 21.9336 9.91507 22.0046 9.667 22.0046C9.41893 22.0046 9.17604 21.9336 8.967 21.8L8.033 21.2C7.82396 21.0664 7.58107 20.9954 7.333 20.9954C7.08493 20.9954 6.84204 21.0664 6.633 21.2L5.7 21.8C5.49048 21.932 5.24762 22.0014 5 22C4.73478 22 4.48043 21.8946 4.29289 21.7071C4.10536 21.5196 4 21.2652 4 21V3Z"/></svg>비용</button>
-<button type="button" data-go="halls"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6-7-11a7 7 0 0 1 14 0c0 5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>장례식장</button>
-<button type="button" data-go="saved" id="savedBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg>보관함</button>
+<button type="button" data-go="start"><img src="assets/nav-home-idle.svg" width="20" height="20" alt="">처음</button>
+<button type="button" data-go="picks:0"><img src="assets/nav-prep.svg" width="20" height="20" alt="">미리 알기</button>
+<button type="button" data-go="estimate"><img src="assets/nav-cost.svg" width="20" height="20" alt="">비용</button>
+<button type="button" data-go="halls"><img src="assets/nav-hall.svg" width="20" height="20" alt="">장례식장</button>
+<button type="button" data-go="saved" id="savedBtn"><img src="assets/nav-saved.svg" width="20" height="20" alt="">보관함</button>
 </div>
 </div>
 <script>
@@ -839,8 +928,10 @@ const pickList=()=>PICKS.flatMap(([when,items])=>items.map(item=>({when,item})))
 /* 보관함: 나중에 다시 볼 것. 이 기기 브라우저에만 저장(서버로 보내지 않음) */
 const Saved=(()=>{let mem=[];const read=()=>{try{return JSON.parse(localStorage.getItem('chageun_saved')||'[]')}catch(e){return mem}};
  const write=l=>{mem=l;try{localStorage.setItem('chageun_saved',JSON.stringify(l))}catch(e){}updSaved()};
+ const record=c=>({key:c.key,title:c.title,text:c.text,from:c.from,at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});
  return{list:read,has:k=>read().some(x=>x.key===k),
-  toggle:c=>{const l=read();const i=l.findIndex(x=>x.key===c.key);if(i>=0)l.splice(i,1);else l.unshift({key:c.key,title:c.title,text:c.text,from:c.from,at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});write(l)},
+  put:c=>write([record(c),...read().filter(x=>x.key!==c.key)]),
+  toggle:c=>{const l=read();const i=l.findIndex(x=>x.key===c.key);if(i>=0)l.splice(i,1);else l.unshift(record(c));write(l)},
   done:(k,v)=>{const l=read();const x=l.find(x=>x.key===k);if(x){x.done=v;write(l)}},remove:k=>write(read().filter(x=>x.key!==k))}})();
 function toast(m){let t=document.getElementById('toast');if(!t){t=el('div','toast');t.id='toast';t.setAttribute('role','status');document.querySelector('.app').append(t)}t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200);const tb=document.getElementById('savedBtn');tb.classList.remove('pulse');void tb.offsetWidth;tb.classList.add('pulse')}
 function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;const n=Saved.list().length;let g=b.querySelector('.badge');if(!g){g=el('span','badge');b.append(g)}g.textContent=n;g.hidden=!n}
@@ -883,9 +974,10 @@ picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
  ...(n>0?[a('Button',{label:'이전',quiet:true,action:{event:'picks:'+(n-1)}})]:[]),a('Button',{label:'준비 메모 보기',quiet:true,action:{event:'summary'}}),SRC(a,byId('rights')),...(name==='관'?[SRC(a,byId('coffin'))]:[])],'picks')},
-summary:()=>surface(a=>{const all=pickList().map(x=>x.item[0]);
+summary:()=>surface(a=>{const all=pickList().map(x=>x.item[0]),costMemo=Saved.list().find(x=>x.key==='memo:estimate');
  const plan=all.filter(k=>data['/picks/'+k]===PLAN),yet=all.filter(k=>!plan.includes(k));
- return[TS(a,'준비 메모','h','memo','준비 메모','가족과 미리 정할 것: '+(plan.join(', ')||'없음')+'\n가서 물어볼 것: '+(yet.map(k=>k+'('+PREP[k].ask+')').join(', ')||'없음'),'준비 메모'),T(a,'장례식장 상담 전에 보세요. 이 화면은 저장되지 않으니 필요하면 캡처하세요.','cap'),
+ return[TS(a,'준비 메모','h','memo','준비 메모','가족과 미리 정할 것: '+(plan.join(', ')||'없음')+'\n가서 물어볼 것: '+(yet.map(k=>k+'('+PREP[k].ask+')').join(', ')||'없음'),'준비 메모'),T(a,'장례식장 상담 전에 보세요. 아래 준비 항목은 필요하면 캡처하세요.','cap'),
+ ...(costMemo?[a('Group',{title:costMemo.title,open:true,children:[T(a,costMemo.text)]})]:[]),
  T(a,'가족과 미리 정할 것 ('+plan.length+')','h'),T(a,plan.map(k=>'• '+k+': '+PREP[k].talk).join('\n')||'아직 없어요. 항목에서 미리 생각해 둘게요를 누르면 여기에 모여요.'),
  T(a,'가서 물어볼 것 ('+yet.length+')','h'),T(a,yet.map(k=>'• '+k+': '+PREP[k].ask).join('\n')||'없어요.'),
  T(a,'계약 전에 꼭 물어보세요','h'),a('CheckBox',{label:'가격표를 보여주세요.'}),a('CheckBox',{label:'기본 비용에 포함된 것과 빼도 되는 것은 무엇인가요?'}),a('CheckBox',{label:'변경·취소는 언제까지 되나요?'}),a('CheckBox',{label:'거래명세서를 받을 수 있나요?'}),
@@ -898,10 +990,12 @@ saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나�
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
 estimate:()=>surface(a=>[T(a,'예산은 어느 정도인가요?','hello'),T(a,'경기도의료원 수원병원 가격표(2026-12-02 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
- a('ChoicePicker',{label:'대략 몇 분 오실까요?',options:[['30','30명'],['50','50명'],['100','100명']],custom:{label:'직접 입력',unit:'명',min:1,max:1000,ph:'예: 70'},value:{path:'/est/guests'},def:'50'}),
- a('ChoicePicker',{label:'장례 방식',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
- a('Group',{title:'포함된 항목 (모두 포함, 눌러서 빼기)',small:true,open:false,children:[...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),T(a,'준비해 둔 옷을 수의로 쓰려면: 화장할 때 화학합성섬유는 관에 넣으면 안 돼요. 소재가 괜찮은지 장례식장에 먼저 확인하세요.','tip')]}),
- a('EstimateRange',{}),B(a,'실속 · 보통 · 여유 예시 보기','estcalc',true)],'estimate'),
+ a('ChoicePicker',{label:'예상 조문객 수',layout:'cost-guests',options:[['30','30명'],['50','50명'],['100','100명']],custom:{label:'직접 입력',unit:'명',min:1,max:1000,ph:'예: 70'},value:{path:'/est/guests'},def:'50'}),
+ a('ChoicePicker',{label:'장례 방식',layout:'cost-method',options:[['화장','화장'],['매장','매장']],value:{path:'/est/way'},def:'화장'}),
+ a('Group',{title:'포함된 항목',layout:'cost-items',open:true,children:[T(a,'눌러서 비용 계산에 포함하거나 제외해요.','cap'),...OPT.map(([k,l])=>a('CheckBox',{label:l,value:{path:'/est/inc/'+k},def:true})),T(a,'준비해 둔 옷을 수의로 쓰려면: 화장할 때 화학합성섬유는 관에 넣으면 안 돼요. 소재가 괜찮은지 장례식장에 먼저 확인하세요.','tip')]}),
+ a('EstimateRange',{}),a('Button',{label:'내 준비 메모에 담기',primary:true,appearance:'action-primary',action:{event:'estmemo'}}),
+ a('Button',{label:'내 준비 메모 보기',primary:true,appearance:'memo-open',action:{event:'summary'}}),
+ B(a,'실속 · 보통 · 여유 예시 보기','estcalc',true)],'estimate'),
 estresult:r=>surface(a=>[T(a,'비용 예시 · 조문객 '+r.g+'명 · '+r.way+' · 예산 '+r.budget+'만원','cap'),
  T(a,r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요','big'),
  ...(r.fit?[]:[T(a,'빈소 크기, 음식 양, 제단 꽃처럼 줄일 수 있는 항목을 상담 때 물어보세요.')]),
@@ -952,14 +1046,14 @@ Menu:c=>{const w=el('div','menu');const mk=(x,cls)=>{const b=el('button',cls);b.
 Card:(c,r)=>{const e=el('div','Card');e.append(r(c.child));return e},
 Column:(c,r)=>{const e=el('div','Column');c.children.forEach(k=>e.append(r(k)));return e},
 Text:c=>el('p',c.variant,c.text),
-Button:c=>{const e=el('button',c.primary?'pri':'',c.label);e.type='button';if(c.picked)e.classList.add('picked');if(c.quiet)e.classList.add('quiet');e.onclick=()=>{const col=e.parentNode;act(c.action.event,c.label,e);if(!col.querySelector('.err')){col.querySelectorAll(':scope>button.picked').forEach(b=>b.classList.remove('picked'));e.classList.add('picked')}};return e},
+Button:c=>{const e=el('button',c.primary?'pri':'',c.label);e.type='button';if(c.appearance)e.classList.add(c.appearance);if(c.picked)e.classList.add('picked');if(c.quiet)e.classList.add('quiet');e.onclick=()=>{const col=e.parentNode;act(c.action.event,c.label,e);if(!c.appearance&&!col.querySelector('.err')){col.querySelectorAll(':scope>button.picked').forEach(b=>b.classList.remove('picked'));e.classList.add('picked')}};return e},
 CheckBox:c=>{const l=el('label','CheckBox');const i=el('input');i.type='checkbox';if(c.value){l.classList.add('toggle');if(data[c.value.path]==null)data[c.value.path]=c.def;i.checked=!!data[c.value.path];i.onchange=()=>{data[c.value.path]=i.checked;changed()}}l.append(i,el('span','',c.label));return l},
 EstimateRange:()=>{const d=el('div','range');d.setAttribute('aria-live','polite');const up=()=>{const r=estimateTiers(),lo=r.tiers[0].total,hi=r.tiers[2].total;d.replaceChildren(el('p','cap','지금 조건의 예상 범위 (실속~여유)'),el('p','big','약 '+won(lo)+' ~ '+won(hi)),el('p','cap',r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요'))};estWatch=up;up();return d},
 DateTimeInput:c=>{const i=el('input','DateTimeInput');i.type='datetime-local';i.setAttribute('aria-label',c.label);i.oninput=()=>data[c.value.path]=i.value;return i},
 SourceCard:c=>{const d=el('details','src');d.append(el('summary','','근거: '+c.title),el('p','',c.body));const a=el('a','',c.source+' ↗');a.href=c.url;a.target='_blank';a.rel='noopener';d.append(a);return d},
 Day:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title),el('p','cap',c.l1||'진행 순서'),el('p','',c.what),...(c.faith?[el('p','cap','종교 의식 예시'),el('p','',c.faith)]:[]),el('p','cap',c.l2||'내가 할 일'),el('p','',c.todo));return d},
 TextField:c=>{const l=el('label','field');l.append(el('span','',c.label));const i=el('input');i.type='text';i.maxLength=40;if(c.inputType==='number')i.inputMode='decimal';i.value=data[c.value.path]||'';i.oninput=()=>data[c.value.path]=i.value.trim();l.append(i);return l},
-Group:(c,r)=>{const d=el('details','group');d.open=!!c.open;const sm=el('summary','',c.title);if(c.small)sm.classList.add('sm');if(c.save){sm.classList.add('srow');sm.textContent='';const sv=r(c.save);sv.addEventListener('click',e=>e.preventDefault());sm.append(el('span','',c.title),sv)}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
+Group:(c,r)=>{const d=el('details','group');if(c.layout)d.classList.add(c.layout);d.open=!!c.open;const sm=el('summary','',c.title);if(c.small)sm.classList.add('sm');if(c.save){sm.classList.add('srow');sm.textContent='';const sv=r(c.save);sv.addEventListener('click',e=>e.preventDefault());sm.append(el('span','',c.title),sv)}d.append(sm);c.children.forEach(k=>d.append(r(k)));return d},
 PriceList:c=>{const u=el('ul','prices');c.rows.forEach(([l,v])=>{const li=el('li');li.append(el('span','',l));v.split(/ \/ |\. /).forEach(t=>li.append(el('strong','',t.replace(/\.$/,''))));u.append(li)});return u},
 InfoCard:c=>{const d=el('details');d.open=!!c.open;d.append(el('summary','',c.title));c.rows.forEach(([l,v])=>d.append(el('p','cap',l),el('p','',v)));return d},
 MapView:c=>{
@@ -976,7 +1070,7 @@ MapView:c=>{
 },
 Hall:c=>{const d=el('section','hall');d.append(el('p','hn',c.name),el('p','',c.addr));c.tels.forEach(([l,n])=>{const x=el('a','link',l+' 전화 '+n);x.href='tel:'+n.replace(/-/g,'');x.onclick=e=>{e.preventDefault();askCall(c.name,l,n)};d.append(x)});d.append(el('p','cap',c.note));
  const b=el('button','','지도에서 위치 보기');b.type='button';b.onclick=()=>{let f=d.querySelector('iframe');if(f){f.remove();b.textContent='지도에서 위치 보기';return}f=CATALOG.MapView({title:c.name+' 위치',query:c.addr,mode:'place'});b.after(f);b.textContent='지도 닫기'};d.append(b);const s=el('a','cap',c.src+' ↗');s.href=c.url;s.target='_blank';s.rel='noopener';d.append(s);return d},
-ChoicePicker:c=>{const f=el('fieldset','choice');f.append(el('legend','',c.label));if(data[c.value.path]==null)data[c.value.path]=c.def;
+ChoicePicker:c=>{const f=el('fieldset','choice');if(c.layout)f.classList.add(c.layout);f.append(el('legend','',c.label));if(data[c.value.path]==null)data[c.value.path]=c.def;
  c.options.forEach(([v,l])=>{const b=el('button','',l);b.type='button';b.setAttribute('aria-pressed',data[c.value.path]===v);if(data[c.value.path]===v)b.classList.add('picked');
   b.onclick=()=>{data[c.value.path]=v;changed();if(box)box.hidden=true;f.querySelectorAll('button').forEach(x=>{const on=x===b;x.classList.toggle('picked',on);x.setAttribute('aria-pressed',on)})};f.append(b)});
  let box=null;if(c.custom){const u=c.custom,isC=!c.options.some(([v])=>v===data[c.value.path]);const b=el('button','',u.label);b.type='button';if(isC)b.classList.add('picked');b.setAttribute('aria-pressed',isC);
@@ -1112,7 +1206,12 @@ function setChrome(key,arg){const home=key==='start';
  document.getElementById('q').placeholder=home?'직접 적어서 물어볼 수도 있어요':'궁금한 점을 적거나 말로 물어보세요';document.getElementById('top').hidden=!home;document.getElementById('ctx').hidden=home;
  document.getElementById('ctxTitle').textContent=CTX[key]||(topic?topic[0]:'차근');
  document.getElementById('ctxStep').textContent=key==='picks'?((arg||0)+1)+' / '+pickList().length:/^est/.test(key)?'수원병원 기준':key==='halls'?'기준 · 찾기':'';
- document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===chat.dataset.tab))}
+ const active=TAB[key]||chat.dataset.tab;
+ document.querySelectorAll('#tabs button').forEach(b=>{
+  const current=b.dataset.go===active;
+  b.setAttribute('aria-current',current);
+  if(b.dataset.go==='start')b.querySelector('img').src=current?'assets/nav-home.svg':'assets/nav-home-idle.svg';
+ })}
 function show(key,said,arg){stop();say('');if(key==='start')switchTab('start');chat.dataset.k=key;chat.dataset.a=typeof arg==='number'?arg:'';setChrome(key,arg);if(key==='start'){cursor=null;chat.innerHTML='';previousQuestions.delete(chat);said=''}setTopic(key==='reference'?'answer':key);if(!['answer','item','reference'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);put(me)}
  const box=render(SCREENS[key](arg));const k={accident:'start',mine:'relation',family:'relation',family2:'relation',summary:'picks',hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',estimate:'halls',estresult:'halls',faith:'religion',timed:'time'}[key]||key;if(STEPS.some(s=>s[0]===k)){nav(k);const n=document.getElementById('nav'),c=n.querySelector('[aria-current=true]');n.scrollLeft=c.offsetLeft-n.offsetLeft-80}
  (key==='start'?chat.scrollTo({top:0}):chat.scrollTo({top:Math.max(0,(me||box).offsetTop-72),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'}));cursor=null}
@@ -1123,6 +1222,13 @@ function act(event,label,btn){cursor=btn&&btn.closest?btn.closest('.surface'):nu
   if(event==='findhalls'){const q=(data['/area']||'').trim();return q?show('hallsfound',label,q):fail('장례식장을 찾을 지역을 입력해 주세요. 예: 수원 영통구')}
   const r=estimate();return r.errs.length?fail(r.errs.join(' ')):show('costresult',label,r)}
  if(event==='rights')return show('reference',label,[byId('rights'),byId('complaint')])
+ if(event==='estmemo'){
+  const r=estimateTiers();
+  const range='약 '+won(r.tiers[0].total)+' ~ '+won(r.tiers.at(-1).total);
+  const excluded=r.off.length?' · 제외: '+r.off.join(', '):'';
+  Saved.put({key:'memo:estimate',title:'내가 담은 비용 예시',text:r.g+'명 · '+r.way+' · '+range+excluded,from:'준비 메모 · 수원병원 가격표'});
+  toast('준비 메모에 담았어요.');cursor=null;return;
+ }
  if(event==='estcalc')return show('estresult',label,estimateTiers())
  if(event.startsWith('hall:'))return show('hall',label,+event.slice(5))
  if(event.startsWith('picks:'))return show('picks',label,+event.slice(6))
