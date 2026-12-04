@@ -431,6 +431,7 @@ header#top .top-actions button{font-size:11px;min-height:36px}
 .voice-body h2{font:600 24px/1.5 var(--serif);margin:14px 0 8px}
 .voice-body p{color:#c7c2c0}.voice-foot{display:grid;gap:8px}.voice-foot button{min-height:44px;border-radius:30px}
 .ctx-actions{display:flex;justify-content:flex-end;align-items:center;min-width:0}
+.saved-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px}.saved-links .linkbtn,.saved-links .link{font-size:14px;text-decoration:underline;text-underline-offset:3px}.saved-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px}
 .header-saved{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0}
 .header-saved svg{width:22px;height:22px}
 #ctxStep{padding-right:0}
@@ -691,8 +692,8 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 @media(forced-colors:active){.key-mark{background:Mark;color:MarkText}}
 </style></head><body>
 <div class="app">
-<header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
-<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/back.svg" width="16" height="16" alt=""><span>처음으로</span></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
+<header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></div></header>
+<header id="ctx" hidden><button id="home" class="linkbtn" type="button" aria-label="처음으로"><img src="assets/back.svg" width="16" height="16" alt=""><span>처음으로</span></button><span id="ctxTitle"></span><div class="ctx-actions"><span id="ctxStep"></span></div></header>
 <nav id="nav" aria-label="단계"></nav>
 <main id="views"><div class="view" data-tab="start" aria-live="polite"></div><div class="view" data-tab="picklist" aria-live="polite" hidden></div><div class="view" data-tab="estimate" aria-live="polite" hidden></div><div class="view" data-tab="halls" aria-live="polite" hidden></div><div class="view" data-tab="saved" aria-live="polite" hidden></div></main>
 <div id="form"><label class="inbox"><input id="q" aria-label="질문" placeholder="궁금한 점을 적거나 말로 물어보세요" autocomplete="off"><small>근거 자료에 있는 내용만 답하고, 없는 내용은 추측하지 않아요.</small></label><button id="send" type="button" aria-label="보내기"><img src="assets/send.svg" width="20" height="20" alt=""></button><button id="mic" type="button" aria-label="음성으로 묻기" aria-pressed="false"><img src="assets/mic.svg" width="24" height="24" alt=""></button></div>
@@ -924,7 +925,7 @@ const ANSWER_ART=[
 ];
 const itemIllustration=(a,name)=>ANSWER_ART.some(x=>x.name===name)?[a('AnswerIllustrations',{names:[name]})]:[];
 const B=(a,label,event,primary)=>a('Button',{label,primary,action:{event}});
-const SRC=(a,d)=>a('SrcRow',{children:[a('SourceCard',{title:d.title,body:d.body,source:d.src,url:d.url}),a('SaveButton',{key:'doc:'+(d.id||d.title),title:d.title,text:d.body,from:'근거 · '+d.src})]});
+const SRC=(a,d)=>a('SrcRow',{children:[a('SourceCard',{title:d.title,body:d.body,source:d.src,url:d.url}),a('SaveButton',{key:'doc:'+(d.id||d.title),title:d.title,text:d.body,from:'근거 · '+d.src,url:d.url})]});
 const byId=id=>DOCS.find(d=>d.id===id);
 const FAITH={
 '개신교(기독교)':{id:'protestant',call:'다니던 교회의 담당 목회자',days:['임종예배 (교회와 상의)','입관예배','발인(장례)예배 → 화장·하관 때 예배'],visit:'보통 분향과 절 대신 헌화하고 묵념이나 기도를 해요.',ask:['예배 시간과 장소는 어떻게 정하나요?','분향·절 대신 헌화를 준비해 주실 수 있나요?'],src:'민간 안내 · 장례식장 예절 (예배 순서는 교회에 확인)',url:'https://glasswallet.com/calculate/funeral-cost/funeral-etiquette/'},
@@ -1072,15 +1073,18 @@ const whyBox=(a,k)=>{const w=WHY[k];if(!w)return[];return[a('Group',{title:w.tit
 const guideBox=(a,k)=>{const g=GUIDE[k];if(!g)return[];return[a('Group',{title:g.title,open:false,save:SAVE(a,'guide:'+k,k+' · '+g.title,g.diff.map(([l,t])=>l+': '+t).join('\n')+'\n물어볼 것: '+g.ask.join(' / '),'미리 알고 가기'),children:[...g.diff.flatMap(([l,t])=>[T(a,l,'h'),T(a,t)]),T(a,'좋은 걸 고르는 이유','h'),T(a,g.why),T(a,'생각해 볼 점','h'),T(a,g.think),T(a,'이렇게 물어보세요','h'),...g.ask.map(q=>a('CheckBox',{label:q})),...g.src.map(id=>SRC(a,byId(id)))]})]};
 const pickList=()=>PICKS.flatMap(([when,items])=>items.map(item=>({when,item}))).filter(x=>!(x.item[0]==='유골함'&&data['/picks/장례 방식']==='매장'));
 /* 보관함: 나중에 다시 볼 것. 이 기기 브라우저에만 저장(서버로 보내지 않음) */
+let here={key:'start'};
 const Saved=(()=>{let mem=[];const read=()=>{try{return JSON.parse(localStorage.getItem('chageun_saved')||'[]')}catch(e){return mem}};
  const write=l=>{mem=l;try{localStorage.setItem('chageun_saved',JSON.stringify(l))}catch(e){}updSaved()};
- const record=c=>({key:c.key,title:c.title,text:c.text,from:c.from,at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});
+ const record=c=>({key:c.key,title:c.title,text:c.text,from:c.from,url:c.url||'',go:c.go||(here.arg&&typeof here.arg==='object'?null:{k:here.key,a:here.arg??null}),at:new Date().toLocaleDateString('ko-KR',{month:'long',day:'numeric'}),done:false});
  return{list:read,has:k=>read().some(x=>x.key===k),
   put:c=>write([record(c),...read().filter(x=>x.key!==c.key)]),
   toggle:c=>{const l=read();const i=l.findIndex(x=>x.key===c.key);if(i>=0)l.splice(i,1);else l.unshift(record(c));write(l)},
+  back:(x,i)=>{const l=read().filter(y=>y.key!==x.key);l.splice(Math.min(i,l.length),0,x);write(l)},
   done:(k,v)=>{const l=read();const x=l.find(x=>x.key===k);if(x){x.done=v;write(l)}},remove:k=>write(read().filter(x=>x.key!==k))}})();
 function toast(m){let t=document.getElementById('toast');if(!t){t=el('div','toast');t.id='toast';t.setAttribute('role','status');document.querySelector('.app').append(t)}t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200);const tb=document.getElementById('savedBtn');tb.classList.remove('pulse');void tb.offsetWidth;tb.classList.add('pulse')}
 function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;const n=Saved.list().length;let g=b.querySelector('.badge');if(!g){g=el('span','badge');b.append(g)}g.textContent=n;g.hidden=!n}
+const SAVED_GROUPS=[['준비할 것',k=>/^(prep|why|guide|memo:prep|memo$)/.test(k)],['비용',k=>/^(est|memo:estimate)/.test(k)],['질문 답과 근거',k=>/^(answer|doc):/.test(k)],['장례 후 할 일',k=>/^after:/.test(k)],['그 밖에',k=>!/^(prep|why|guide|memo|est|answer:|doc:|after:)/.test(k)]];
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
 const SCREENS={
@@ -1138,7 +1142,7 @@ savetips:()=>surface(a=>[T(a,'줄일 수 있는 비용','hello'),T(a,'꼭 해야
  ...['빈소 크기','조문객 음식','수의','제단 꽃','상복','운구 차량'].map(k=>a('Group',{title:k,save:SAVE(a,'prep:'+k,k,PREP[k].need+' 물어볼 것: '+PREP[k].ask,'줄일 수 있는 비용'),children:[T(a,PREP[k].need),T(a,'물어볼 것: '+PREP[k].ask,'cap')]})),
  T(a,'일반 안내로 정리한 내용이에요. 장례식장마다 기본 구성이 달라요.','cap'),SRC(a,byId('rights')),SRC(a,byId('complaint'))],'savetips'),
 saved:()=>surface(a=>{const l=Saved.list();return[T(a,'보관함','h'),T(a,'나중에 다시 볼 것을 모아 뒀어요. 이 휴대폰 브라우저에만 저장되고, 어디로도 보내지 않아요.','cap'),
- ...(l.length?l.map(x=>a('SavedItem',x)):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
+ ...(l.length?SAVED_GROUPS.flatMap(([name,test])=>{const g=l.filter(x=>test(x.key));return g.length?[T(a,name+' '+g.length,'cap'),...g.map(x=>a('SavedItem',x))]:[]}):[T(a,'아직 보관한 게 없어요.','big'),T(a,'제목 옆 보관 버튼을 누르면 여기에 모여요. 장례 후 할 일, 준비 메모, 궁금했던 답을 넣어 두세요.')]),
  B(a,'장례 후 할 일 보기','after'),B(a,'처음으로','start')]},'saved'),
 estimate:()=>surface(a=>[T(a,'예산은 어느 정도인가요?','hello'),T(a,'경기도의료원 수원병원 가격표(2026-12-02 확인)로 만든 예시예요. 추천이 아니고, 실제 금액은 장례식장마다 달라요.','cap'),
  a('Slider',{label:'예산',min:300,max:2000,step:50,unit:'만원',value:{path:'/est/budget'},def:800}),
@@ -1358,9 +1362,20 @@ SaveButton:c=>{const b=el('button','save');b.type='button';const up=()=>{const o
  },
  SrcRow:(c,r)=>{const e=el('div','srcrow');c.children.forEach(k=>e.append(r(k)));return e},
 Row:(c,r)=>{const e=el('div','row');c.children.forEach(k=>e.append(r(k)));return e},
-SavedItem:c=>{const d=el('div','saved');const cb=el('input');cb.type='checkbox';cb.checked=!!c.done;cb.onchange=()=>{Saved.done(c.key,cb.checked);d.classList.toggle('done',cb.checked)};const lab=el('label','CheckBox');lab.append(cb,el('span','',c.title+' · 다 했어요'));
- const del=el('button','quiet','지우기');del.type='button';del.onclick=()=>{Saved.remove(c.key);d.remove()};
- d.append(el('p','h',c.title),el('p','',c.text),el('p','cap',c.from+' · '+c.at+' 보관'),lab,del);if(c.done)d.classList.add('done');return d},
+SavedItem:c=>{const d=el('div','saved');
+ const mark=el('button','save on');mark.type='button';mark.setAttribute('aria-pressed','true');mark.setAttribute('aria-label',c.title+' 보관함에서 빼기');mark.title='보관함에서 빼기';
+ mark.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="currentColor"/></svg>';
+ const head=el('div','row');head.append(el('p','h',c.title),mark);
+ const cb=el('input');cb.type='checkbox';cb.checked=!!c.done;cb.onchange=()=>{Saved.done(c.key,cb.checked);d.classList.toggle('done',cb.checked)};const lab=el('label','CheckBox');lab.append(cb,el('span','','다 했어요'));
+ d.append(head,el('p','',c.text),el('p','cap',c.from+' · '+c.at+' 보관'));
+ const links=el('div','saved-links');
+ if(c.go&&SCREENS[c.go.k]&&!['saved','start'].includes(c.go.k)){const g=el('button','linkbtn','원래 화면에서 보기 →');g.type='button';g.onclick=()=>{const t=TAB[c.go.k];if(t&&t!=='saved'){switchTab(t);chat.replaceChildren()}show(c.go.k,'',c.go.a??undefined)};links.append(g)}
+ if(c.url){const u=el('a','link','근거 원문 ↗');u.href=c.url;u.target='_blank';u.rel='noopener';links.append(u)}
+ if(links.children.length)d.append(links);d.append(lab);if(c.done)d.classList.add('done');
+ mark.onclick=()=>{const i=Saved.list().findIndex(x=>x.key===c.key);const x=Saved.list()[i];Saved.remove(c.key);track('save_toggle',{saved:'off',action_detail:c.key,screen_key:'saved'});
+  const undo=el('div','saved-undo');const ub=el('button','linkbtn','되돌리기');ub.type='button';undo.append(el('span','cap',c.title+' · 보관함에서 뺐어요'),ub);d.replaceWith(undo);
+  ub.onclick=()=>{Saved.back(x,i);undo.replaceWith(CATALOG.SavedItem(x))}};
+ return d},
 RegionPicker:c=>{const f=el('fieldset','choice');f.append(el('legend','','지역'));c.open.forEach(r=>{const b=el('button','picked',r);b.type='button';b.setAttribute('aria-pressed','true');f.append(b)});
  c.soon.forEach(r=>{const b=el('button','soon',r+' · 준비 중');b.type='button';b.disabled=true;b.title='시연(MVP)에서는 아직 열리지 않았어요';f.append(b)});return f},
 HallCost:c=>{const d=el('details','hallcost');const lo=c.rooms[0],hi=c.rooms[c.rooms.length-1];const range=lo[0]+'평 '+won(lo[1])+(c.rooms.length>1?' ~ '+hi[0]+'평 '+won(hi[1]):'');
@@ -1441,7 +1456,7 @@ function setChrome(key,arg){const home=key==='start';
   if(b.dataset.go==='start')b.querySelector('img').src=current?'assets/nav-home.svg':'assets/nav-home-idle.svg';
  })}
 let prepScroll=0;
-function show(key,said,arg){stop();say('');const from=screenNow();
+function show(key,said,arg){stop();say('');const from=screenNow();here={key,arg};
  if(key==='picklist'){if(chat.dataset.tab!=='picklist')prepScroll=0;switchTab('picklist');chat.replaceChildren();said=''}
  if(key==='picks'&&chat.dataset.tab==='picklist'){chat.replaceChildren();cursor=null}
  if(key==='start')switchTab('start');chat.dataset.k=key;chat.dataset.a=typeof arg==='number'?arg:'';setChrome(key,arg);if(key==='start'){cursor=null;chat.innerHTML='';previousQuestions.delete(chat);said=''}setTopic(key==='reference'?'answer':key);if(!['answer','item','reference'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);put(me)}
