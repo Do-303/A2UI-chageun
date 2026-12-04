@@ -679,8 +679,13 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 .prep-index button small{grid-column:1/-1;color:var(--sub);font:400 13px/18px var(--sans)}
 .prep-index .prep-state{color:var(--pri);font:400 12px/17px var(--sans)}
 .key-mark{
-  color:#fff0c9;background:linear-gradient(transparent 27%,#53472e 27%,#53472e 95%,transparent 95%);
-  padding-inline:.13em;border-radius:.13em;
+  --mark-color:#584632;
+  color:inherit;
+  background:
+    radial-gradient(circle closest-side,var(--mark-color) 90%,transparent) left bottom / .3em .3em no-repeat,
+    radial-gradient(circle closest-side,var(--mark-color) 90%,transparent) right bottom / .3em .3em no-repeat,
+    linear-gradient(var(--mark-color),var(--mark-color)) center bottom / calc(100% - .3em) .3em no-repeat;
+  padding-inline:.15em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone
 }
 @media(forced-colors:active){.key-mark{background:Mark;color:MarkText}}
