@@ -641,6 +641,25 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
   .pond-list .guide-card-description{display:none}
   .pond-list .guide-card-copy{padding:6px 8px}
 }
+.answer-illustrations{display:grid;gap:var(--space-8);margin-block:var(--space-8) var(--space-12)}
+.answer-illustration{
+  display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:var(--space-12);
+  overflow:hidden;border:1px solid var(--control-line);border-radius:var(--radius-control);background:var(--card)
+}
+.answer-illustration-art{
+  aspect-ratio:1;background:url(assets/answer-illustrations.jpg) var(--example-x,0%) var(--example-y,0%)/200% 200% no-repeat
+}
+.answer-illustration-art[data-art=coffin]{--example-x:100%}
+.answer-illustration-art[data-art=urn]{--example-y:100%}
+.answer-illustration-art[data-art=flower]{--example-x:100%;--example-y:100%}
+.answer-illustration figcaption{display:grid;gap:4px;padding:var(--space-8) var(--space-12) var(--space-8) 0;color:var(--sub);font:400 13px/18px var(--sans)}
+.answer-illustration strong{color:var(--ink);font:600 15px/21px var(--sans)}
+.answer-illustration.compare{display:block}
+.answer-illustration.compare .answer-illustration-art{aspect-ratio:2/1;background:center/cover no-repeat}
+.answer-illustration.compare .answer-illustration-art[data-art=mourning]{background-image:url(assets/mourning-clothes.jpg)}
+.answer-illustration.compare .answer-illustration-art[data-art=shroud]{background-image:url(assets/shroud-comparison.jpg)}
+.answer-illustration.compare figcaption{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12);padding:var(--space-12)}
+.answer-illustration.compare figcaption span{display:grid;align-content:start;gap:4px}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
@@ -839,6 +858,19 @@ function surface(build,voice){const c=[];let i=0;
  lastVoice=voice;
  const col=add('Column',{children:kids});c.push({id:'root',component:'Card',child:col});return c}
 const T=(a,text,variant='body')=>a('Text',{text,variant});
+const ANSWER_ART=[
+ {name:'수의',art:'shroud',match:/수의(?!사|계약)/,answerMatch:/수의(?!사|계약)|삼베|평소 입던 옷/,alt:'접어 놓은 베이지색 전통 수의와 작은 천 조각',note:'삼베 수의의 한 예예요. 소재와 형태는 달라질 수 있어요.',
+  compareMatch:/삼베|평소|소재|다른|차이|종류|꼭/,
+  comparisonAlt:'왼쪽은 베이지색 삼베 수의, 오른쪽은 평소에 입을 수 있는 흰 셔츠와 어두운 바지',
+  comparison:[['삼베 수의','거친 삼베로 만든 장례용 옷이에요.'],['평소 입던 옷','고인이 입던 옷이에요. 화장할 경우 시설에 소재를 확인해요.']]},
+ {name:'관',art:'coffin',match:/(?:^|[^가-힣])관(?=$|[^가-힣]|에|을|은|이|의|과|도|부터)|목관|나무관/,alt:'뚜껑이 닫혀 있는 장식 없는 나무 관',note:'장식 없는 나무 관의 한 예예요.'},
+ {name:'유골함',art:'urn',match:/유골함/,alt:'뚜껑이 있는 크림색 도자기 유골함',note:'도자기 유골함의 한 예예요.'},
+ {name:'국화',art:'flower',match:/국화|헌화/,alt:'잎과 줄기가 붙어 있는 흰 국화 한 송이',note:'헌화에 쓰는 흰 국화의 한 예예요.'},
+ {name:'상복',art:'mourning',match:/상복|상주\s*(?:의\s*)?(?:옷|복장|옷차림)/,answerMatch:/상복|삼베|검은\s*양복|한복/,
+   alt:'왼쪽은 거친 베이지색 삼베로 만든 전통 상복, 오른쪽은 흰 셔츠와 검은 넥타이를 갖춘 검은 양복',
+   comparison:[['전통 삼베 상복','거친 삼베로 지은 한복 형태의 상복이에요.'],['오늘날 검은 양복','흰 셔츠와 검은 넥타이를 갖춘 상복의 한 예예요.']]}
+];
+const itemIllustration=(a,name)=>ANSWER_ART.some(x=>x.name===name)?[a('AnswerIllustrations',{names:[name]})]:[];
 const B=(a,label,event,primary)=>a('Button',{label,primary,action:{event}});
 const SRC=(a,d)=>a('SrcRow',{children:[a('SourceCard',{title:d.title,body:d.body,source:d.src,url:d.url}),a('SaveButton',{key:'doc:'+(d.id||d.title),title:d.title,text:d.body,from:'근거 · '+d.src})]});
 const byId=id=>DOCS.find(d=>d.id===id);
@@ -986,7 +1018,7 @@ function updSaved(){const b=document.getElementById('savedBtn');if(!b)return;con
 const SAVE=(a,key,title,text,from)=>a('SaveButton',{key,title,text,from});
 const TS=(a,text,variant,key,title,body,from)=>a('Row',{children:[T(a,text,variant),SAVE(a,key,title,body,from)]});
 const SCREENS={
-item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...(PREP[k]?[a('Accordion',{items:[['꼭 해야 하나요?',PREP[k].need],['가족과 미리 얘기해 두세요',PREP[k].talk],['가서 물어볼 것',PREP[k].ask]]})]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
+item:k=>{const x=ITEMS[k];return surface(a=>[TS(a,k,'h','prep:'+k,k,x.what+(PREP[k]?' 물어볼 것: '+PREP[k].ask:''),'미리 알고 가기'),T(a,x.what),...itemIllustration(a,k),...(PREP[k]?[a('Accordion',{items:[['꼭 해야 하나요?',PREP[k].need],['가족과 미리 얘기해 두세요',PREP[k].talk],['가서 물어볼 것',PREP[k].ask]]})]:[]),...whyBox(a,k),SRC(a,byId('rights')),...(x.rows.length?[T(a,'가격 예시: 경기도의료원 수원병원','cap'),a('PriceList',{rows:x.rows})]:[T(a,'확인한 가격표에는 가격이 없었어요.','big')]),T(a,'장례식장마다 달라요. 2026-12-02에 공식 가격표와 대조했어요.','cap'),...guideBox(a,k),T(a,'물어볼 것: '+x.ask),a('LinkButton',{label:'공식 가격표 보기',url:PRICE_PAGE}),B(a,'미리 알고 가기에서 보기','picks:'+pickList().findIndex(x=>x.item[0]===k),true),B(a,'하던 안내 이어가기','resume')],'item')},
 hall:i=>{const x=HALLS[i];return surface(a=>[a('Hall',x),T(a,'요금 (일부)','h'),a('PriceList',{rows:x.prices}),T(a,'2026-12-02에 공식 가격표와 대조했어요. 계약 전에 가격표를 다시 확인하세요.','cap'),T(a,x.meal?'계약 전에 전화로 확인':'식대는 전화로 확인','h'),a('CheckBox',{label:'1인 식대 또는 음식 단가는 얼마인가요?'}),a('CheckBox',{label:'최소 주문량과 남은 음식 정산 방법은요?'}),a('CheckBox',{label:'총액에 더 붙는 비용은 무엇인가요?'}),...x.priceSrc.map(s=>a('LinkButton',{label:'공식 요금 페이지: '+s[0],url:s[1]})),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'다른 장례식장 보기','halls')],'hall')},
 docmap:()=>surface(a=>[T(a,'서류별로 받는 곳과 내는 곳','h'),T(a,'서류 이름을 누르세요. 모든 사람에게 모든 서류가 필요한 건 아니에요.','cap'),...DOCMAP.map((d,i)=>a('InfoCard',{title:d[0],open:i===0,rows:['어디서 받나','언제 받나','어디에 내나','언제 내나'].map((l,j)=>[l,d[1][j]])})),SRC(a,byId('issue')),SRC(a,byId('cremdoc')),SRC(a,byId('report')),SRC(a,byId('asset')),SRC(a,byId('cert')),B(a,'시간 순서로 보기','submit',true)],'docmap'),
 halls:o=>surface(a=>[T(a,'어떤 기준으로 정할까요?','hello'),T(a,'필요한 안내를 펼쳐서 먼저 확인해 보세요.'),
@@ -1017,7 +1049,7 @@ costresult:r=>surface(a=>[T(a,'낮은 금액 순','h'),T(a,r.guests===null?'조�
  ...(r.budget!==null&&!r.rows.some(x=>x.total<=r.budget)?[T(a,'예산 안에 드는 곳이 없어요. 빼도 되는 항목을 물어보세요.')]:[]),
  T(a,'적은 숫자로 계산한 어림값이에요. 실제 음식은 주문 단위로 정산될 수 있어요. 그 밖의 비용에 넣은 항목이 곳마다 같은지 확인하세요. 낮은 금액이 추천이라는 뜻은 아니에요.','cap'),SRC(a,byId('rights')),B(a,'다음: 미리 알고 가기','picks:0',true),B(a,'숫자 고치기','cost')],'costresult'),
 picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,item:[name,help,opts]}=L[n];const cur=data['/picks/'+name],p=PREP[name];const j=data._just;data._just=null;
- return surface(a=>[...(j?[T(a,'✓ '+j[0]+eul(j[0])+' 준비 메모 “'+(j[1]?'가서 물어볼 것':'가족과 미리 정할 것')+'”에 넣었어요. 다음 항목이에요.','done')]:[]),T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),
+ return surface(a=>[...(j?[T(a,'✓ '+j[0]+eul(j[0])+' 준비 메모 “'+(j[1]?'가서 물어볼 것':'가족과 미리 정할 것')+'”에 넣었어요. 다음 항목이에요.','done')]:[]),T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,(ITEMS[name]?ITEMS[name].what+' ':'')+'가족과: '+p.talk+'. 물어볼 것: '+p.ask,'미리 알고 가기'),...(ITEMS[name]?[T(a,ITEMS[name].what)]:[]),...itemIllustration(a,name),
  a('Accordion',{items:[['꼭 해야 하나요?',p.need],['가족과 미리 얘기해 두세요',p.talk],['보통 이런 선택지가 있어요',opts.map(o=>[o,OPT_HELP[name+'|'+o]||'',OPT_SRC[name+'|'+o]||'상담 때 확인할 점을 앱에서 정리'])],['가서 물어볼 것',p.ask]]}),...whyBox(a,name),
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
@@ -1094,6 +1126,22 @@ Menu:c=>{const w=el('div','menu');const mk=(x,cls)=>{const b=el('button',cls);b.
 Card:(c,r)=>{const e=el('div','Card');e.append(r(c.child));return e},
 Column:(c,r)=>{const e=el('div','Column');c.children.forEach(k=>e.append(r(k)));return e},
 Text:c=>el('p',c.variant,c.text),
+AnswerIllustrations:c=>{
+ const group=el('div','answer-illustrations');
+ for(const item of ANSWER_ART.filter(x=>c.names.includes(x.name))){
+  const compare=item.comparison&&(!item.compareMatch||!c.question||item.compareMatch.test(c.question));
+  const figure=el('figure',compare?'answer-illustration compare':'answer-illustration');
+  const art=el('div','answer-illustration-art');art.dataset.art=item.art;art.setAttribute('role','img');art.setAttribute('aria-label',compare&&item.comparisonAlt?item.comparisonAlt:item.alt);
+  const caption=el('figcaption');
+  if(compare){
+   for(const [title,note] of item.comparison){
+    const column=el('span');column.append(el('strong','',title),el('small','',note));caption.append(column);
+   }
+  }else caption.append(el('strong','',item.name+' · 예시 그림'),el('span','',item.note));
+  figure.append(art,caption);group.append(figure);
+ }
+ return group
+},
 Button:c=>{const e=el('button',c.primary?'pri':'',c.label);e.type='button';if(c.appearance)e.classList.add(c.appearance);if(c.picked)e.classList.add('picked');if(c.quiet)e.classList.add('quiet');e.onclick=()=>{const col=e.parentNode;act(c.action.event,c.label,e);if(!c.appearance&&!col.querySelector('.err')){col.querySelectorAll(':scope>button.picked').forEach(b=>b.classList.remove('picked'));e.classList.add('picked')}};return e},
 CheckBox:c=>{const l=el('label','CheckBox');const i=el('input');i.type='checkbox';if(c.value){l.classList.add('toggle');if(data[c.value.path]==null)data[c.value.path]=c.def;i.checked=!!data[c.value.path];i.onchange=()=>{data[c.value.path]=i.checked;changed()}}l.append(i,el('span','',c.label));return l},
 EstimateRange:()=>{const d=el('div','range');d.setAttribute('aria-live','polite');const up=()=>{const r=estimateTiers(),lo=r.tiers[0].total,hi=r.tiers[2].total;d.replaceChildren(el('p','cap','지금 조건의 예상 범위 (실속~여유)'),el('p','big','약 '+won(lo)+' ~ '+won(hi)),el('p','cap',r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요'))};estWatch=up;up();return d},
@@ -1132,6 +1180,11 @@ AiSummary:c=>{
  const requestRun=run;
  const display=(label,answer,docs=[],web=null)=>{
   d.replaceChildren(el('p','cap',label),...(answer?[el('p','aiAns',answer)]:[]));
+  const addIllustrations=(parent,body)=>{
+   const names=ANSWER_ART.filter(x=>x.match.test(c.q)&&(x.answerMatch||x.match).test(body)).slice(0,2).map(x=>x.name);
+   if(names.length)parent.append(CATALOG.AnswerIllustrations({names,question:c.q}));
+  };
+  if(docs.length)addIllustrations(d,answer);
   if(docs.length)d.append(inline(a=>[
    SAVE(a,'answer:'+c.q,c.q,answer,'질문 답 · '+docs[0].src),
    ...docs.map(doc=>SRC(a,doc)),a('Feedback')
@@ -1140,6 +1193,7 @@ AiSummary:c=>{
    const block=el('section','ai');
    const webAnswer=el('div','web-answer',web.answer);webAnswer.style.whiteSpace='pre-wrap';
    block.append(el('p','cap','공개 자료 검색 결과'),webAnswer);
+   if(!docs.length)addIllustrations(block,web.answer);
    const items=el('ul','');
    for(const source of web.sources){
     const link=el('a','link',source.title);link.href=source.url;link.target='_blank';link.rel='noopener noreferrer';
@@ -1158,7 +1212,10 @@ AiSummary:c=>{
   if(c.voice)readAnswer(web?(docs.length?answer+' '+web.answer:web.answer):answer,requestRun);
  };
  const offline=()=>{
-  const exact=DOCS.find(doc=>questionKey(doc.title)===questionKey(c.q));
+  const key=questionKey(c.q);
+  const clothingComparison=/^(?:상주(?:의)?(?:옷|복장)|상복).*(?:전통|예전).*(?:지금|요즘|최근|현대).*(?:차이|다른|달라|비교)/;
+  const exact=DOCS.find(doc=>questionKey(doc.title)===key)
+   ||(clothingComparison.test(key)?byId('mourningdress'):null);
   if(exact){display('안내 자료',exact.body,[exact]);return}
   display('답변 연결 오류','지금은 안내 자료에서 답을 찾아드리는 기능에 연결할 수 없어요. 잠시 뒤 다시 물어보거나 하던 안내를 이어가 주세요.');
   const retry=el('button','quiet','다시 물어보기');retry.type='button';retry.onclick=()=>ask(c.q,false,c.previous);d.append(retry);

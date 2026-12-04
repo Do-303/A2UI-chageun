@@ -41,11 +41,20 @@ def test_answers(page):
     response.update(status="partial", answer="수의 소재는 확인할 수 있어요. 가격은 장례식장에 확인해 주세요.", used=["shroud"])
     card = ask("수의는 꼭 삼베로 해야 해요? 서울에서 얼마예요?")
     expect(card.get_by_text("확인할 수 있는 부분")).to_be_visible()
+    expect(card.get_by_text("삼베 수의", exact=True)).to_be_visible()
+    expect(card.get_by_text("평소 입던 옷", exact=True)).to_be_visible()
     assert requests[-1]["previousQuestion"] == question
+
+    response.update(status="answered", answer="예전에는 삼베 상복을 입었고 요즘에는 검은 양복을 입기도 해요.", used=["mourningdress"])
+    card = ask("상주 옷은 전통이랑 요즘이랑 어떻게 달라요?")
+    expect(card.get_by_text("전통 삼베 상복", exact=True)).to_be_visible()
+    expect(card.get_by_text("오늘날 검은 양복", exact=True)).to_be_visible()
+    expect(card.locator(".answer-illustration")).to_have_count(1)
 
     response.update(status="unknown", answer="와이파이 비밀번호는 해당 장례식장에 확인해 주세요.", used=[])
     card = ask("수원병원 장례식장 와이파이 비밀번호 알려줘")
     expect(card.locator(".aiAns")).to_have_text(response["answer"])
+    expect(card.locator(".answer-illustration")).to_have_count(0)
     expect(card.get_by_text("근거: 조문 순서와 절하는 횟수", exact=True)).to_have_count(0)
 
     response.update(status="clarify", answer="어떤 서류를 말씀하시는 건가요?", used=[])
