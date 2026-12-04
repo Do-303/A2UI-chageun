@@ -6,15 +6,17 @@ UX/UI 부트캠프 개인 과제(RAG 챗봇 UX + A2UI + Supertonic 3 TTS를 합�
 사용자는 한국어로 대화, 기술 용어에는 괄호로 짧은 설명을 붙여 달라고 함. 부트캠프 입문자.
 
 ## 구조 (index.html 안)
-- `DOCS`: 안내 조각 20개 `{id,title,keys,body,src,url}`. `retrieve(q,ids)`가 키워드 점수로 상위 2개를 찾음(LLM·임베딩 없음).
+- `DOCS`: 안내 조각 20개 `{id,title,keys,body,src,url}`. `retrieve(q,ids)`는 키워드 점수 검색(서버 연결이 안 될 때 쓰는 예비 방식).
 - `VOICE`: 화면별 읽어줄 문장(약 40개). `make_voice.py`가 정규식 `const VOICE=\{(.*?)\};`과 `(\w+):'([^']*)'`로 읽으므로 **문장에 작은따옴표 금지**.
 - `SCREENS`: 화면 함수들(start, relation, family, religion, day1, submit, docmap, director, picks, summary, flow, manner, time, after, halls, hall, cost, item, answer…). `surface(build,voice)`가 A2UI 비슷한 JSON(createSurface/updateComponents)을 만들고 `CATALOG` 렌더러가 그린다. 앱의 규칙이 JSON을 만들며 AI가 만드는 게 아님.
 - `CATALOG`: 화면 부품(Card, Column, Text, Button, CheckBox, TextField, PriceList, InfoCard, MapView, Hall, Menu…).
-- `show(key,said,arg)`, `act(event,label,btn)`(버튼 이벤트 처리), `ask(q)`(현재 화면 주제 안에서 먼저 검색), `converse(q)`(마이크: 정해진 말이면 이동, 아니면 검색), `speak(id)`: `audio/<id>.wav` 재생, 실패하면 브라우저 음성.
+- `show(key,said,arg)`, `act(event,label,btn)`(버튼 이벤트 처리), `ask(q)`(현재 화면 주제 안에서 먼저 검색), `converse(q)`(마이크: 정해진 말이면 이동, 아니면 질문으로 처리), `speak(id)`: `audio/<id>.wav` 재생, 실패하면 브라우저 음성.
 - 입력 전송은 `<form>`을 쓰지 않음(미리보기에서 폼 전송이 막혀 보내기가 안 되던 오류 수정).
 
 ## 지금 상태 / 하지 않은 것
-- **LLM 없음**: 질문은 키워드 검색 → 안내문을 그대로 보여줌. 과제에서 LLM·공식 A2UI SDK가 필수인지 **미확인**.
+- **LLM 연결됨**: `server.py`의 `/api/answer`가 안내 자료 조각을 근거로 Gemini 3 Flash(Render 배포, 키는 Render 환경변수)에게 답을 정리시킴. 자료 밖 내용은 "확인 필요"로 답함. 바로 앞 질문 하나만 기억(이어지는 대화 아님). 연결 실패나 `file://`로 열면 안내 자료를 그대로 보여주는 방식으로 되돌아감. 공식 A2UI SDK 필수 여부는 **미확인**.
+- **음성 입력의 목적**: 손이 바빠서가 아니라 떨리거나 당황해서 글자를 치기 힘든 상황을 위한 것. 문구도 이 기준으로 씀.
+- **사용 기록(GA4·GTM)**: `GTM-TZD8QSJH` → GA4 `G-YQM479VKP7`. `track()`가 이벤트 13종을 dataLayer에 보냄. 인터뷰 참여자는 주소 뒤 `?p=P01`. 질문 원문 등 개인 입력값은 보내지 않음. 설정과 이벤트 목록은 `analytics/README.md`.
 - Supertonic 실제 음성 **한 번도 못 만들어봄**(`make_voice.py`는 문법만 확인, 모델 파일 필요). `audio/` 비어 있음.
 - 지도, 외부 링크, 실제 마이크·소리, 전화 연결, 휴대폰 화면은 **직접 확인 못 함**.
 - 장례식장 정보는 수원 2곳(경기도의료원 수원병원, 수원시연화장) 일부 요금만. 가격은 공식 사이트에서 2026-12-01 발췌, 원문 대조 필요.
@@ -22,7 +24,7 @@ UX/UI 부트캠프 개인 과제(RAG 챗봇 UX + A2UI + Supertonic 3 TTS를 합�
 
 ## 앞으로 할 일 (우선순위)
 1. 과제 조건 확인(LLM·음성 필수 여부, 제출 형식).
-2. LLM 연결: `ask(q)`에서 `retrieve` 결과를 근거로 LLM에 답을 정리시키고, 실패하면 현재 방식으로 되돌리기. **API 키를 HTML에 넣지 말 것**(노출됨) — 작은 서버나 도구 방식 필요.
+2. (완료) LLM 연결은 `server.py`로 함. **API 키를 HTML에 넣지 말 것**(노출됨).
 3. Supertonic 음성 생성: `python make_voice.py --model-dir <경로>` → `audio/*.wav`.
 4. MVP 시연 경로 고정: 첫 화면 → 관계·종교 → 서류 → 질문 → 음성. 나머지(장례식장, 장례용품, 예절)는 확장 기능으로 소개.
 5. 디자인 정리 자료(원칙, 전후 비교, 토큰, 흐름도), 발표 한 장.

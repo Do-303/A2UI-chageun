@@ -867,7 +867,7 @@ function listen(){
  if(!SR){track('mic_result',{mic_result:'unsupported',screen_key:screenNow()});idle('이 브라우저에서는 음성 입력을 지원하지 않아요.');return}
  const r=rec=new SR();let heard=false;r.lang='ko-KR';r.interimResults=true;
  const input=document.getElementById('q');
- track('mic_start',{screen_key:screenNow()});voiceState('listening','말씀을 듣고 있어요','손이 바쁘실 때는 편하게 말로 물어보세요. 천천히 말씀하셔도 괜찮아요.');
+ track('mic_start',{screen_key:screenNow()});voiceState('listening','말씀을 듣고 있어요','글자를 치지 않아도 괜찮아요. 떠오르는 대로 천천히 말씀하세요.');
  r.onresult=e=>{if(rec!==r||heard)return;const results=Array.from(e.results);const t=results.map(x=>x[0].transcript).join('');input.value=t;
  if(results.at(-1).isFinal&&t.trim()){heard=true;input.value='';track('mic_result',{mic_result:'heard',question_length:t.trim().length,screen_key:screenNow()});voiceState('reading','질문을 확인하고 있어요',t);converse(t.trim())}};
  r.onerror=e=>{if(rec!==r||heard)return;heard=true;track('mic_result',{mic_result:e.error==='not-allowed'?'denied':'error',screen_key:screenNow()});idle(e.error==='not-allowed'?'마이크 사용 권한을 확인해 주세요.':'말씀을 듣지 못했어요.')};
@@ -1394,7 +1394,7 @@ Welcome:c=>{
  const mic=el('button','pond-mic');
  mic.type='button';mic.setAttribute('aria-label','음성으로 묻기');mic.setAttribute('aria-pressed','false');
  const icon=el('img');icon.src='assets/mic.svg';icon.alt='';mic.append(icon);mic.onclick=listen;
- horizon.append(mic,el('p','','손이 바쁘실 땐 말로 편하게 물어보세요'));
+ horizon.append(mic,el('p','','글자 치기 힘드시면 말로 물어보세요'));
  const intro=el('div','pond-intro');intro.append(el('h2','',c.title),el('p','',c.sub));
  section.append(horizon,intro);return section},
 GuideCards:c=>{
