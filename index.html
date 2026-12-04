@@ -890,11 +890,16 @@ function listen(){
  if(!SR){track('mic_result',{mic_result:'unsupported',screen_key:screenNow()});idle('이 브라우저에서는 음성 입력을 지원하지 않아요.');return}
  const r=rec=new SR();let heard=false;r.lang='ko-KR';r.interimResults=true;
  const input=document.getElementById('q');
+ let said='',quiet=null;
+ const send=t=>{heard=true;clearTimeout(quiet);input.value='';track('mic_result',{mic_result:'heard',question_length:t.length,screen_key:screenNow()});voiceState('reading','질문을 확인하고 있어요',t);converse(t)};
  track('mic_start',{screen_key:screenNow()});voiceState('listening','말씀을 듣고 있어요','글자를 치지 않아도 괜찮아요. 떠오르는 대로 천천히 말씀하세요.');
  r.onresult=e=>{if(rec!==r||heard)return;const results=Array.from(e.results);const t=results.map(x=>x[0].transcript).join('');input.value=t;
- if(results.at(-1).isFinal&&t.trim()){heard=true;input.value='';track('mic_result',{mic_result:'heard',question_length:t.trim().length,screen_key:screenNow()});voiceState('reading','질문을 확인하고 있어요',t);converse(t.trim())}};
- r.onerror=e=>{if(rec!==r||heard)return;heard=true;track('mic_result',{mic_result:e.error==='not-allowed'?'denied':'error',screen_key:screenNow()});idle(e.error==='not-allowed'?'마이크 사용 권한을 확인해 주세요.':'말씀을 듣지 못했어요.')};
- r.onend=()=>{if(rec!==r)return;rec=null;setMicPressed(false);if(!heard)idle('말씀을 듣지 못했어요.')};
+ said=t.trim();clearTimeout(quiet);if(!said)return;
+ if(results.at(-1).isFinal)send(said);
+ /* 아이폰은 말이 끝났다는 신호(isFinal)를 안 줄 때가 있어, 잠시 조용하면 직접 끝냄 */
+ else quiet=setTimeout(()=>{if(rec===r&&!heard)r.stop()},2000)};
+ r.onerror=e=>{if(rec!==r||heard)return;heard=true;track('mic_result',{mic_result:e.error==='not-allowed'?'denied':'error',screen_key:screenNow()});clearTimeout(quiet);idle(e.error==='not-allowed'?'마이크 사용 권한을 확인해 주세요.':e.error==='service-not-allowed'?'휴대폰의 받아쓰기 설정을 켜 주세요.':'말씀을 듣지 못했어요. ('+e.error+')')};
+ r.onend=()=>{clearTimeout(quiet);if(rec!==r)return;rec=null;setMicPressed(false);if(heard)return;if(said)send(said);else idle('말씀을 듣지 못했어요.')};
  try{r.start();setMicPressed(true)}catch{rec=null;idle('마이크를 시작하지 못했어요.')}
 }
 
