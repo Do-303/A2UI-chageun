@@ -610,20 +610,37 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
   min-width:0;width:100%;padding:0;overflow:hidden;text-align:left;
   background:var(--card);border:1px solid var(--control-line);border-radius:var(--radius-control);
 }
-.guide-card-art{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.guide-card-art{position:relative;display:block;height:clamp(46px,9dvh,74px);overflow:hidden;background:var(--card)}
 .guide-card-art::before{
-  content:"";position:absolute;inset:50% 0 auto;aspect-ratio:1;transform:translateY(-50%);
+  content:"";position:absolute;inset:50% 15% auto;aspect-ratio:1;transform:translateY(-50%);
   background:url(assets/guide-card-art.jpg) var(--art-x,0%) var(--art-y,0%)/200% 200% no-repeat;
 }
 .guide-card-art[data-art=cost]{--art-x:100%}
 .guide-card-art[data-art=hall]{--art-y:100%}
 .guide-card-art[data-art=flow]{--art-x:100%;--art-y:100%}
-.guide-card-copy{display:grid;gap:4px;padding:var(--space-12)}
-.guide-card-title{font:600 15px/21px var(--sans);color:var(--ink);overflow-wrap:anywhere}
-.guide-card-description{font:400 13px/18px var(--sans);color:var(--sub)}
+.guide-card-copy{display:grid;gap:4px;padding:var(--space-8)}
+.guide-card-title{font:600 14px/19px var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.guide-card-description{font:400 12px/16px var(--sans);color:var(--sub)}
 @media(hover:hover){.guide-grid .guide-card:hover{border-color:var(--pri);background:var(--bg)}}
 .pond-list .guide-grid .guide-card{padding:0;gap:0;align-items:stretch;justify-content:flex-start;background:var(--card)}
-.pond-horizon{min-height:clamp(145px,20dvh,200px);padding-bottom:var(--space-24)}
+.pond-horizon{min-height:clamp(104px,15dvh,165px);padding:12px 20px 16px}
+@media(max-height:720px){
+  .pond-horizon{gap:4px;padding-block:8px;min-height:96px}
+  .pond-mic{width:52px;height:52px;min-height:52px}
+  .pond-intro{padding-top:12px!important}
+  .pond-intro h2{font-size:22px;line-height:29px}
+  .pond-intro p{font-size:13px;line-height:19px}
+  .pond-list .guide-grid{gap:8px}
+  .pond-list .guide-card-art{height:48px}
+  .pond-list .guide-card-art::before{inset-inline:20%}
+}
+@media(max-height:620px){
+  .pond-horizon{min-height:76px;padding-block:6px}
+  .pond-mic{width:44px;height:44px;min-height:44px}
+  .pond-list .guide-card-art{height:40px}
+  .pond-list .guide-card-description{display:none}
+  .pond-list .guide-card-copy{padding:6px 8px}
+}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
