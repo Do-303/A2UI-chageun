@@ -708,6 +708,26 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 </div>
 </div>
 <script>
+/* ───── 0. 사용 기록 (GA4 · GTM) ─────
+   GTM_ID에 구글 태그 관리자 컨테이너 ID(예: GTM-ABC1234)를 넣으면 기록이 시작돼요.
+   비워 두면 아무것도 보내지 않아요(dataLayer에만 쌓임).
+   인터뷰 참여자 구분: 주소 뒤에 ?p=P01 처럼 붙이면 participant_id로 함께 기록돼요.
+   질문 원문·입력한 지역·날짜 같은 개인 입력값은 보내지 않아요(글자 수만). */
+const GTM_ID='GTM-TZD8QSJH';
+window.dataLayer=window.dataLayer||[];
+const PARTICIPANT=(new URLSearchParams(location.search).get('p')||'').replace(/[^\w-]/g,'').slice(0,20);
+if(/^GTM-[A-Z0-9]+$/.test(GTM_ID)){
+ dataLayer.push({'gtm.start':Date.now(),event:'gtm.js'});
+ const s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtm.js?id='+GTM_ID;document.head.append(s);
+}
+const TRACK_KEYS=['screen_key','screen_label','from_screen','action','action_detail','button_label','tab','input_method','question_length','question_route','answer_status','voice_id','voice_engine','mic_result','hall_name','feedback','saved','step'];
+function track(event,params={}){
+ const row={event,participant_id:PARTICIPANT||undefined};
+ for(const k of TRACK_KEYS)row[k]=params[k];
+ dataLayer.push(row);
+ if(document.body&&document.body.classList.contains('dev'))console.debug('[track]',event,params);
+}
+const screenNow=()=>typeof chat!=='undefined'&&chat?chat.dataset.k||'':'';
 /* ───── 1. RAG 문서 조각 (원문을 요약, 2026-12-01 확인) ───── */
 const EASY='https://www.easylaw.go.kr/CSP/CnpClsMain.laf?csmSeq=1811';
 const DOCS=[
@@ -800,15 +820,15 @@ function speak(id){stop();const me=run;document.getElementById('hush').hidden=fa
  const done=()=>{if(me===run){stop();say('');if(panel.open&&panel.dataset.state==='reading')panel.close()}};let fell=false;
  const fallback=()=>{if(fell||me!==run)return;fell=true;
   if(!window.speechSynthesis){say('이 브라우저는 읽어주기를 지원하지 않아요.');if(panel.open)panel.close();stop();return}
-  const u=new SpeechSynthesisUtterance(VOICE[id]);u.lang='ko-KR';u.rate=.9;u.onend=done;u.onerror=done;say('브라우저 기본 음성');speechSynthesis.speak(u)};
- const a=new Audio('audio/'+id+'.wav');playing=a;a.onplaying=()=>say('Supertonic 3 음성');a.onended=done;a.onerror=fallback;a.play().catch(fallback)}
+  const u=new SpeechSynthesisUtterance(VOICE[id]);u.lang='ko-KR';u.rate=.9;u.onend=done;u.onerror=done;say('브라우저 기본 음성');track('voice_play',{voice_id:id,voice_engine:'browser',screen_key:screenNow()});speechSynthesis.speak(u)};
+ const a=new Audio('audio/'+id+'.wav');playing=a;a.onplaying=()=>{say('Supertonic 3 음성');track('voice_play',{voice_id:id,voice_engine:'supertonic',screen_key:screenNow()})};a.onended=done;a.onerror=fallback;a.play().catch(fallback)}
 
 /* ───── 말로 대화하기: 브라우저 음성 인식 → 이동 또는 검색 → 읽어주기 ───── */
 const INTENTS=[[/^(?:지금)?(?:뭐|무엇)부터(?:해야|하면)(?:할까요|돼요|해요|해|하나요|될까요)$/,'relation'],
  [/^(?:처음|홈)(?:으로|화면)?(?:가줘|가주세요)?$/,'start'],[/^(?:비용|금액)(?:비교|계산)(?:해줘|해주세요)?$/,'cost']];
 function converse(q){
  const hit=INTENTS.find(([pattern])=>pattern.test(questionKey(q)));
- if(hit){show(hit[1],q);return speak(lastVoice)}
+ if(hit){track('question_ask',{input_method:'voice',question_length:q.length,question_route:'intent:'+hit[1],screen_key:screenNow()});show(hit[1],q);return speak(lastVoice)}
  ask(q,true);
 }
 function readAnswer(answer,requestRun){
@@ -843,13 +863,13 @@ function listen(){
  if(rec)return;
  stop();panel.showModal();
  const idle=msg=>voiceState('idle',msg,'아래에서 직접 입력할 수 있어요.');
- if(!SR){idle('이 브라우저에서는 음성 입력을 지원하지 않아요.');return}
+ if(!SR){track('mic_result',{mic_result:'unsupported',screen_key:screenNow()});idle('이 브라우저에서는 음성 입력을 지원하지 않아요.');return}
  const r=rec=new SR();let heard=false;r.lang='ko-KR';r.interimResults=true;
  const input=document.getElementById('q');
- voiceState('listening','말씀을 듣고 있어요','손이 바쁘실 때는 편하게 말로 물어보세요. 천천히 말씀하셔도 괜찮아요.');
+ track('mic_start',{screen_key:screenNow()});voiceState('listening','말씀을 듣고 있어요','손이 바쁘실 때는 편하게 말로 물어보세요. 천천히 말씀하셔도 괜찮아요.');
  r.onresult=e=>{if(rec!==r||heard)return;const results=Array.from(e.results);const t=results.map(x=>x[0].transcript).join('');input.value=t;
- if(results.at(-1).isFinal&&t.trim()){heard=true;input.value='';voiceState('reading','질문을 확인하고 있어요',t);converse(t.trim())}};
- r.onerror=e=>{if(rec!==r||heard)return;heard=true;idle(e.error==='not-allowed'?'마이크 사용 권한을 확인해 주세요.':'말씀을 듣지 못했어요.')};
+ if(results.at(-1).isFinal&&t.trim()){heard=true;input.value='';track('mic_result',{mic_result:'heard',question_length:t.trim().length,screen_key:screenNow()});voiceState('reading','질문을 확인하고 있어요',t);converse(t.trim())}};
+ r.onerror=e=>{if(rec!==r||heard)return;heard=true;track('mic_result',{mic_result:e.error==='not-allowed'?'denied':'error',screen_key:screenNow()});idle(e.error==='not-allowed'?'마이크 사용 권한을 확인해 주세요.':'말씀을 듣지 못했어요.')};
  r.onend=()=>{if(rec!==r)return;rec=null;setMicPressed(false);if(!heard)idle('말씀을 듣지 못했어요.')};
  try{r.start();setMicPressed(true)}catch{rec=null;idle('마이크를 시작하지 못했어요.')}
 }
@@ -1172,7 +1192,7 @@ function markLead(paragraph,lead=paragraph.textContent){
  if(lead&&text.startsWith(lead))paragraph.replaceChildren(el('mark','key-mark',lead),text.slice(lead.length));
  return paragraph
 }
-function askCall(name,label,num){stop();say('');const d=document.getElementById('call');
+function askCall(name,label,num){stop();say('');track('call_open',{hall_name:name,screen_key:screenNow()});const d=document.getElementById('call');
  document.getElementById('call-name').textContent=name+' · '+label;document.getElementById('call-num').textContent=num;
  document.getElementById('call-go').href='tel:'+num.replace(/-/g,'');d.showModal();document.getElementById('call-no').focus()}
 const CATALOG={
@@ -1303,8 +1323,8 @@ AiSummary:c=>{
   const womenArmband=/(?:여자|여성|딸)/.test(key)&&(/완장/.test(key)||(/완장/.test(c.previous)&&/차|찰|착용/.test(key)));
   const exact=DOCS.find(doc=>questionKey(doc.title)===key)
    ||(womenArmband?byId('womenarmband'):clothingComparison.test(key)?byId('mourningdress'):clothingToday?byId('mourningmarkers'):null);
-  if(exact){display('안내 자료',exact.body,[exact]);return}
-  display('답변 연결 오류','지금은 안내 자료에서 답을 찾아드리는 기능에 연결할 수 없어요. 잠시 뒤 다시 물어보거나 하던 안내를 이어가 주세요.');
+  if(exact){track('answer_result',{answer_status:'offline_exact'});display('안내 자료',exact.body,[exact]);return}
+  track('answer_result',{answer_status:'error'});display('답변 연결 오류','지금은 안내 자료에서 답을 찾아드리는 기능에 연결할 수 없어요. 잠시 뒤 다시 물어보거나 하던 안내를 이어가 주세요.');
   const retry=el('button','quiet','다시 물어보기');retry.type='button';retry.onclick=()=>ask(c.q,false,c.previous);d.append(retry);
  };
  if(!/^https?:$/.test(location.protocol)){offline();return d}
@@ -1314,16 +1334,16 @@ AiSummary:c=>{
   body:JSON.stringify({question:c.q,previousQuestion:c.previous,chunks:ANSWER_CHUNKS})})
  .then(r=>{if(!r.ok)throw new Error('Answer unavailable');return r.json()}).then(j=>{
   const labels={answered:'확인한 안내',partial:'확인할 수 있는 부분',clarify:'한 가지만 더 알려주세요',unknown:'이 부분은 확인이 필요해요'};
-  const docs=j.used.map(byId).filter(Boolean);
+  const docs=j.used.map(byId).filter(Boolean);track('answer_result',{answer_status:(j.web?'web_':'')+j.status});
   if(j.web&&j.status==='unknown'){display('공개 자료에서 확인했어요','',[],j.web);return}
   display(labels[j.status],j.answer,docs,j.web);
   if(j.searchUrl){const link=el('a','link','공개 자료 직접 검색하기');link.href=j.searchUrl;link.target='_blank';link.rel='noopener noreferrer';d.append(link)}
  }).catch(offline).finally(()=>clearTimeout(t));
  return d
 },
-Feedback:()=>{const d=el('div','fb');d.append(el('span','cap','이 답이 도움이 됐나요?'));[['도움이 됐어요','up'],['아쉬워요','down']].forEach(([l])=>{const b=el('button','',l);b.type='button';b.onclick=()=>d.replaceChildren(el('span','cap','알려주셔서 고마워요.'));d.append(b)});return d},
+Feedback:()=>{const d=el('div','fb');d.append(el('span','cap','이 답이 도움이 됐나요?'));[['도움이 됐어요','up'],['아쉬워요','down']].forEach(([l])=>{const b=el('button','',l);b.type='button';b.onclick=()=>{track('answer_feedback',{feedback:l==='도움이 됐어요'?'up':'down',screen_key:screenNow()});d.replaceChildren(el('span','cap','알려주셔서 고마워요.'))};d.append(b)});return d},
 SaveButton:c=>{const b=el('button','save');b.type='button';const up=()=>{const on=Saved.has(c.key);b.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="'+(on?'currentColor':'none')+'"/></svg>';b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.setAttribute('aria-label',on?c.title+' 보관함에서 빼기':c.title+' 보관함에 넣기');b.title=on?'보관함에 있어요':'보관함에 넣기'};
- b.onclick=e=>{e.stopPropagation();e.preventDefault();Saved.toggle(c);up();toast(Saved.has(c.key)?'보관함에 넣었어요. 아래 보관함에서 볼 수 있어요.':'보관함에서 뺐어요.')};up();return b},
+ b.onclick=e=>{e.stopPropagation();e.preventDefault();Saved.toggle(c);up();track('save_toggle',{saved:Saved.has(c.key)?'on':'off',action_detail:c.key,screen_key:screenNow()});toast(Saved.has(c.key)?'보관함에 넣었어요. 아래 보관함에서 볼 수 있어요.':'보관함에서 뺐어요.')};up();return b},
  PrepIndex:c=>{
  const list=el('div','prep-index');let section=null,stage='';
  for(const item of c.items){
@@ -1398,14 +1418,15 @@ const previousQuestions=new WeakMap();
 const ITEM_SHORTCUTS={식대:'조문객 음식',식비:'조문객 음식',영정:'영정사진',제단:'제단 꽃',운구:'운구 차량'};
 function ask(q,voice=false,previous=previousQuestions.get(chat)||''){
  const normalized=questionKey(q);
+ const from=screenNow();const asked=route=>track('question_ask',{input_method:voice?'voice':'typed',question_length:q.length,question_route:route,screen_key:from});
  cursor=null;
  previousQuestions.set(chat,q);
  const open=(screen,arg)=>{show(screen,q,arg);if(voice)speak(lastVoice)};
  const name=normalized.replace(/(?:은|는|이|가|을|를)?(?:의)?(?:가격|비용|값|얼마)(?:인가요|예요|야|에요|얼마예요|얼마인가요|알려줘|알려주세요)?$/,'');
  const item=ITEM_SHORTCUTS[name]||Object.keys(ITEMS).find(key=>questionKey(key)===name);
- if(item)return open('item',item);
- if(/^(?:(?:근처|내주변|수원|장안|영통|권선|팔달|서울|성남|용인|화성|고양|부산|대구)(?:에있는|에|의)?)?장례식장(?:을)?(?:찾기|찾아줘|찾아주세요|추천해줘|추천해주세요|목록|목록보여줘|어디야|어디있어)$/.test(normalized))return open('halls','open');
- show('answer',q,{q,previous,voice});
+ if(item){asked('item');return open('item',item)}
+ if(/^(?:(?:근처|내주변|수원|장안|영통|권선|팔달|서울|성남|용인|화성|고양|부산|대구)(?:에있는|에|의)?)?장례식장(?:을)?(?:찾기|찾아줘|찾아주세요|추천해줘|추천해주세요|목록|목록보여줘|어디야|어디있어)$/.test(normalized)){asked('halls');return open('halls','open')}
+ asked('answer');show('answer',q,{q,previous,voice});
 }
 const CTX={picklist:'미리 알고 가기',picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',reference:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
 const TAB={start:'start',picks:'picklist',item:'picklist',summary:'picklist',estimate:'estimate',estresult:'estimate',savetips:'estimate',halls:'halls',hall:'halls',hallsfound:'halls',cost:'halls',costresult:'halls',saved:'saved'};
@@ -1420,17 +1441,18 @@ function setChrome(key,arg){const home=key==='start';
   if(b.dataset.go==='start')b.querySelector('img').src=current?'assets/nav-home.svg':'assets/nav-home-idle.svg';
  })}
 let prepScroll=0;
-function show(key,said,arg){stop();say('');
+function show(key,said,arg){stop();say('');const from=screenNow();
  if(key==='picklist'){if(chat.dataset.tab!=='picklist')prepScroll=0;switchTab('picklist');chat.replaceChildren();said=''}
  if(key==='picks'&&chat.dataset.tab==='picklist'){chat.replaceChildren();cursor=null}
  if(key==='start')switchTab('start');chat.dataset.k=key;chat.dataset.a=typeof arg==='number'?arg:'';setChrome(key,arg);if(key==='start'){cursor=null;chat.innerHTML='';previousQuestions.delete(chat);said=''}setTopic(key==='reference'?'answer':key);if(!['answer','item','reference'].includes(key))last={key,arg};document.getElementById('home').hidden=key==='start';let me;if(said){me=el('div','me',said);put(me)}
  const box=render(SCREENS[key](arg));const k={accident:'start',picklist:'picks',mine:'relation',family:'relation',family2:'relation',summary:'picks',hall:'halls',docmap:'submit',hallsfound:'halls',cost:'halls',costresult:'halls',estimate:'halls',estresult:'halls',faith:'religion',timed:'time'}[key]||key;if(STEPS.some(s=>s[0]===k)){nav(k);const n=document.getElementById('nav'),c=n.querySelector('[aria-current=true]');n.scrollLeft=c.offsetLeft-n.offsetLeft-80}
  if(key==='start'||key==='picklist')chat.scrollTo({top:key==='picklist'?prepScroll:0,behavior:'instant'});
  else chat.scrollTo({top:Math.max(0,(me||box).offsetTop-72),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ track('screen_open',{screen_key:key,screen_label:CTX[key]||(topic?topic[0]:key==='start'?'처음 화면':key),from_screen:from,step:typeof arg==='number'?arg+1:undefined});
  cursor=null}
 let cursor=null;
 function switchTab(t){const v=document.querySelector('.view[data-tab="'+t+'"]');if(!v)return;document.querySelectorAll('.view').forEach(x=>x.hidden=x!==v);chat=v;cursor=null}const put=n=>{if(cursor&&cursor.isConnected){cursor.after(n);cursor=n}else chat.append(n)};
-function act(event,label,btn){cursor=btn&&btn.closest?btn.closest('.surface'):null;
+function act(event,label,btn){track('button_tap',{action:event.split(':')[0],action_detail:event,button_label:String(label||'').slice(0,60),screen_key:screenNow()});cursor=btn&&btn.closest?btn.closest('.surface'):null;
  if(event==='findhalls'||event==='costcalc'){const fail=m=>{let err=btn.parentNode.querySelector('.err');if(!err){err=el('p','err cap');err.setAttribute('role','alert');btn.before(err)}err.textContent=m};
   if(event==='findhalls'){const q=(data['/area']||'').trim();return q?show('hallsfound',label,q):fail('장례식장을 찾을 지역을 입력해 주세요. 예: 수원 영통구')}
   const r=estimate();return r.errs.length?fail(r.errs.join(' ')):show('costresult',label,r)}
@@ -1471,12 +1493,12 @@ document.getElementById('home-memo').onclick=()=>show('summary');
 document.getElementById('q').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();sendTyped()}});
 document.getElementById('dev').onclick=e=>{const on=document.body.classList.toggle('dev');e.target.setAttribute('aria-pressed',on)};
 document.getElementById('home').onclick=()=>show('start','처음으로');
- document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;if(g==='picklist')return show(g,'');const same=chat.dataset.tab===g;switchTab(g);if(g==='saved')chat.innerHTML='';if(!chat.children.length){g.includes(':')?act(g,'',b):show(g,'')}else{setChrome(chat.dataset.k||g,chat.dataset.a===''?undefined:+chat.dataset.a);if(same)chat.scrollTo({top:0,behavior:'smooth'})}});updSaved();
+ document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{const g=b.dataset.go;track('tab_tap',{tab:g,screen_key:screenNow()});if(g==='picklist')return show(g,'');const same=chat.dataset.tab===g;switchTab(g);if(g==='saved')chat.innerHTML='';if(!chat.children.length){g.includes(':')?act(g,'',b):show(g,'')}else{setChrome(chat.dataset.k||g,chat.dataset.a===''?undefined:+chat.dataset.a);if(same)chat.scrollTo({top:0,behavior:'smooth'})}});updSaved();
 document.querySelectorAll('.header-saved').forEach(button=>{
   button.onclick=()=>document.getElementById('savedBtn').click();
 });
 document.getElementById('mic').onclick=listen;
-{const d=document.getElementById('call');document.getElementById('call-no').onclick=()=>d.close();document.getElementById('call-go').addEventListener('click',()=>setTimeout(()=>d.close(),0));d.addEventListener('click',e=>{if(e.target===d)d.close()})}
-document.getElementById('hush').onclick=()=>{stop();say('')};
+{const d=document.getElementById('call');document.getElementById('call-no').onclick=()=>d.close();document.getElementById('call-go').addEventListener('click',()=>{track('call_confirm',{hall_name:document.getElementById('call-name').textContent.split(' · ')[0]});setTimeout(()=>d.close(),0)});d.addEventListener('click',e=>{if(e.target===d)d.close()})}
+document.getElementById('hush').onclick=()=>{track('voice_stop',{screen_key:screenNow()});stop();say('')};
 nav('start');show('start');
 </script></body></html>
