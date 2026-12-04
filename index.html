@@ -602,6 +602,28 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
   background:var(--glass);border:1px solid var(--control-line);border-radius:var(--radius-control);
   color:var(--ink);text-align:center;font:600 16px/24px var(--sans);text-decoration:none
 }
+.guide-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-12);width:100%;
+}
+.guide-grid .guide-card{
+  display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch;gap:0;
+  min-width:0;width:100%;padding:0;overflow:hidden;text-align:left;
+  background:var(--card);border:1px solid var(--control-line);border-radius:var(--radius-control);
+}
+.guide-card-art{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:var(--card)}
+.guide-card-art::before{
+  content:"";position:absolute;inset:50% 0 auto;aspect-ratio:1;transform:translateY(-50%);
+  background:url(assets/guide-card-art.jpg) var(--art-x,0%) var(--art-y,0%)/200% 200% no-repeat;
+}
+.guide-card-art[data-art=cost]{--art-x:100%}
+.guide-card-art[data-art=hall]{--art-y:100%}
+.guide-card-art[data-art=flow]{--art-x:100%;--art-y:100%}
+.guide-card-copy{display:grid;gap:4px;padding:var(--space-12)}
+.guide-card-title{font:600 15px/21px var(--sans);color:var(--ink);overflow-wrap:anywhere}
+.guide-card-description{font:400 13px/18px var(--sans);color:var(--sub)}
+@media(hover:hover){.guide-grid .guide-card:hover{border-color:var(--pri);background:var(--bg)}}
+.pond-list .guide-grid .guide-card{padding:0;gap:0;align-items:stretch;justify-content:flex-start;background:var(--card)}
+.pond-horizon{min-height:clamp(145px,20dvh,200px);padding-bottom:var(--space-24)}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
@@ -785,9 +807,18 @@ const NEXT={
  time:[['장례 후 할 일','after']],timed:[['장례 후 할 일','after'],['서류는 어디에 내요?','docmap']],
  docmap:[['장례 후 할 일','after'],['보관함 보기','saved']],
  director:[['장례식장에서 정할 것','picks:0'],['비용 예시 보기','estimate']]};
+const GUIDE_ART={
+ 'picks:0':'prep',estimate:'cost',savetips:'cost',halls:'hall',flow:'flow',after:'flow',
+ rights:'prep',summary:'prep',saved:'prep',docmap:'prep'
+};
 function surface(build,voice){const c=[];let i=0;
  const add=(component,props={})=>{const id='c'+(i++);c.push({id,component,...props});return id};
- const kids=build(add);const nx=NEXT[voice]||(byId(voice)?NEXT.answer:null);if(nx&&nx.length){kids.push(add('Text',{text:'다음으로 많이 궁금해해요',variant:'next'}),...nx.map(([l,ev])=>add('Button',{label:l,action:{event:ev}})))}
+ const kids=build(add);const nx=NEXT[voice]||(byId(voice)?NEXT.answer:null);
+ if(nx?.length){
+  kids.push(add('Text',{text:'다음으로 많이 궁금해해요',variant:'next'}));
+  if(nx.length>1&&nx.every(([,event])=>GUIDE_ART[event]))kids.push(add('GuideCards',{options:nx}));
+  else kids.push(...nx.map(([label,event])=>add('Button',{label,action:{event}})));
+ }
  lastVoice=voice;
  const col=add('Column',{children:kids});c.push({id:'root',component:'Card',child:col});return c}
 const T=(a,text,variant='body')=>a('Text',{text,variant});
@@ -1021,7 +1052,7 @@ director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안
 flow:()=>surface(a=>[T(a,'괜찮아요. 처음부터 보여드릴게요','hello'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',what:'염습 → 입관 → 성복(상복 갖추기) → 조문',faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picks:0',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
 start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 막막하세요?',sub:'가장 먼저 알고 싶은 것 하나를 골라 천천히 살펴보세요.'}),
- a('Chips',{options:[['장례식장에서 무엇을 정하는지','picks:0'],['비용이 얼마나 드는지','estimate'],['장례식장은 어떻게 정하는지','halls'],['잘 모르겠어요','flow']],notes:['12가지','예시 조합','기준 5가지','3일 과정'],emphasis:'flow',link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
+ a('GuideCards',{options:[['장례식장에서 무엇을 정하는지','picks:0','상담 전에 확인할 12가지'],['비용이 얼마나 드는지','estimate','인원과 항목별 비용 예시'],['장례식장은 어떻게 정하는지','halls','고를 때 확인할 기준 5가지'],['잘 모르겠어요','flow','첫날부터 발인까지, 3일의 흐름']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
 time:()=>surface(a=>[T(a,'사망 일시를 알려주세요','h'),T(a,'사망진단서에 적힌 시각을 입력해 주세요. 화장하지 않는다면 건너뛰세요.','cap'),a('DateTimeInput',{label:'사망 일시',value:{path:'/deathAt'}}),B(a,'가능한 시점 확인','calc',true),B(a,'건너뛰고 장례 후 할 일 보기','after')],'time'),
@@ -1158,15 +1189,18 @@ Welcome:c=>{
  horizon.append(mic,el('p','','손이 바쁘실 땐 말로 편하게 물어보세요'));
  const intro=el('div','pond-intro');intro.append(el('h2','',c.title),el('p','',c.sub));
  section.append(horizon,intro);return section},
-Chips:c=>{
- const list=el('div','pond-list');
- c.options.forEach(([label,event],i)=>{
-  const button=el('button',event===c.emphasis?'emphasis':'');button.type='button';
-  button.append(el('span','pond-label',label));
-  if(c.notes?.[i])button.append(el('span','pond-note',c.notes[i]));
-  button.onclick=()=>act(event,label,button);list.append(button);
- });
- if(c.link){const [label,event]=c.link;const button=el('button','linkbtn',label);button.type='button';button.onclick=()=>act(event,label,button);list.append(button)}
+GuideCards:c=>{
+ const grid=el('div','guide-grid');
+ for(const [label,event,description] of c.options){
+  const button=el('button','guide-card');button.type='button';button.setAttribute('aria-label',label);
+  const art=el('span','guide-card-art');art.dataset.art=GUIDE_ART[event];art.setAttribute('aria-hidden','true');
+  const copy=el('span','guide-card-copy');copy.append(el('span','guide-card-title',label));
+  if(description)copy.append(el('span','guide-card-description',description));
+  button.append(art,copy);button.onclick=()=>act(event,label,button);grid.append(button);
+ }
+ if(!c.link)return grid;
+ const list=el('div','pond-list');list.append(grid);
+ const [label,event]=c.link;const link=el('button','linkbtn',label);link.type='button';link.onclick=()=>act(event,label,link);list.append(link);
  return list},
 Accordion:c=>{const w=el('div','acc');c.items.forEach(([q,ans])=>{const d=el('details');d.open=true;let body;if(Array.isArray(ans)){body=el('div','optwrap');const row=el('div','opts'),help=el('p','opthelp');help.hidden=true;body.append(row,help);ans.forEach(([o,h,src])=>{const b=el('button','opt',o);b.type='button';b.onclick=()=>{const on=b.classList.contains('picked');row.querySelectorAll('.opt').forEach(x=>x.classList.remove('picked'));if(on||!h){help.hidden=true;return}b.classList.add('picked');help.textContent=brk(h);help.append(el('small','osrc','출처: '+src));help.hidden=false};row.append(b)});const tip=el('p','cap','선택지를 누르면 설명이 나와요.');body.prepend(tip)}else body=el('p','',ans);d.append(el('summary','',q),body);w.append(d)});return w},
 LinkButton:c=>{const x=el('a','link',c.label);x.href=c.url;x.target='_blank';x.rel='noopener noreferrer';return x}
