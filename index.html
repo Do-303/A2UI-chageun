@@ -612,7 +612,8 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 }
 .guide-card-art{position:relative;display:block;height:clamp(46px,9dvh,74px);overflow:hidden;background:var(--card)}
 .guide-card-art::before{
-  content:"";position:absolute;inset:50% 15% auto;aspect-ratio:1;transform:translateY(-50%);
+  content:"";position:absolute;inset:50% auto auto 50%;height:calc(100% - 8px);
+  aspect-ratio:1;transform:translate(-50%,-50%);
   background:url(assets/guide-card-art.jpg) var(--art-x,0%) var(--art-y,0%)/200% 200% no-repeat;
 }
 .guide-card-art[data-art=cost]{--art-x:100%}
@@ -632,7 +633,6 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
   .pond-intro p{font-size:13px;line-height:19px}
   .pond-list .guide-grid{gap:8px}
   .pond-list .guide-card-art{height:48px}
-  .pond-list .guide-card-art::before{inset-inline:20%}
 }
 @media(max-height:620px){
   .pond-horizon{min-height:76px;padding-block:6px}
@@ -678,6 +678,12 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 .prep-index button strong{font:600 15px/21px var(--sans)}
 .prep-index button small{grid-column:1/-1;color:var(--sub);font:400 13px/18px var(--sans)}
 .prep-index .prep-state{color:var(--pri);font:400 12px/17px var(--sans)}
+.key-mark{
+  color:#fff0c9;background:linear-gradient(transparent 27%,#53472e 27%,#53472e 95%,transparent 95%);
+  padding-inline:.13em;border-radius:.13em;
+  -webkit-box-decoration-break:clone;box-decoration-break:clone
+}
+@media(forced-colors:active){.key-mark{background:Mark;color:MarkText}}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button><button class="header-saved linkbtn" type="button" aria-label="보관함"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg></button></div></header>
@@ -1090,7 +1096,7 @@ picks:n=>{const L=pickList();n=Math.max(0,Math.min(n||0,L.length-1));const{when,
  const [focus,localTitle,optionsTitle,askTitle,optionsFirst]=PREP_FOCUS[name];
  const local=[localTitle,p.talk];
  const options=[optionsTitle,opts.map(o=>[o,OPT_HELP[name+'|'+o]||'',OPT_SRC[name+'|'+o]||'상담 때 확인할 점을 앱에서 정리'])];
- return surface(a=>[T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,help+'\n'+p.talk+'\n'+p.ask,'미리 알고 가기'),T(a,focus,'h'),T(a,help),...itemIllustration(a,name),
+ return surface(a=>[T(a,'미리 알고 가기 '+(n+1)+'/'+L.length+' · '+when,'cap'),TS(a,name,'hello','prep:'+name,name,help+'\n'+p.talk+'\n'+p.ask,'미리 알고 가기'),a('Text',{text:focus,variant:'h',highlight:true}),T(a,help),...itemIllustration(a,name),
  a('Accordion',{items:[...(optionsFirst?[options,local]:[local,options]),[askTitle,p.ask]]}),...whyBox(a,name),
  ...(ITEMS[name]?[a('PriceInfo',{info:name})]:[]),...guideBox(a,name),
  a('Button',{label:'미리 생각해 둘게요',picked:cur===PLAN,action:{event:'choose:'+n+':0'}}),a('Button',{label:'가서 정할게요',picked:cur===LATER,action:{event:'choose:'+n+':1'}}),
@@ -1156,6 +1162,11 @@ reference:docs=>surface(a=>[TS(a,docs[0].title,'h','doc:'+docs[0].id,docs[0].tit
 let chat=document.querySelector('.view');const data={};let seq=0;
 const brk=t=>String(t).replace(/([^\d\s][.?!])[ \t]+(?=\S)/g,'$1\n');/* 문장마다 줄바꿈 */
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=tag==='p'?brk(text):text;return e};
+function markLead(paragraph,lead=paragraph.textContent){
+ const text=paragraph.textContent;
+ if(lead&&text.startsWith(lead))paragraph.replaceChildren(el('mark','key-mark',lead),text.slice(lead.length));
+ return paragraph
+}
 function askCall(name,label,num){stop();say('');const d=document.getElementById('call');
  document.getElementById('call-name').textContent=name+' · '+label;document.getElementById('call-num').textContent=num;
  document.getElementById('call-go').href='tel:'+num.replace(/-/g,'');d.showModal();document.getElementById('call-no').focus()}
@@ -1165,7 +1176,7 @@ Menu:c=>{const w=el('div','menu');const mk=(x,cls)=>{const b=el('button',cls);b.
  const opts=el('div','opts');c.options.forEach(x=>opts.append(mk(x,'opt')));const more=el('div','more');c.links.forEach(x=>more.append(mk(x,'ml-link')));w.append(opts,mk(c.main,'hero unsure'),more);return w},
 Card:(c,r)=>{const e=el('div','Card');e.append(r(c.child));return e},
 Column:(c,r)=>{const e=el('div','Column');c.children.forEach(k=>e.append(r(k)));return e},
-Text:c=>el('p',c.variant,c.text),
+Text:c=>{const p=el('p',c.variant,c.text);return c.highlight?markLead(p):p},
 AnswerIllustrations:c=>{
  const group=el('div','answer-illustrations');
  for(const item of ANSWER_ART.filter(x=>c.names.includes(x.name))){
@@ -1194,7 +1205,7 @@ AnswerIllustrations:c=>{
 },
 Button:c=>{const e=el('button',c.primary?'pri':'',c.label);e.type='button';if(c.appearance)e.classList.add(c.appearance);if(c.picked)e.classList.add('picked');if(c.quiet)e.classList.add('quiet');e.onclick=()=>{const col=e.parentNode;act(c.action.event,c.label,e);if(!c.appearance&&!col.querySelector('.err')){col.querySelectorAll(':scope>button.picked').forEach(b=>b.classList.remove('picked'));e.classList.add('picked')}};return e},
 CheckBox:c=>{const l=el('label','CheckBox');const i=el('input');i.type='checkbox';if(c.value){l.classList.add('toggle');if(data[c.value.path]==null)data[c.value.path]=c.def;i.checked=!!data[c.value.path];i.onchange=()=>{data[c.value.path]=i.checked;changed()}}l.append(i,el('span','',c.label));return l},
-EstimateRange:()=>{const d=el('div','range');d.setAttribute('aria-live','polite');const up=()=>{const r=estimateTiers(),lo=r.tiers[0].total,hi=r.tiers[2].total;d.replaceChildren(el('p','cap','지금 조건의 예상 범위 (실속~여유)'),el('p','big','약 '+won(lo)+' ~ '+won(hi)),el('p','cap',r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요'))};estWatch=up;up();return d},
+EstimateRange:()=>{const d=el('div','range');d.setAttribute('aria-live','polite');const up=()=>{const r=estimateTiers(),lo=r.tiers[0].total,hi=r.tiers[2].total;d.replaceChildren(el('p','cap','지금 조건의 예상 범위 (실속~여유)'),markLead(el('p','big','약 '+won(lo)+' ~ '+won(hi))),el('p','cap',r.fit?'예산 안에서 가장 넉넉한 예시: '+r.fit.name:'예산 안에 드는 예시가 없어요'))};estWatch=up;up();return d},
 DateTimeInput:c=>{const i=el('input','DateTimeInput');i.type='datetime-local';i.setAttribute('aria-label',c.label);i.oninput=()=>data[c.value.path]=i.value;return i},
 SourceCard:c=>{const d=el('details','src');d.append(el('summary','','근거: '+c.title),el('p','',c.body));const a=el('a','',c.source+' ↗');a.href=c.url;a.target='_blank';a.rel='noopener';d.append(a);return d},
 Day:c=>{
@@ -1243,7 +1254,12 @@ AiSummary:c=>{
  const d=el('div','ai');d.setAttribute('aria-live','polite');
  const requestRun=run;
  const display=(label,answer,docs=[],web=null)=>{
-  d.replaceChildren(el('p','cap',label),...(answer?[el('p','aiAns',answer)]:[]));
+  const paragraph=answer?el('p','aiAns',answer):null;
+  if(paragraph&&docs.length){
+   const first=paragraph.textContent.split('\n',1)[0];
+   if(first.length<=65)markLead(paragraph,first);
+  }
+  d.replaceChildren(el('p','cap',label),...(paragraph?[paragraph]:[]));
   const addIllustrations=(parent,body)=>{
    const names=ANSWER_ART.filter(x=>x.match.test(c.q)&&(x.answerMatch||x.match).test(body)).slice(0,2).map(x=>x.name);
    if(names.length)parent.append(CATALOG.AnswerIllustrations({names,question:c.q}));
