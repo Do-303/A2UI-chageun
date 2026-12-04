@@ -48,7 +48,8 @@ def test_answers(page):
     response.update(status="answered", answer="예전에는 삼베 상복을 입었고 요즘에는 검은 양복을 입기도 해요.", used=["mourningdress"])
     card = ask("상주 옷은 전통이랑 요즘이랑 어떻게 달라요?")
     expect(card.get_by_text("전통 삼베 상복", exact=True)).to_be_visible()
-    expect(card.get_by_text("오늘날 검은 양복", exact=True)).to_be_visible()
+    expect(card.get_by_text("남성 상복 예시", exact=True)).to_be_visible()
+    expect(card.get_by_text("여성 상복 예시", exact=True)).to_be_visible()
     expect(card.locator(".answer-illustration")).to_have_count(1)
 
     response.update(status="unknown", answer="와이파이 비밀번호는 해당 장례식장에 확인해 주세요.", used=[])
