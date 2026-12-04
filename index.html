@@ -711,6 +711,9 @@ p,li,dd,.aiAns,.web-answer{text-wrap:pretty}
 .chips button:not(.linkbtn),.Column>button:not(.pri):not(.quiet):not(.save),.choice button{min-width:fit-content}
 .hall .h,.row>.h,details.hallcost .h,.InfoCard .h,p.h{min-width:0;word-break:keep-all;overflow-wrap:anywhere}
 summary>*{min-width:0}
+/* 글자를 적으면 마이크 자리에 보내기 버튼, 비우면 다시 마이크 */
+#form:has(#q:not(:placeholder-shown)) #send{display:grid!important;width:48px;height:48px;min-height:48px;flex:none;align-self:flex-start;border:1px solid var(--line);border-radius:99px}
+#form:has(#q:not(:placeholder-shown)) #mic{display:none!important}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></div></header>
