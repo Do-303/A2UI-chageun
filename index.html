@@ -431,7 +431,8 @@ header#top .top-actions button{font-size:11px;min-height:36px}
 .voice-body h2{font:600 24px/1.5 var(--serif);margin:14px 0 8px}
 .voice-body p{color:#c7c2c0}.voice-foot{display:grid;gap:8px}.voice-foot button{min-height:44px;border-radius:30px}
 .ctx-actions{display:flex;justify-content:flex-end;align-items:center;min-width:0}
-.saved-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px}.saved-links .linkbtn,.saved-links .link{font-size:14px;text-decoration:underline;text-underline-offset:3px}.saved-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px}
+.saved-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px}.saved-links .linkbtn,.saved-links .link{font-size:14px;text-decoration:underline;text-underline-offset:3px}.saved-links a.link{background:none!important;border:0!important;padding:0!important;min-height:0!important;box-shadow:none!important;font-weight:400!important;color:inherit}
+.saved-undo{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 4px}
 .header-saved{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0}
 .header-saved svg{width:22px;height:22px}
 #ctxStep{padding-right:0}
@@ -461,7 +462,7 @@ main#views{background:var(--head)}
 .acc summary::after{display:none!important}
 .acc p{font-size:16px!important;line-height:24px!important;color:var(--sub)!important;padding:0!important}
 .acc .opt{background:var(--card);border:1px solid var(--line);color:var(--ink)}.acc .opt.picked{background:var(--pri);border-color:var(--pri);color:var(--on-pri)}
-.acc .optwrap .opts{padding:2px 0 8px}.acc .opthelp{background:#2a2d31!important;color:var(--ink)!important}.acc .optwrap,.acc .optwrap *{pointer-events:auto}
+.acc .optwrap .opts{padding:12px 0 2px}.acc .optwrap .opthelp{margin:10px 0 6px}.acc .opthelp{background:#2a2d31!important;color:var(--ink)!important}.acc .optwrap,.acc .optwrap *{pointer-events:auto}
 /* 접는 카드 (장례식장 기준 등) */
 details.group,details.hallcost,details.price,.saved,.ai,.range,.InfoCard,.hall{background:var(--card)!important;border:1px solid var(--line)!important;border-radius:24px!important}
 details.group{padding:16px 20px!important}
@@ -571,9 +572,11 @@ main#views::before{display:none}
 .cost-guests button:nth-of-type(4),.cost-method button{flex:0 0 auto}
 details.group.cost-items[open]{display:flex;flex-wrap:wrap;gap:var(--space-8);border-color:var(--card-line)!important}
 .cost-items>summary,.cost-items>.tip,.cost-items>.cap{flex-basis:100%}
+.cost-items>.CheckBox{margin:10px 8px 0 0!important}.cost-items>.tip{margin-top:12px}
 .cost-items>.cap{margin:0 0 var(--space-8);font-weight:400;color:var(--sub)}
 .CheckBox.toggle{min-height:42px;gap:var(--space-8);align-items:center;font-size:13px;border-color:var(--control-line)!important}
 .CheckBox.toggle:has(:checked){border-color:var(--sub)!important}
+.CheckBox{align-items:center}
 .CheckBox input[type=checkbox]{appearance:none;display:grid;place-items:center;width:18px;height:18px;margin:0;border:1px solid var(--control-line);border-radius:2px;background:var(--head);flex-shrink:0}
 .CheckBox input[type=checkbox]:checked{background:var(--pri) url(assets/check-mark.svg) center no-repeat;border-color:var(--pri)}
 .CheckBox input[type=checkbox]:disabled{opacity:.45}
@@ -620,7 +623,8 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 .guide-card-art[data-art=cost]{--art-x:100%}
 .guide-card-art[data-art=hall]{--art-y:100%}
 .guide-card-art[data-art=flow]{--art-x:100%;--art-y:100%}
-.guide-card-copy{display:grid;gap:4px;padding:var(--space-8)}
+.guide-card-copy{display:grid;gap:4px;padding:var(--space-8) 12px 12px;text-align:center;justify-items:center}
+.guide-card-title{word-break:keep-all}
 .guide-card-title{font:600 14px/19px var(--sans);color:var(--ink);overflow-wrap:anywhere}
 .guide-card-description{font:400 12px/16px var(--sans);color:var(--sub)}
 @media(hover:hover){.guide-grid .guide-card:hover{border-color:var(--pri);background:var(--bg)}}
@@ -680,16 +684,28 @@ p.tip{background:var(--warning-fill);padding:var(--space-12);font:400 13px/18px 
 .prep-index button small{grid-column:1/-1;color:var(--sub);font:400 13px/18px var(--sans)}
 .prep-index .prep-state{color:var(--pri);font:400 12px/17px var(--sans)}
 .key-mark{
-  --mark-color:#584632;
+  /* 형광펜: 글자 아래쪽 절반을 연한 장밋빛으로 칠함 */
+  --mark-color:rgba(242,190,178,.44);
   color:inherit;
-  background:
-    radial-gradient(circle closest-side,var(--mark-color) 90%,transparent) left bottom / .3em .3em no-repeat,
-    radial-gradient(circle closest-side,var(--mark-color) 90%,transparent) right bottom / .3em .3em no-repeat,
-    linear-gradient(var(--mark-color),var(--mark-color)) center bottom / calc(100% - .3em) .3em no-repeat;
-  padding-inline:.15em;
+  background:linear-gradient(transparent 40%,var(--mark-color) 40%,var(--mark-color) 94%,transparent 94%);
+  border-radius:.3em;padding-inline:.2em;margin-inline:-.1em;
   -webkit-box-decoration-break:clone;box-decoration-break:clone
 }
 @media(forced-colors:active){.key-mark{background:Mark;color:MarkText}}
+/* 스크롤바: 얇고 흐리게, 배경에 묻히도록 (움직일 때만 살짝 보임) */
+*{scrollbar-width:thin;scrollbar-color:rgba(240,236,234,.14) transparent}
+::-webkit-scrollbar{width:4px;height:4px;background:transparent}::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(240,236,234,.14);border-radius:999px}::-webkit-scrollbar-thumb:hover{background:rgba(240,236,234,.28)}
+::-webkit-scrollbar-corner{background:transparent}
+/* 검색바가 내용 위에 떠 있게: 배경·윗선 없이 겹쳐 두고, 내용은 그 뒤로 지나가게 */
+#form{position:relative;z-index:3;margin-top:calc(-1 * var(--form-h,66px));background:transparent!important;border-top:0!important;pointer-events:none}
+#form>*{pointer-events:auto}
+#form .inbox{background:rgba(27,30,33,.78)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#form #mic,#form #send{box-shadow:0 6px 24px rgba(0,0,0,.35);background-color:rgba(27,30,33,.78)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+main#views .view{padding-bottom:calc(var(--form-h,66px) + 20px)!important}
+/* 애매한 줄바꿈 없애기: 짧은 글은 줄 길이를 고르게, 긴 글은 마지막 줄에 한 단어만 남지 않게 */
+h1,h2,h3,h4,.h,.big,.hello,.cap,button,summary,legend,label,.guide-card-title,.guide-card-description,.me,.toast,#ctxTitle{text-wrap:balance}
+p,li,dd,.aiAns,.web-answer{text-wrap:pretty}
 </style></head><body>
 <div class="app">
 <header id="top"><div class="brand"><b>차근</b><small>상담 전 준비 도우미</small></div><div class="top-actions"><button id="home-memo" class="linkbtn" type="button">준비 메모</button><button id="dev" class="linkbtn" type="button" aria-pressed="false">발표용 보기</button></div></header>
@@ -783,6 +799,8 @@ director:'장례지도사와 상담할 때, 일정과 비용, 종교를 먼저 �
 flow:'보통 삼일장은, 안치와 빈소 마련, 입관, 발인 순서로 진행돼요.',
 manner:'조문객이 절을 하면, 공손히 맞절해 주세요. 말은 길게 하지 않아도 괜찮아요.',
 day1:'먼저, 사망진단서를 발급받아 주세요.',
+firststep:'지금 어떤 상황인지 골라 주세요. 상황에 따라 가장 먼저 할 일이 달라요.',
+homecase:'집에서 병으로 돌아가셨다면, 의사의 검안을 받아 시체검안서를 받아야 해요.',
 time:'사망한 일시를 알려주세요. 화장할 수 있는 시점을 안내해 드릴게요.',
 timed:'원칙적으로, 사망한 때부터 이십사 시간이 지난 뒤에 화장할 수 있어요. 화면의 시각을 확인해 주세요.',
 after:'장례를 마친 뒤에는, 사망신고부터 확인해 주세요. 안 날부터 한 달 안에 해야 해요.',
@@ -1174,10 +1192,12 @@ family:()=>surface(a=>[T(a,'1/2 · 관계: 자녀','cap'),T(a,'배우자가 있�
 family2:()=>surface(a=>[T(a,'2/2 · 관계: 자녀','cap'),T(a,'본인의 자녀가 있나요?','hello'),T(a,'고인에게는 손주예요.','cap'),...['학생·어린아이가 있어요','성인 자녀만 있어요','없어요'].map(o=>B(a,o,'fam:kids:'+o)),B(a,'넘어가기','familydone'),B(a,'이전 질문','rel:자녀')],'family'),
 mine:k=>surface(a=>[T(a,'관계: '+k,'cap'),T(a,'확인해 두세요','h'),T(a,REL[k][0]),...(k==='자녀'&&data['/family/spouse']==='있어요'?[T(a,'배우자와 함께','h'),a('CheckBox',{label:'배우자에게 알리고, 직장의 경조휴가와 필요한 증빙 확인하기'}),a('CheckBox',{label:'빈소에서 맡을 역할과 상복 상의하기'})]:[]),...(k==='자녀'&&data['/family/kids']==='학생·어린아이가 있어요'?[T(a,'아이와 함께','h'),a('CheckBox',{label:'학교·어린이집에 알리고, 출결 처리와 필요한 서류 확인하기'}),a('CheckBox',{label:'장례 동안 아이를 돌볼 사람 정하기'}),a('CheckBox',{label:'나이에 맞게 상황을 설명하고, 참석과 상복 상의하기'})]:[]),...(k==='자녀'&&data['/family/kids']==='성인 자녀만 있어요'?[T(a,'성인 자녀와 함께','h'),a('CheckBox',{label:'자녀에게 알리고, 직장·학교에 확인할 것 챙기도록 하기'}),a('CheckBox',{label:'장례 동안 맡을 역할과 상복 상의하기'})]:[]),T(a,'재산 조회 (안심상속)','h'),T(a,REL[k][1]),T(a,'상주는 가족과 상의해 정하세요. 이 앱은 관계만으로 상주를 정하지 않아요.','cap'),SRC(a,byId('asset')),a('SourceCard',{title:'장례를 치를 수 있는 연고자',body:'법에서는 배우자, 자녀, 부모, 그 밖의 직계비속과 직계존속, 형제자매 등을 연고자로 정해요.',source:'생활법령정보 · 장례의 절차',url:EASY+'&ccfNo=1&cciNo=1&cnpClsNo=1'}),B(a,'다음: 장례 방식(종교)','religion',true),B(a,'관계 다시 고르기','relation')],'mine'),
 director:()=>surface(a=>[T(a,'장례지도사 상담','h'),T(a,'지도사가 안내하는 것','h'),T(a,'• 장례 절차와 일정\n• 안치·염습 방법과 장례용품\n• 조문객 접대 준비와 예법\n• 장례 후 제례 일정, 사망신고 등'),T(a,'상담 전에 가족과 정할 것','h'),a('CheckBox',{label:'종교와 집안 방식'}),a('CheckBox',{label:'화장 또는 매장, 모실 곳'}),a('CheckBox',{label:'예상 조문객 수와 빈소 크기'}),a('CheckBox',{label:'예산'}),T(a,'지도사에게 물어볼 것','h'),...(data.faith?FAITH[data.faith].ask.map(l=>a('CheckBox',{label:l})):[]),a('CheckBox',{label:'총비용에 포함된 것과 추가 비용은 무엇인가요?'}),a('CheckBox',{label:'환불·변경 조건은 어떻게 되나요? (표준약관 확인)'}),a('CheckBox',{label:'입관과 발인은 몇 시인가요?'}),a('CheckBox',{label:'화장 예약은 누가 하나요?'}),SRC(a,byId('director')),B(a,'다음: 미리 알고 가기','picklist',true)],'director'),
-flow:()=>surface(a=>[T(a,'괜찮아요. 처음부터 보여드릴게요','hello'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',steps:[['cloth','염습','고인을 정갈히 모시고 수의를 입혀 드려요.'],['coffin','입관','고인을 관에 모시는 절차예요.'],['clothes','성복','상주와 유가족이 상복을 갖춰 입어요.'],['flower','조문','조문객이 찾아와 고인에게 예를 표해요.']],faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picklist',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
+flow:()=>surface(a=>[T(a,'괜찮아요. 처음부터 보여드릴게요','hello'),T(a,'화장 예약 시간, 종교, 장례식장에 따라 달라져요. 지도사에게 시간을 확인하세요.','cap'),B(a,'지금 바로 할 일 먼저 보기','firststep'),a('Day',{title:'첫째 날 · 모시기',what:'안치 → 장례 상담 → 빈소 마련',faith:data.faith?data.faith+': '+FAITH[data.faith].days[0]:'',todo:'서류 발급, 장례식장·장례 방식 정하기, 화장 예약 확인, 부고 알리기',open:true}),a('Day',{title:'둘째 날 · 입관',steps:[['cloth','염습','고인을 정갈히 모시고 수의를 입혀 드려요.'],['coffin','입관','고인을 관에 모시는 절차예요.'],['clothes','성복','상주와 유가족이 상복을 갖춰 입어요.'],['flower','조문','조문객이 찾아와 고인에게 예를 표해요.']],faith:data.faith?data.faith+': '+FAITH[data.faith].days[1]:'',todo:'입관 시간을 가족에게 알리기, 조문객 맞을 역할 나누기, 발인 시간 확인'}),a('Day',{title:'셋째 날 · 보내드리기',what:'발인 → 운구 → 화장 또는 매장 → 안치',faith:data.faith?data.faith+': '+FAITH[data.faith].days[2]:'',todo:'비용 정산 확인, 화장 서류 챙기기, 이동할 가족과 차량 확인'}),...whyBox(a,'장례 일정'),SRC(a,byId('flow')),...(data.faith?[faithSrc(a,FAITH[data.faith])]:[]),T(a,'첫째 날 상담에서 정할 것이 가장 많아요. 미리 알아 두면 급하게 정하지 않아도 돼요.'),B(a,'다음: 장례식장에서 정할 것 미리 보기','picklist',true),B(a,'장례식장 정하는 법','halls'),B(a,'다음: 상주 예절','manner')],'flow'),
 manner:()=>surface(a=>[T(a,'상주 예절','h'),T(a,'조문객이 오면','h'),T(a,'1. 빈소에서 차분하게 맞이해요.\n2. 조문객이 절을 하면 공손히 맞절해요.\n3. 인사는 짧게 해요. 말없이 고개를 숙여도 괜찮아요.'),T(a,'이렇게 말해도 돼요','h'),T(a,'"와 주셔서 감사합니다."','big'),T(a,'기억하세요','h'),...(data.faith?[T(a,data.faith+' 조문 방식: '+FAITH[data.faith].visit,'big'),faithSrc(a,FAITH[data.faith])]:[]),T(a,'• 절하지 않는 종교는 묵념이나 목례로 예를 표해요.\n• 집안 방식과 지도사의 안내를 따라요.\n• 힘들면 가족과 교대하고 잠시 쉬어도 돼요.'),SRC(a,byId('manner')),B(a,'다음: 화장 일정','time',true)],'manner'),
 start:()=>surface(a=>[a('Welcome',{who:'차근',title:'무엇이 가장 막막하세요?',sub:'가장 먼저 알고 싶은 것 하나를 골라 천천히 살펴보세요.'}),
  a('GuideCards',{options:[['장례식장에서 무엇을 정하는지','picklist','상담 전에 확인할 12가지'],['비용이 얼마나 드는지','estimate','인원과 항목별 비용 예시'],['장례식장은 어떻게 정하는지','halls','고를 때 확인할 기준 5가지'],['잘 모르겠어요','flow','첫날부터 발인까지, 3일의 흐름']],link:['상담 전 내 권리 먼저 보기','rights']})],'start'),
+firststep:()=>surface(a=>[T(a,'지금 바로 할 일','cap'),T(a,'지금 어떤 상황인가요?','h'),T(a,'상황에 따라 가장 먼저 할 일이 달라요.','cap'),B(a,'병원에서, 병으로','day1'),B(a,'집에서, 병으로','homecase'),B(a,'사고처럼 병이 아닌 경우','accident')],'firststep'),
+homecase:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'의사의 확인을 받아 주세요','big'),T(a,'사망진단서나 시체검안서는 직접 진찰하거나 검안한 의사가 작성해요. 집에서는 의사의 검안을 받아 시체검안서를 받아요.'),T(a,'집에서 의사 확인을 어떻게 받는지는 아직 확인한 자료가 없어요(확인 필요).','cap'),T(a,'병으로 돌아가신 게 아니라면 112에 먼저 신고해 주세요.'),SRC(a,byId('issue')),SRC(a,byId('accident')),B(a,'다음: 챙길 서류와 할 일','day1')],'homecase'),
 accident:()=>surface(a=>[T(a,'가장 먼저 할 일','cap'),T(a,'112에 신고해 주세요','big'),SRC(a,byId('accident')),B(a,'다음: 고인과의 관계','relation')],'accident'),
 day1:()=>surface(a=>[T(a,'지금 할 일','cap'),T(a,'사망진단서 발급받기','big'),a('CheckBox',{label:'사망진단서(시체검안서) 발급'}),a('CheckBox',{label:'장례식장 정하고 안치하기'}),a('CheckBox',{label:'해당되는 증명서 챙기기 (유공자, 수급자 등)'}),a('CheckBox',{label:'가족·가까운 분께 알리기'}),T(a,'서류는 언제 받나요?','h'),T(a,'• 사망진단서: 의사의 확인 뒤 병원에 요청\n• 유공자·수급자 증명: 안내 처리기간은 근무시간 내 3시간. 가족이 받을 수 있는지 먼저 확인'),SRC(a,byId('issue')),SRC(a,byId('cert')),a('SourceCard',{title:'수급자 증명서 처리기간',body:'정부24 안내: 즉시(근무시간 내 3시간)',source:'정부24 · 국민기초생활수급자 증명서 발급',url:'https://www.gov.kr/main?a=AA020InfoCappViewApp&CappBizCD=14600000280'}),SRC(a,byId('docs')),B(a,'다음: 서류 낼 곳','submit',true)],'day1'),
 time:()=>surface(a=>[T(a,'사망 일시를 알려주세요','h'),T(a,'사망진단서에 적힌 시각을 입력해 주세요. 화장하지 않는다면 건너뛰세요.','cap'),a('DateTimeInput',{label:'사망 일시',value:{path:'/deathAt'}}),B(a,'가능한 시점 확인','calc',true),B(a,'건너뛰고 장례 후 할 일 보기','after')],'time'),
@@ -1443,7 +1463,7 @@ function ask(q,voice=false,previous=previousQuestions.get(chat)||''){
  if(/^(?:(?:근처|내주변|수원|장안|영통|권선|팔달|서울|성남|용인|화성|고양|부산|대구)(?:에있는|에|의)?)?장례식장(?:을)?(?:찾기|찾아줘|찾아주세요|추천해줘|추천해주세요|목록|목록보여줘|어디야|어디있어)$/.test(normalized)){asked('halls');return open('halls','open')}
  asked('answer');show('answer',q,{q,previous,voice});
 }
-const CTX={picklist:'미리 알고 가기',picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',reference:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담'};
+const CTX={picklist:'미리 알고 가기',picks:'미리 알고 가기',item:'미리 알고 가기',summary:'준비 메모',estimate:'비용 예시',estresult:'비용 예시 결과',savetips:'줄일 수 있는 비용',halls:'장례식장 정하기',hall:'장례식장 정보',hallsfound:'장례식장 찾기',cost:'금액 비교',costresult:'금액 비교',flow:'3일 과정',answer:'질문 답',reference:'질문 답',saved:'보관함',after:'장례 후 할 일',docmap:'서류',submit:'서류',manner:'상주 예절',time:'화장 일정',timed:'화장 일정',director:'지도사 상담',firststep:'지금 바로 할 일',homecase:'지금 바로 할 일',day1:'지금 바로 할 일',accident:'지금 바로 할 일'};
 const TAB={start:'start',picks:'picklist',item:'picklist',summary:'picklist',estimate:'estimate',estresult:'estimate',savetips:'estimate',halls:'halls',hall:'halls',hallsfound:'halls',cost:'halls',costresult:'halls',saved:'saved'};
 function setChrome(key,arg){const home=key==='start';
  document.getElementById('q').placeholder=home?'직접 적어서 물어볼 수도 있어요':'궁금한 점을 적거나 말로 물어보세요';document.getElementById('top').hidden=!home;document.getElementById('ctx').hidden=home;
@@ -1512,6 +1532,7 @@ document.getElementById('home').onclick=()=>show('start','처음으로');
 document.querySelectorAll('.header-saved').forEach(button=>{
   button.onclick=()=>document.getElementById('savedBtn').click();
 });
+{const f=document.getElementById('form'),app=document.querySelector('.app');const fit=()=>app.style.setProperty('--form-h',f.offsetHeight+'px');fit();if(window.ResizeObserver)new ResizeObserver(fit).observe(f)}
 document.getElementById('mic').onclick=listen;
 {const d=document.getElementById('call');document.getElementById('call-no').onclick=()=>d.close();document.getElementById('call-go').addEventListener('click',()=>{track('call_confirm',{hall_name:document.getElementById('call-name').textContent.split(' · ')[0]});setTimeout(()=>d.close(),0)});d.addEventListener('click',e=>{if(e.target===d)d.close()})}
 document.getElementById('hush').onclick=()=>{track('voice_stop',{screen_key:screenNow()});stop();say('')};

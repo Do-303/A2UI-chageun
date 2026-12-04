@@ -9,6 +9,7 @@ UX/UI 부트캠프 개인 과제(RAG 챗봇 UX + A2UI + Supertonic 3 TTS를 합�
 - `DOCS`: 안내 조각 20개 `{id,title,keys,body,src,url}`. `retrieve(q,ids)`는 키워드 점수 검색(서버 연결이 안 될 때 쓰는 예비 방식).
 - `VOICE`: 화면별 읽어줄 문장(약 40개). `make_voice.py`가 정규식 `const VOICE=\{(.*?)\};`과 `(\w+):'([^']*)'`로 읽으므로 **문장에 작은따옴표 금지**.
 - `SCREENS`: 화면 함수들(start, relation, family, religion, day1, submit, docmap, director, picks, summary, flow, manner, time, after, halls, hall, cost, item, answer…). `surface(build,voice)`가 A2UI 비슷한 JSON(createSurface/updateComponents)을 만들고 `CATALOG` 렌더러가 그린다. 앱의 규칙이 JSON을 만들며 AI가 만드는 게 아님.
+- 가장 먼저 할 일: 첫 화면 "잘 모르겠어요" → 3일 흐름 맨 위 "지금 바로 할 일 먼저 보기" → `firststep`(상황 고르기: 병원에서 병으로 → `day1` / 집에서 병으로 → `homecase` / 병이 아닌 경우 → `accident`). 집에서 의사 확인 받는 방법은 근거 없어 "확인 필요"로 표시.
 - `CATALOG`: 화면 부품(Card, Column, Text, Button, CheckBox, TextField, PriceList, InfoCard, MapView, Hall, Menu…).
 - `show(key,said,arg)`, `act(event,label,btn)`(버튼 이벤트 처리), `ask(q)`(현재 화면 주제 안에서 먼저 검색), `converse(q)`(마이크: 정해진 말이면 이동, 아니면 질문으로 처리), `speak(id)`: `audio/<id>.wav` 재생, 실패하면 브라우저 음성.
 - 입력 전송은 `<form>`을 쓰지 않음(미리보기에서 폼 전송이 막혀 보내기가 안 되던 오류 수정).
