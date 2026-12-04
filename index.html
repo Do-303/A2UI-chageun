@@ -1501,6 +1501,7 @@ function act(event,label,btn){track('button_tap',{action:event.split(':')[0],act
  }
  if(event==='estcalc')return show('estresult',label,estimateTiers())
  if(event.startsWith('hall:'))return show('hall',label,+event.slice(5))
+ if(event.startsWith('all:')){const q=event.slice(4);return show('answer',label,{q,previous:'',voice:false})}
  if(event.startsWith('picks:'))return show('picks',label,+event.slice(6))
  if(event.startsWith('faith:')){data.faith=event.slice(6);return show('faith',label,data.faith)}
  if(event==='resume')return show(last.key,label,last.arg)
